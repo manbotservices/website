@@ -98,6 +98,12 @@ h2{letter-spacing:.01em}
 .step .n{background:var(--red)}
 .pcard.hot{border-color:var(--red)}
 footer{background:var(--navy-deep);border-top:4px solid var(--red)}
+.trustbar{background:linear-gradient(180deg,#0d2652,#081a3d);border-top:3px solid var(--gold,#f2c14e);padding:20px 16px;text-align:center}
+.trustbar .tb-title{color:#f2c14e;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:10px}
+.trustbar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center}
+.trustbar li{color:#fff;font-weight:700;font-size:1rem}
+.trustbar li::before{content:"★ ";color:#c8102e}
+.trustbar p{color:#b9c9ec;font-size:.9rem;margin:10px auto 0;max-width:640px}
 .hero-avatar{border:3px solid rgba(255,255,255,.85);outline:3px solid var(--red);outline-offset:4px}
 .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
 .demo-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:26px;box-shadow:0 6px 20px rgba(10,31,68,.07)}
@@ -198,6 +204,16 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   </div>
 </div>
 
+<section class="trustbar" aria-label="ManBot values">
+  <div class="tb-title">Built Different</div>
+  <ul>
+    <li>Private &amp; Secure</li>
+    <li>No Data Harvesting</li>
+    <li>No Data-Center Clouds</li>
+    <li>No Electric-Grid Spikes</li>
+  </ul>
+  <p>ManBot runs lean and local-minded: your customer data stays yours, nothing is harvested or sold, and smart automation does the work without giant data centers straining the grid.</p>
+</section>
 <footer>
   <div class="wrap">ManBot (Aaron Villa) · <a href="index.html" style="color:#cfe0ff">manbotservices.com</a> · aaron@manbotservices.com</div>
 </footer>
