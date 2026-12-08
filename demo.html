@@ -65,18 +65,60 @@
   .toast.show{transform:translateX(-50%) translateY(0)}
   footer{background:#071633;color:#8fa8d8;text-align:center;padding:26px 0;font-size:.9rem}
   @media(max-width:880px){.demo{grid-template-columns:1fr}.phone{position:static;max-width:400px;margin:0 auto;width:100%}}
+/* ManBot shared patriotic design system (embedded inline in each standalone page) */
+:root{
+  --navy:#0a1f44; --navy-deep:#06142e; --navy2:#122e63;
+  --red:#b22234; --red-bright:#c8102e; --white:#ffffff;
+  --ink:#14213d; --muted:#5b6b8c; --bg:#f4f6fb; --card:#ffffff; --line:#dbe3f2;
+  --gold:#f2c14e; --blue:#1d4ed8;
+}
+/* Star field over navy + flag-wave stripe under header/hero */
+header{background:linear-gradient(180deg,var(--navy-deep),var(--navy));box-shadow:0 2px 14px rgba(6,20,46,.35)}
+header{border-bottom:4px solid transparent;border-image:repeating-linear-gradient(90deg,var(--red) 0 46px,var(--white) 46px 92px,var(--navy2) 92px 138px) 4}
+.hero,.contact{
+  background:
+    radial-gradient(circle at 12% 22%,rgba(255,255,255,.95) 0 1.6px,transparent 2.4px),
+    radial-gradient(circle at 28% 68%,rgba(255,255,255,.8) 0 1.3px,transparent 2px),
+    radial-gradient(circle at 46% 14%,rgba(255,255,255,.85) 0 1.5px,transparent 2.2px),
+    radial-gradient(circle at 63% 42%,rgba(255,255,255,.7) 0 1.2px,transparent 1.9px),
+    radial-gradient(circle at 79% 18%,rgba(255,255,255,.95) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle at 91% 58%,rgba(255,255,255,.8) 0 1.3px,transparent 2px),
+    radial-gradient(circle at 8% 84%,rgba(255,255,255,.65) 0 1.2px,transparent 1.9px),
+    radial-gradient(circle at 70% 86%,rgba(255,255,255,.75) 0 1.4px,transparent 2.1px),
+    linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 48%,var(--navy2) 78%,#7a1626 130%);
+}
+.hero{border-bottom:6px solid var(--red)}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 8%;border:2px solid var(--white);box-shadow:0 0 0 2px var(--red)}
+.btn,.bigbtn{background:linear-gradient(180deg,var(--red-bright),var(--red))}
+.btn:hover,.bigbtn:hover{filter:brightness(1.12)}
+h2{letter-spacing:.01em}
+.svc,.step,.pcard,.panel,.faq details,.prices{box-shadow:0 6px 20px rgba(10,31,68,.07)}
+.svc{border-top:4px solid var(--navy2)} .svc:nth-child(even){border-top-color:var(--red)}
+.step .n{background:var(--red)}
+.pcard.hot{border-color:var(--red)}
+footer{background:var(--navy-deep);border-top:4px solid var(--red)}
+.hero-avatar{border:3px solid rgba(255,255,255,.85);outline:3px solid var(--red);outline-offset:4px}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.demo-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:26px;box-shadow:0 6px 20px rgba(10,31,68,.07)}
+.demo-card h3{color:var(--navy);margin-bottom:8px}
+.demo-card p{color:var(--muted);margin-bottom:18px}
+.demo-card .btn{margin-right:0}
+@media(max-width:820px){.brand img{width:36px;height:36px}.nav{flex-wrap:wrap;gap:8px}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="index.html">Man<span>Bot</span></a>
+    <a class="brand" href="index.html"><img src="manbot-avatar.webp" alt="ManBot avatar">Man<span>Bot</span></a>
     <nav><a href="index.html#pricing">Pricing</a><a href="index.html#contact">Contact</a></nav>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap">
+    <img class="hero-avatar" src="manbot-avatar.webp" alt="ManBot avatar" style="width:130px;height:150px;object-fit:cover;object-position:50% 5%;border-radius:16px;margin-bottom:14px">
     <h1>Missed-Call Text-Back</h1>
     <p>Every missed call is a lost customer. This app texts them back in about a minute and drops their reply in your lead inbox — automatically, in your voice.</p>
     <span class="price-tag">$39/mo · or in the $99 Top Tier Bundle</span>
