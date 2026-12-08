@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missed-Call Text-Back — Live Demo | ManBot</title>
+<meta name="description" content="See ManBot's missed-call text-back in action: a missed call becomes a text conversation and a captured lead in about a minute.">
+<style>
+  :root{--navy:#0a1f44;--navy2:#122e63;--blue:#1d4ed8;--red:#c8102e;--ink:#14213d;--muted:#5b6b8c;--bg:#f4f6fb;--card:#fff;--line:#dbe3f2;--green:#128c4b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-weight:800;font-size:1.35rem;letter-spacing:.5px;color:#fff}
+  .brand span{color:#7db3ff}
+  .nav a{color:#dbe7ff;margin-left:20px;font-size:.95rem}
+  .hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:44px 0 40px;text-align:center}
+  .hero h1{font-size:2.2rem;margin-bottom:10px}
+  .hero p{color:#cfe0ff;max-width:640px;margin:0 auto}
+  .price-tag{display:inline-block;margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);padding:6px 16px;border-radius:999px;font-weight:700}
+  .demo{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:40px 0 56px;align-items:start}
+  .phone{background:#0b0f1a;border-radius:42px;padding:14px;box-shadow:0 24px 60px rgba(10,31,68,.35);position:sticky;top:20px}
+  .screen{background:#e9edf5;border-radius:32px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+  .notch{height:26px;background:#0b0f1a;border-radius:0 0 16px 16px;width:150px;margin:0 auto}
+  .callbar{background:#fff;padding:14px 18px;border-bottom:1px solid var(--line);text-align:center}
+  .callbar .who{font-weight:800;color:var(--navy)}
+  .callbar .num{color:var(--muted);font-size:.88rem}
+  .callbar .state{font-size:.85rem;font-weight:700;margin-top:4px}
+  .state.ringing{color:var(--blue)} .state.missed{color:var(--red)} .state.texting{color:var(--green)}
+  .msgs{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:420px}
+  .bubble{max-width:82%;padding:10px 14px;border-radius:18px;font-size:.95rem;animation:pop .25s ease}
+  .bubble.biz{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+  .bubble.cust{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+  .bubble.sys{background:transparent;color:var(--muted);font-size:.8rem;text-align:center;align-self:center;max-width:100%}
+  .typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:10px 16px;color:var(--muted);font-size:.9rem}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .replybar{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}
+  .replybar input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.95rem;outline:none}
+  .replybar input:focus{border-color:var(--blue)}
+  .replybar button{background:var(--blue);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+  .replybar button:disabled{background:#b9c6e2;cursor:not-allowed}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+  .panel h2{font-size:1.2rem;color:var(--navy);margin-bottom:6px}
+  .panel .hint{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+  .bigbtn{display:block;width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:16px;font-size:1.05rem;font-weight:800;cursor:pointer}
+  .bigbtn:hover{background:#a50d26}
+  .bigbtn:disabled{background:#d8a7b0;cursor:not-allowed}
+  .ghostbtn{display:block;width:100%;background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:12px;padding:12px;font-weight:700;cursor:pointer;margin-top:10px}
+  label{display:block;font-weight:700;color:var(--navy);font-size:.92rem;margin:14px 0 6px}
+  input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit;outline:none}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--blue)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .check{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;color:var(--ink)}
+  .check input{width:18px;height:18px}
+  .lead{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fbfdff;animation:pop .3s ease}
+  .lead .top{display:flex;justify-content:space-between;align-items:center}
+  .lead .name{font-weight:800;color:var(--navy)}
+  .lead .when{color:var(--muted);font-size:.82rem}
+  .lead .msg{margin-top:6px}
+  .tag{background:#e3f5ea;color:var(--green);font-weight:800;font-size:.72rem;padding:3px 10px;border-radius:999px;letter-spacing:.05em}
+  .empty{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:12px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.3);transition:transform .35s ease;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{background:#071633;color:#8fa8d8;text-align:center;padding:26px 0;font-size:.9rem}
+  @media(max-width:880px){.demo{grid-template-columns:1fr}.phone{position:static;max-width:400px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Man<span>Bot</span></a>
+    <nav><a href="index.html#pricing">Pricing</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Missed-Call Text-Back</h1>
+    <p>Every missed call is a lost customer. This app texts them back in about a minute and drops their reply in your lead inbox — automatically, in your voice.</p>
+    <span class="price-tag">$39/mo · or in the $99 Top Tier Bundle</span>
+  </div>
+</div>
+
+<div class="wrap demo">
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="callbar">
+          <div class="who" id="callerName">Sarah M.</div>
+          <div class="num">(432) 555-0147</div>
+          <div class="state" id="callState">Customer's phone — ready when you are</div>
+        </div>
+        <div class="msgs" id="msgs">
+          <div class="bubble sys">This is the customer's phone. Press the red button and watch what happens when nobody picks up.</div>
+        </div>
+        <div class="replybar">
+          <input id="replyInput" type="text" placeholder="Reply as the customer…" disabled>
+          <button id="replyBtn" disabled>Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>Try it</h2>
+      <p class="hint">Simulate a customer calling after hours. Nobody answers — then ManBot does.</p>
+      <button class="bigbtn" id="callBtn">📞 Simulate a missed call</button>
+      <button class="ghostbtn" id="resetBtn">Reset demo</button>
+    </div>
+
+    <div class="panel">
+      <h2>Lead inbox</h2>
+      <p class="hint">Where replies land for the business. In the real app you also get a notification the second one arrives.</p>
+      <div id="leads"><div class="empty">No leads yet — run the demo and reply as the customer.</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Settings the business sets once</h2>
+      <p class="hint">Try it with your own business name — that's exactly how it would read to your customers.</p>
+      <label for="bizName">Business name</label>
+      <input type="text" id="bizName" value="Sunset Auto Repair">
+      <label for="template">Text-back message <span style="color:var(--muted);font-weight:600">({business} fills in automatically)</span></label>
+      <textarea id="template" rows="3">Hi, this is {business} — sorry we missed your call! What can we help with?</textarea>
+      <div class="row">
+        <div>
+          <label for="delay">Reply delay</label>
+          <select id="delay">
+            <option value="3">~60 seconds (demo: 3s)</option>
+            <option value="6" selected>~60 seconds (demo: 6s)</option>
+            <option value="10">2 minutes (demo: 10s)</option>
+          </select>
+        </div>
+        <div>
+          <label for="followup">Follow-up if no reply</label>
+          <select id="followup">
+            <option value="0">None</option>
+            <option value="18" selected>One follow-up (demo: 18s)</option>
+            <option value="30">One follow-up, later (demo: 30s)</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="afterHours" checked> After hours only (or fire on any missed call)</label>
+      <label class="check"><input type="checkbox" id="quiet" checked> Quiet hours — never text late at night</label>
+      <p class="hint" style="margin-top:14px">Opt-outs are automatic: if a customer replies STOP, they never get another text.</p>
+    </div>
+
+    <div class="panel" style="text-align:center">
+      <h2>Want this answering your missed calls?</h2>
+      <p class="hint">$39/mo on its own, or part of the $99 Top Tier Bundle with response automation, the quote chaser, and lead reactivation.</p>
+      <a class="bigbtn" style="text-decoration:none" href="mailto:aaron@manbotservices.com?subject=Missed-Call%20Text-Back%20for%20my%20business">Get Missed-Call Text-Back</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">ManBot (Aaron Villa) · <a href="index.html" style="color:#cfe0ff">manbotservices.com</a> · aaron@manbotservices.com</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var msgs=document.getElementById('msgs'),
+      callState=document.getElementById('callState'),
+      callBtn=document.getElementById('callBtn'),
+      resetBtn=document.getElementById('resetBtn'),
+      replyInput=document.getElementById('replyInput'),
+      replyBtn=document.getElementById('replyBtn'),
+      leadsBox=document.getElementById('leads'),
+      toast=document.getElementById('toast');
+  var timers=[], leadCount=0, awaitingReply=false, optedOut=false, followUpSent=false;
+
+  function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+  function scrollMsgs(){msgs.scrollTop=msgs.scrollHeight;}
+  function bubble(text,cls){
+    var d=document.createElement('div');d.className='bubble '+cls;d.textContent=text;
+    msgs.appendChild(d);scrollMsgs();return d;
+  }
+  function bizName(){return document.getElementById('bizName').value.trim()||'Your Business';}
+  function fill(t){return t.replace(/\{business\}/g,bizName());}
+  function showToast(text){
+    toast.textContent=text;toast.classList.add('show');
+    later(function(){toast.classList.remove('show');},4200);
+  }
+  function setState(text,cls){callState.textContent=text;callState.className='state '+cls;}
+
+  function sendBizText(text){
+    var t=document.createElement('div');t.className='typing';t.textContent='•••';
+    msgs.appendChild(t);scrollMsgs();
+    later(function(){t.remove();bubble(text,'biz');},1100);
+  }
+
+  function scheduleFollowUp(){
+    var secs=parseInt(document.getElementById('followup').value,10);
+    if(!secs||optedOut)return;
+    later(function(){
+      if(!awaitingReply||optedOut||followUpSent)return;
+      followUpSent=true;
+      sendBizText('Just checking in — still need a hand with anything? Reply here and we\'ll take care of you. — '+bizName());
+      bubble('Follow-up sent automatically. After this, it stops — no spam, ever.','sys');
+    },secs*1000);
+  }
+
+  function addLead(message){
+    leadCount++;
+    if(leadCount===1)leadsBox.innerHTML='';
+    var now=new Date();
+    var time=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    var d=document.createElement('div');d.className='lead';
+    d.innerHTML='<div class="top"><span class="name">Sarah M. · (432) 555-0147</span><span class="tag">NEW LEAD</span></div>'+
+      '<div class="when">Missed call → texted back → replied '+time+'</div>'+
+      '<div class="msg"></div>';
+    d.querySelector('.msg').textContent='"'+message+'"';
+    leadsBox.prepend(d);
+    showToast('🔔 New lead for '+bizName()+': Sarah M. replied — check your inbox.');
+  }
+
+  callBtn.addEventListener('click',function(){
+    callBtn.disabled=true;optedOut=false;followUpSent=false;
+    setState('📞 Incoming call… ringing','ringing');
+    bubble('Sarah M. is calling '+bizName()+'…','sys');
+    later(function(){
+      setState('Missed call','missed');
+      bubble('No answer — the shop is closed. Normally, that customer is gone.','sys');
+      var delay=parseInt(document.getElementById('delay').value,10);
+      later(function(){
+        setState('💬 Text conversation','texting');
+        sendBizText(fill(document.getElementById('template').value));
+        awaitingReply=true;
+        replyInput.disabled=false;replyBtn.disabled=false;replyInput.focus();
+        scheduleFollowUp();
+      },delay*1000);
+    },3200);
+  });
+
+  function sendReply(){
+    var text=replyInput.value.trim();
+    if(!text)return;
+    replyInput.value='';
+    bubble(text,'cust');
+    if(/^stop$/i.test(text)){
+      optedOut=true;awaitingReply=false;
+      later(function(){
+        sendBizText('You\'ve been unsubscribed and will not receive more messages from '+bizName()+'.');
+        bubble('Opt-out handled automatically.','sys');
+      },700);
+      return;
+    }
+    if(awaitingReply){
+      awaitingReply=false;
+      addLead(text);
+      later(function(){
+        sendBizText('Perfect, thanks! We\'ll get right back to you when we open. — '+bizName());
+      },1400);
+    }
+  }
+  replyBtn.addEventListener('click',sendReply);
+  replyInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendReply();});
+
+  resetBtn.addEventListener('click',function(){
+    clearTimers();leadCount=0;awaitingReply=false;optedOut=false;followUpSent=false;
+    msgs.innerHTML='<div class="bubble sys">This is the customer\'s phone. Press the red button and watch what happens when nobody picks up.</div>';
+    leadsBox.innerHTML='<div class="empty">No leads yet — run the demo and reply as the customer.</div>';
+    setState('Customer\'s phone — ready when you are','');
+    callBtn.disabled=false;replyInput.disabled=true;replyBtn.disabled=true;replyInput.value='';
+  });
+})();
+</script>
+</body>
+</html>
