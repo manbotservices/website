@@ -309,13 +309,57 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
       },700);
       return;
     }
+    var polite=courtesyReply(text);
     if(awaitingReply){
       awaitingReply=false;
       addLead(text);
       later(function(){
-        sendBizText('Perfect, thanks! We\'ll get right back to you when we open. — '+bizName());
+        sendBizText(polite||('Perfect, thanks! We\'ll get right back to you when we open. — '+bizName()));
       },1400);
+    }else if(polite){
+      later(function(){sendBizText(polite);},1100);
+    }else{
+      later(function(){
+        sendBizText('Got it — thanks for the update! A real person from '+bizName()+' will follow up shortly.');
+      },1100);
     }
+  }
+
+  // Courtesy response queue: common polite phrases always get a warm answer,
+  // so a conversation never ends in silence.
+  var courtesy=[
+    {re:/\b(thank|thanks|thx|appreciate|grateful)\b/i,
+     msg:function(){return 'You\'re welcome! Happy to help — that\'s what '+bizName()+' is here for. 🇺🇸';}},
+    {re:/\b(you\'re welcome|youre welcome|no problem|anytime|my pleasure)\b/i,
+     msg:function(){return 'Anytime! We appreciate you choosing '+bizName()+'.';}},
+    {re:/\b(sorry|apolog)/i,
+     msg:function(){return 'No worries at all — no apology needed. We\'ve got you covered.';}},
+    {re:/\b(good morning)\b/i,
+     msg:function(){return 'Good morning! Thanks for reaching out to '+bizName()+' — how can we help today?';}},
+    {re:/\b(good afternoon)\b/i,
+     msg:function(){return 'Good afternoon! Thanks for reaching out to '+bizName()+' — how can we help today?';}},
+    {re:/\b(good evening)\b/i,
+     msg:function(){return 'Good evening! Thanks for reaching out to '+bizName()+' — how can we help tonight?';}},
+    {re:/^(hi|hello|hey|howdy)\b/i,
+     msg:function(){return 'Hello! Great to hear from you — '+bizName()+' here. What can we do for you?';}},
+    {re:/\b(bye|goodbye|see you|talk soon|have a good|have a great)\b/i,
+     msg:function(){return 'Take care, and thanks again for choosing '+bizName()+'! We\'re here whenever you need us. 🇺🇸';}},
+    {re:/\b(great|awesome|perfect|excellent|wonderful|fantastic|amazing|love it)\b/i,
+     msg:function(){return 'Glad to hear it! We aim to please at '+bizName()+'.';}},
+    {re:/\b(please)\b/i,
+     msg:function(){return 'Of course! Consider it done — we\'ll take care of it right away.';}},
+    {re:/^(ok|okay|sounds good|got it|will do|roger)\b/i,
+     msg:function(){return 'Perfect — we\'ll take it from here and confirm shortly. Thanks for choosing '+bizName()+'!';}},
+    {re:/^(yes|yeah|yep|sure|absolutely|definitely)\b/i,
+     msg:function(){return 'Great — consider it locked in. We\'ll confirm the details shortly!';}},
+    {re:/^(no|nope|not now|maybe later)\b/i,
+     msg:function(){return 'No problem at all — the door\'s always open at '+bizName()+' whenever you\'re ready.';}}
+  ];
+  function courtesyReply(text){
+    for(var i=0;i<courtesy.length;i++){
+      if(courtesy[i].re.test(text))return courtesy[i].msg();
+    }
+    return null;
   }
   replyBtn.addEventListener('click',sendReply);
   replyInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendReply();});
