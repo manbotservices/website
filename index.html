@@ -275,7 +275,7 @@ section h2{color:#fff}
       </div>
       <div class="demo-card">
         <h3>💵 Payroll</h3>
-        <p>Hours in, paychecks out — overtime, taxes, and deductions crunched, stubs sent, payday never missed. From $39/mo — priced by team size.</p>
+        <p>Hours in, paychecks out — overtime, taxes, and deductions crunched, stubs sent, payday never missed. <span id="payrollCardPrice">From $39/mo — priced by team size.</span></p>
         <a class="btn" href="https://manbotservices.github.io/payroll/">▶ Try the demo</a>
       </div>
       <div class="demo-card">
@@ -410,7 +410,7 @@ section h2{color:#fff}
       <div><span>Review requester — <a href="https://manbotservices.github.io/review-requester/">▶ live demo</a></span><b>$25/mo</b></div>
       <div><span>Lead-time reports — <a href="https://manbotservices.github.io/lead-time-reports/">▶ live demo</a></span><b>$25/mo</b></div>
       <div><span>Social post scheduler — <a href="https://manbotservices.github.io/social-post-scheduler/">▶ live demo</a></span><b>$25/mo</b></div>
-      <div><span>Payroll app — tiers by team size: 1–20 $39, 21–50 $79, 51–150 $99, 151+ $149 — <a href="https://manbotservices.github.io/payroll/">▶ live demo</a></span><b>from $39/mo</b></div>
+      <div><span>Payroll app — tiers by team size: 1–20 $39, 21–50 $79, 51–150 $99, 151+ $149 — <a href="https://manbotservices.github.io/payroll/">▶ live demo</a></span><b id="payrollListPrice">from $39/mo</b></div>
       <div><span>Referral engine — <a href="https://manbotservices.github.io/referral-engine/">▶ live demo</a></span><b>$19/mo</b></div>
       <div><span>Newsletter builder — <a href="https://manbotservices.github.io/newsletter-builder/">▶ live demo</a></span><b>$19/mo</b></div>
       <div><span>Recurring billing reminder — <a href="https://manbotservices.github.io/billing-reminders/">▶ live demo</a></span><b>$19/mo</b></div>
@@ -447,6 +447,7 @@ section h2{color:#fff}
       <details><summary>What does it cost to turn on real texting?</summary><p>US carriers require every business texting from a local number to register its own brand and campaign — that's the carriers' rule, not a ManBot fee. About $25 one-time per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name; approval usually takes 3–5 business days, voice works right away, and your registration stays yours even if you cancel ManBot.</p></details>
       <details><summary>What is the grandfather deal?</summary><p>The first 1,000 ManBot customers who own the Top Tier Bundle or All Access are grandfathered. Once ManBot reaches 100,000 total downloads across all apps, their bundle or All Access price drops by half forever — $99/mo becomes $49.50/mo, $199/mo becomes $99.50/mo — as long as they stay subscribed.</p></details>
       <details><summary>How do promo codes work?</summary><p>Enter your code in the promo box at the top of the page. Promo codes apply to the Top Tier Bundle and All Access only — one code per customer, and they can't stack with other offers. The discount covers your first month (or your first year, for the yearly-free code) only; after that, your regular monthly price applies.</p></details>
+      <details><summary>Can I gift an app?</summary><p>Yes — gift codes exist for individual apps too. Ask us and we'll set one up for the person you're gifting.</p></details>
     </div>
   </div>
 </section>
@@ -487,15 +488,33 @@ section h2{color:#fff}
   var allAccessEl = document.getElementById('allAccessPrice');
   var baseBundle = bundleEl ? bundleEl.innerHTML : '';
   var baseAllAccess = allAccessEl ? allAccessEl.innerHTML : '';
-  function money(n){ return '$' + n; }
+  var payrollCardEl = document.getElementById('payrollCardPrice');
+  var payrollListEl = document.getElementById('payrollListPrice');
+  var basePayrollCard = payrollCardEl ? payrollCardEl.innerHTML : '';
+  var basePayrollList = payrollListEl ? payrollListEl.innerHTML : '';
+  function resetPayroll(){
+    if(payrollCardEl) payrollCardEl.innerHTML = basePayrollCard;
+    if(payrollListEl) payrollListEl.innerHTML = basePayrollList;
+  }
+  function applyPayrollGift(){
+    if(payrollCardEl) payrollCardEl.innerHTML = '<b>$0/mo</b> \u2014 free for your first year';
+    if(payrollListEl) payrollListEl.innerHTML = '$0 \u2014 first year free';
+  }  function money(n){ return '$' + n; }
   function applyPromo(){
     var code = (input.value || '').trim().toUpperCase();
+    if(code === 'COLBIE'){
+      result.textContent = 'Payroll is free for 1 year \u2014 welcome, Colbie!';
+      result.className = 'promo-result ok';
+      applyPayrollGift();
+      return;
+    }
     var deal = CODES[code];
     if(!deal){
       result.textContent = "That code isn't valid \u2014 check spelling and try again.";
       result.className = 'promo-result err';
       return;
     }
+    resetPayroll();
     result.textContent = code + ' applied \u2014 ' + deal.label + ' on the Top Tier Bundle and All Access.';
     result.className = 'promo-result ok';
     if(bundleEl){
