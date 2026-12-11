@@ -117,12 +117,44 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
 .demo-card .btn{margin-right:0}
 @media(max-width:820px){.brand img{width:36px;height:36px}.nav{flex-wrap:wrap;gap:8px}}
 
+
+/* ManBot header revision 2026-12-10: avatar on the right, full header height; brand text fills header height */
+header .nav{padding:0;align-items:stretch;min-height:132px}
+header .brand{font-size:3rem;line-height:1;align-self:center;white-space:nowrap}
+header .nav nav{display:flex;align-items:center}
+header .header-avatar{height:132px;width:132px;object-fit:contain;background:var(--navy-deep);margin-left:auto;align-self:stretch;border-left:3px solid var(--red);display:block}
+@media(max-width:820px){header .nav{min-height:88px}header .brand{font-size:1.9rem}header .header-avatar{height:88px;width:88px}}
+
+
+/* Main-page revision 2026-12-10: matte flat red background; glossy navy tiles, white star borders, gold info text; demo tiles in rows of 3 */
+body{background:#a6192e}
+section h2{color:#fff}
+.sub{color:#ffe3e8}
+.svc,.step,.pcard,.demo-card,.prices,.faq details{background:linear-gradient(160deg,#1a4488 0%,#122e63 45%,#0a1f44 100%);border:3px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.svc::after,.step::after,.pcard::after,.demo-card::after{content:"\2605  \2605  \2605  \2605  \2605";color:#fff;font-size:.7rem;letter-spacing:8px;display:block;text-align:center;margin-top:14px;opacity:.9}
+.svc h3,.step h3,.pcard h3,.demo-card h3{color:#fff}
+.svc p,.step p,.pcard li,.demo-card p{color:var(--gold)}
+.price{color:var(--gold)}
+.price small{color:#ffe9a8}
+.was{color:#d7c48a}
+.save{color:#fff}
+.prices div{border-bottom:1px solid rgba(255,255,255,.25)}
+.prices span{color:var(--gold)}
+.prices b{color:var(--gold)}
+.prices a{color:#9ec2ff}
+.faq summary{color:#fff}
+.faq p{color:var(--gold)}
+.fine{color:var(--gold)}
+.demos{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.demos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.demos{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <div class="brand"><img src="manbot-avatar.webp" alt="ManBot avatar">Man<span>Bot</span></div>
+    <div class="brand">Man<span>Bot</span></div>
     <nav>
       <a href="#services">Services</a>
       <a href="#demos">Live Demos</a>
@@ -130,6 +162,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
+      <img class="header-avatar" src="manbot-avatar.webp" alt="ManBot avatar">
   </div>
 </header>
 
@@ -160,7 +193,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   </div>
 </section>
 
-<section style="background:#fff">
+<section style="background:transparent">
   <div class="wrap">
     <h2>How the automation works</h2>
     <p class="sub">Three steps, then it runs itself.</p>
@@ -316,7 +349,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   </div>
 </section>
 
-<section style="background:#fff">
+<section style="background:transparent">
   <div class="wrap">
     <h2>Every app, one flat price</h2>
     <p class="sub">Pick what your business needs. Video Creator is a separate $5/mo standalone for creators.</p>
