@@ -165,43 +165,128 @@ section h2{color:#fff}
 @media(max-width:820px){.promo-row{flex-direction:column}.promo-row .btn{text-align:center}}
 
 
+
+/* ===== Swipeable pages redesign 2026-12-13 ===== */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{flex:0 0 auto}
+header .nav{padding:8px 0 0;flex-direction:column;align-items:stretch;gap:6px}
+header .brand{font-size:1.9rem;text-align:center}
+.tabbar{display:flex;align-items:center;gap:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 2px 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:rgba(255,255,255,.10);color:#dbe7ff;border:2px solid transparent;border-radius:999px;padding:8px 12px;font-weight:800;font-size:.92rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tab.active{background:var(--gold);color:var(--navy);border-color:#fff}
+.tab:focus-visible,.arrow:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.arrow{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;margin-bottom:6px}
+.arrow:disabled{opacity:.3;cursor:default}
+.pager{flex:1 1 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.page section{padding:26px 0}
+.page h2{font-size:1.55rem}
+.page .sub{margin-bottom:18px;font-size:.98rem}
+.swipe-hint{text-align:center;color:#ffe9a8;font-weight:700;padding:10px 16px 2px;font-size:.95rem}
+footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
+/* compact tiles everywhere */
+.demos{grid-template-columns:repeat(4,1fr);gap:12px}
+.demo-card{padding:14px;border-radius:12px;display:flex;flex-direction:column}
+.demo-card h3{font-size:1rem;margin-bottom:5px}
+.demo-card p{font-size:.86rem;margin-bottom:10px;flex:1}
+.demo-card .btn{padding:8px 12px;font-size:.88rem;text-align:center}
+.demo-card::after,.svc::after,.step::after{margin-top:8px;font-size:.55rem;letter-spacing:5px}
+.services{grid-template-columns:repeat(5,1fr);gap:10px}
+.svc{padding:14px 10px}
+.svc .ic{font-size:1.5rem;margin-bottom:5px}
+.svc h3{font-size:.92rem}.svc p{font-size:.82rem}
+.steps{gap:10px}.step{padding:16px}
+.hero{padding:26px 0 30px}
+.hero h1{font-size:2.5rem}
+.hero p.lead{font-size:1.05rem;margin-bottom:18px}
+.hero .btn{margin-bottom:10px}
+.promo-panel{max-width:560px;margin:0 auto;background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold);border-radius:14px;padding:18px 20px}
+.promo-panel h2{color:var(--gold);font-size:1.3rem}
+.promo-box{margin-top:10px;max-width:none}
+.cards{gap:14px}.pcard{padding:22px 18px}
+.fine{font-size:1.02rem}
+.prices div{padding:9px 14px;font-size:.94rem;gap:12px}
+.faq details{padding:13px 16px}
+/* Creator page: charcoal + neon */
+#page-creator{background:#2b2b2e}
+#page-creator .demo-card{background:linear-gradient(160deg,#1c1c1f,#0d0d10);border:2px solid #7c3aed;box-shadow:0 0 14px rgba(124,58,237,.35)}
+#page-creator .demo-card:nth-child(3n+2){border-color:#a3e635;box-shadow:0 0 14px rgba(163,230,53,.3)}
+#page-creator .demo-card:nth-child(3n){border-color:#38bdf8;box-shadow:0 0 14px rgba(56,189,248,.3)}
+#page-creator .demo-card p{color:#d8d8e0}
+#page-creator .demo-card::after{content:""}
+#page-creator .btn{background:linear-gradient(180deg,#8b5cf6,#6d28d9)}
+/* Personal page */
+.personal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcat{background:linear-gradient(160deg,#1a4488,#0a1f44);border:3px solid #fff;border-radius:14px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.pcat .ic{font-size:1.7rem}
+.pcat h3{color:#fff;font-size:1.1rem;margin:4px 0 8px}
+.pcat ul{list-style:none}
+.pcat li{color:var(--gold);font-size:.9rem;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.pcat li:last-child{border-bottom:none}
+.pcat li b{color:#fff}
+.soon{display:inline-block;background:var(--red-bright);color:#fff;font-weight:800;font-size:.7rem;letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.pcat .btn{margin-top:12px;padding:8px 12px;font-size:.88rem}
+@media(max-width:900px){.demos{grid-template-columns:repeat(3,1fr)}.services{grid-template-columns:repeat(3,1fr)}.personal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+  header .brand{font-size:1.45rem}
+  .tab{font-size:.82rem;padding:7px 9px}
+  .arrow{width:32px;height:32px}
+  .wrap{padding:0 12px}
+  .hero h1{font-size:1.75rem}
+  .hero-avatar{max-height:170px}
+  .hero .btn{display:block;text-align:center;margin-right:0}
+  .demos{grid-template-columns:repeat(2,1fr);gap:9px}
+  .demo-card{padding:11px}
+  .demo-card h3{font-size:.9rem}
+  .demo-card p{font-size:.79rem;line-height:1.4}
+  .demo-card .btn{font-size:.8rem;padding:7px 6px}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .personal-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .prices div{font-size:.86rem;padding:8px 10px}
+  .page section{padding:18px 0}
+}
+@media(min-width:1100px){.wrap{max-width:1180px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <div class="brand">Man<span>Bot</span></div>
-    <nav>
-      <a href="#services">Services</a>
-      <a href="#demos">Live Demos</a>
-      <a href="#pricing">Automation Apps</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="tabbar">
+      <button class="arrow" id="prevPage" type="button" aria-label="Previous page">‹</button>
+      <nav class="tabs" role="tablist" aria-label="ManBot pages">
+        <button class="tab active" type="button" role="tab" data-goto="0">🏠 Home</button>
+        <button class="tab" type="button" role="tab" data-goto="1">🏷️ Deals</button>
+        <button class="tab" type="button" role="tab" data-goto="2">💼 Business Apps</button>
+        <button class="tab" type="button" role="tab" data-goto="3">🎬 Creator Apps</button>
+        <button class="tab" type="button" role="tab" data-goto="4">🌱 Personal Apps</button>
+      </nav>
+      <button class="arrow" id="nextPage" type="button" aria-label="Next page">›</button>
+    </div>
   </div>
 </header>
-
+<main class="pager" id="pager">
+<div class="page" id="page-home" data-page="0" role="tabpanel" aria-label="Home">
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
       <h1>Automation that feels like a hire, priced like software.</h1>
       <p class="lead">ManBot apps run locally on your device — so your business replies, follows up, and reports back like a person did it. No AI hype, no extra hire.</p>
-      <a class="btn" href="#pricing">See the apps</a>
+      <a class="btn" href="#business">See the apps</a>
+      <a class="btn ghost" href="#deals">🏷️ Deals &amp; promo codes</a>
       <a class="btn ghost" href="demo.html">▶ Missed-call demo</a>
       <a class="btn ghost" href="mailto:aaron@manbotservices.com">Email Aaron</a>
-      <div class="promo-box">
-        <label for="promoCode">Have a promo code? Enter it here.</label>
-        <div class="promo-row">
-          <input id="promoCode" type="text" placeholder="ENTER CODE" autocomplete="off" spellcheck="false">
-          <button class="btn" id="promoApply" type="button">Apply code</button>
-        </div>
-        <div class="promo-result" id="promoResult" aria-live="polite"></div>
-      </div>
     </div>
     <img class="hero-avatar" src="manbot-avatar.webp" alt="ManBot — suited mascot with a CRT monitor head, American patriotic theme">
   </div>
 </div>
 
+<div class="swipe-hint">👈 Swipe or tap a tab: Deals · Business Apps · Creator Apps · Personal Apps 👉</div>
 <section id="services">
   <div class="wrap">
     <h2>Online services by ManBot</h2>
@@ -228,7 +313,180 @@ section h2{color:#fff}
   </div>
 </section>
 
-<section id="demos">
+<section class="trustbar" aria-label="ManBot values">
+  <div class="tb-title">Built Different</div>
+  <ul>
+    <li>Private &amp; Secure</li>
+    <li>No Data Harvesting</li>
+    <li>No Data-Center Clouds</li>
+    <li>No Electric-Grid Spikes</li>
+  </ul>
+  <p>ManBot runs lean and local-minded: your customer data stays yours, nothing is harvested or sold, and smart automation does the work without giant data centers straining the grid.</p>
+</section>
+</div>
+<div class="page" id="page-deals" data-page="1" role="tabpanel" aria-label="Deals, bundles and promos">
+<section id="deals"><div class="wrap"><div class="promo-panel"><h2>★ Promos ★</h2>      <div class="promo-box">
+        <label for="promoCode">Have a promo code? Enter it here.</label>
+        <div class="promo-row">
+          <input id="promoCode" type="text" placeholder="ENTER CODE" autocomplete="off" spellcheck="false">
+          <button class="btn" id="promoApply" type="button">Apply code</button>
+        </div>
+        <div class="promo-result" id="promoResult" aria-live="polite"></div>
+      </div>
+</div></div></section>
+<section id="pricing">
+  <div class="wrap">
+    <h2>Automation app pricing</h2>
+    <p class="sub">Most apps are one flat monthly price. Payroll, Low-Stock Alerter, and Weekly Schedule are priced by size — pick the tier that fits your team or your shelves. Bundle the money apps, mix and match with BOGO, or take everything.</p>
+    <div class="cards">
+      <div class="pcard">
+        <h3>Build Your Own</h3>
+        <div class="price">Buy 2, get 1 free</div>
+        <ul>
+          <li>Mix and match any business apps</li>
+          <li>The free app is the lowest-priced of the three</li>
+          <li>Example: Appointment reminders ($29) + Review requester ($25) + Lead-time reports ($25) = pay <b>$54</b> instead of $79</li>
+        </ul>
+        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="mailto:aaron@manbotservices.com?subject=ManBot%20apps%20—%20Build%20Your%20Own">Get started</a>
+      </div>
+      <div class="pcard hot">
+        <div class="badge">MOST POPULAR</div>
+        <h3>Top Tier Bundle</h3>
+        <div class="price" id="bundlePrice">$99<small>/mo</small></div>
+        <p><span class="was">$166/mo</span> &nbsp;<span class="save">Save $67 (40%)</span></p>
+        <ul>
+          <li>Missed-call text-back — $39/mo</li>
+          <li>Response automation (email + calls) — $49/mo</li>
+          <li>Quote &amp; invoice chaser — $39/mo</li>
+          <li>Lead reactivation — $39/mo</li>
+          <li>One price for the apps that find or recover money first</li>
+        </ul>
+        <a class="btn" href="https://square.link/u/7HVWEwDl" target="_blank" rel="noopener">Subscribe — Top Tier Bundle $99/mo</a>
+      </div>
+      <div class="pcard">
+        <h3>All Access</h3>
+        <div class="price" id="allAccessPrice">$199<small>/mo</small></div>
+        <p>Every business app in the suite</p>
+        <ul>
+          <li>All 16 automation apps, one price</li>
+          <li>Individual total ~$434/mo at entry tiers</li>
+          <li>Includes the top tier of Payroll, Low-Stock Alerter, and Weekly Schedule</li>
+          <li>New apps included as they launch</li>
+        </ul>
+        <a class="btn" href="https://square.link/u/Lg1PRQHg" target="_blank" rel="noopener">Subscribe — All Access $199/mo</a>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
+      <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.25rem">★ Refer a Bundle ★</div>
+      <p style="margin:12px 0 0;font-size:clamp(1.15rem,3.5vw,1.6rem);line-height:1.35;color:#f2c14e">Know another business owner? Refer them to the Top Tier Bundle — <b>they get 50% off their first month</b>, and <b>you get a month free</b>. Everybody wins.</p>
+    </div>
+    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
+      <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.25rem">★ Grandfathered for Life ★</div>
+      <p style="margin:12px 0 0;font-size:clamp(1.15rem,3.5vw,1.6rem);line-height:1.35;color:#f2c14e">Be one of the first 1,000 ManBot customers on the Top Tier Bundle or All Access — and when ManBot hits 100,000 downloads, your price drops by half, forever.</p>
+      <p style="margin:12px 0 0;font-size:1.05rem;line-height:1.45;color:#e8eefc">Bundle $99/mo → $49.50/mo. All Access $199/mo → $99.50/mo. Locked in for life as long as you stay subscribed. Only bundle and All Access owners among the first 1,000 customers qualify.</p>
+    </div>
+    <ul class="fine">
+      <li>Refer a Bundle: when your referral buys the full Top Tier Bundle, they get 50% off month one and you get one month free. Refer as many as you like — a free month for every bundle you bring in.</li>
+      <li>Bundle and BOGO do not stack — the bundle price is already the discount; BOGO applies to individual apps only.</li>
+      <li>BOGO free app is always the cheapest in the group.</li>
+      <li>Annual billing: pay yearly, get 2 months free on any plan.</li>
+      <li>Launch offer: the first 100 customers lock the Top Tier Bundle at <b>$79/mo for life</b>.</li>
+      <li>Paying today: secure card checkout by Square for the Top Tier Bundle and All Access (auto-renews monthly, cancel anytime), or Cash App to <b>$ManBotservices</b> as a manual monthly alternative. <a href="#pay" style="color:#9ec2ff">How to pay ↓</a></li>
+    </ul>
+  </div>
+</section>
+
+<section style="background:transparent">
+  <div class="wrap">
+    <h2>Every app, one flat price</h2>
+    <p class="sub">Pick what your business needs. Video Creator is a separate $1.99/mo standalone for creators.</p>
+    <div class="prices">
+      <div><span>Missed-call text-back — <a href="demo.html">▶ live demo</a></span><b>$39/mo</b></div>
+      <div><span>Response automation (email + calls) — <a href="https://manbotservices.github.io/response-automation/">▶ live demo</a></span><b>$49/mo</b></div>
+      <div><span>Quote &amp; invoice chaser — <a href="https://manbotservices.github.io/quote-invoice-chaser/">▶ live demo</a></span><b>$39/mo</b></div>
+      <div><span>Lead reactivation — <a href="https://manbotservices.github.io/lead-reactivation/">▶ live demo</a></span><b>$39/mo</b></div>
+      <div><span>Appointment reminders / no-show reducer — <a href="https://manbotservices.github.io/appointment-reminders/">▶ live demo</a></span><b>$29/mo</b></div>
+      <div><span>Review requester — <a href="https://manbotservices.github.io/review-requester/">▶ live demo</a></span><b>$25/mo</b></div>
+      <div><span>Lead-time reports — <a href="https://manbotservices.github.io/lead-time-reports/">▶ live demo</a></span><b>$25/mo</b></div>
+      <div><span>Social post scheduler — <a href="https://manbotservices.github.io/social-post-scheduler/">▶ live demo</a></span><b>$25/mo</b></div>
+      <div><span>Payroll app — tiers by team size: 1–20 $39, 21–50 $79, 51–150 $99, 151+ $149 — <a href="https://manbotservices.github.io/payroll/">▶ live demo</a></span><b id="payrollListPrice">from $39/mo</b></div>
+      <div><span>Referral engine — <a href="https://manbotservices.github.io/referral-engine/">▶ live demo</a></span><b>$19/mo</b></div>
+      <div><span>Newsletter builder — <a href="https://manbotservices.github.io/newsletter-builder/">▶ live demo</a></span><b>$19/mo</b></div>
+      <div><span>Recurring billing reminder — <a href="https://manbotservices.github.io/billing-reminders/">▶ live demo</a></span><b>$19/mo</b></div>
+      <div><span>FAQ auto-responder — <a href="https://manbotservices.github.io/faq-auto-responder/">▶ live demo</a></span><b>$19/mo</b></div>
+      <div><span>Birthday &amp; anniversary offers — <a href="https://manbotservices.github.io/birthday-offers/">▶ live demo</a></span><b>$15/mo</b></div>
+      <div><span>Low-stock alerter — tiers by items: up to 50 $19, 51–200 $39, 201–500 $79, 501+ $129 — <a href="https://manbotservices.github.io/low-stock-alerter/">▶ live demo</a></span><b>from $19/mo</b></div>
+      <div><span>Weekly Schedule (daily reminders / swaps) — tiers by team size: 1–20 $15, 21–50 $29, 51–150 $49, 151+ $99 — <a href="https://manbotservices.github.io/shift-board/">▶ live demo</a></span><b>from $15/mo</b></div>
+      <div><span>Video Creator (standalone for creators) — <a href="https://manbotservices.github.io/video-creator/">▶ live demo</a></span><b>$1.99/mo</b></div>
+      <div><span>Multi-Poster (one post, every platform) — <a href="https://manbotservices.github.io/multi-poster/">▶ live demo</a></span><b>$29/mo</b></div>
+      <div><span>Comment Auto-Responder (answers your comments everywhere) — <a href="https://manbotservices.github.io/comment-responder/">▶ live demo</a></span><b>$19/mo</b></div>
+      <div><span>GIF &amp; Meme Maker (memes and GIFs on your device) — <a href="https://manbotservices.github.io/meme-maker/">▶ live demo</a></span><b>$4.99/mo</b></div>
+      <div><span>Content Finder (daily hot-button topics to search) — <a href="https://manbotservices.github.io/content-finder/">▶ live demo</a></span><b>$14.99/mo</b></div>
+      <div><span>Music Studio (royalty-free loops + vocals) — <a href="https://manbotservices.github.io/music-studio/">▶ live demo</a></span><b>$9.99/mo</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="pay">
+  <div class="wrap">
+    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
+      <h2 style="color:#f2c14e;margin-bottom:10px">★ Subscribe by Card — Secure Checkout by Square ★</h2>
+      <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Card checkout is live. Subscribe in minutes through Square's secure checkout — your plan auto-renews monthly, and you can cancel anytime. Apple Pay and Google Pay may be available at Square checkout if your device is eligible.</p>
+      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="https://square.link/u/7HVWEwDl" target="_blank" rel="noopener">Subscribe — Top Tier Bundle $99/mo</a><a class="btn" href="https://square.link/u/Lg1PRQHg" target="_blank" rel="noopener">Subscribe — All Access $199/mo</a></p>
+      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Have a promo code? The Square links above are regular price — email <a href="mailto:aaron@manbotservices.com" style="color:#9ec2ff;font-weight:700">aaron@manbotservices.com</a> BEFORE subscribing so your discount is honored manually.</p>
+      <h3 style="color:#f2c14e;margin:24px 0 10px">Prefer Cash App? Pay $ManBotservices manually</h3>
+      <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Founding installs are set up by hand, and Cash App payment is simple:</p>
+      <ol style="color:#e8eefc;font-size:1.15rem;line-height:1.6;margin:14px 0 14px 22px">
+        <li>Email <a href="mailto:aaron@manbotservices.com" style="color:#9ec2ff;font-weight:700">aaron@manbotservices.com</a> with the app or bundle you want — mention any promo code in that email and it will be honored manually.</li>
+        <li>Pay the monthly amount to <b style="color:#f2c14e">$ManBotservices</b> on Cash App, and put the app name + your email in the payment note so Aaron can match your payment to your order.</li>
+        <li>Aaron confirms your payment and sets up your founding install manually.</li>
+      </ol>
+      <p style="margin:16px 0"><a class="btn ghost" href="https://cash.app/$ManBotservices" target="_blank" rel="noopener">Pay $ManBotservices on Cash App</a></p>
+      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: Cash App payments are manual each month — you'll send each month's payment yourself. For automatic monthly billing, use the Square subscription links above.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
+      <h2 style="color:#f2c14e;margin-bottom:10px">Turning on real texting — what it costs</h2>
+      <p style="color:#e8eefc">US carriers require every business texting from a local number to register its own brand and campaign — that's not a ManBot fee, it's the carriers' rule, and it applies no matter who sells you the app. One-time carrier registration is about $25 per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name, with your number and your business name on every text. Carrier approval usually takes 3–5 business days — voice calls work right away, texts start once approved. Your registration stays yours even if you cancel ManBot.</p>
+      <p style="color:#f2c14e;font-weight:700;margin-top:12px">One missed job is worth more than the one-time fee — the app pays for itself the first week it catches a lead you'd have lost.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">Straight answers, no hype.</p>
+    <div class="faq">
+      <details><summary>Is this real AI?</summary><p>No — it's smart automation that runs locally on your device, tuned to feel like a person replied. That's why it's reliable and affordable.</p></details>
+      <details><summary>Can I mix the bundle with BOGO?</summary><p>No — pick the deal that saves you more. The bundle is already discounted.</p></details>
+      <details><summary>How does Refer a Bundle work?</summary><p>Send another business owner our way. When they buy the full Top Tier Bundle, they get 50% off their first month and you get a month free. No limit — every bundle you refer earns you another free month.</p></details>
+      <details><summary>What if I only need one app?</summary><p>Buy it on its own at the individual price, or add two more and get the cheapest free.</p></details>
+      <details><summary>Can I cancel?</summary><p>Monthly plans can be cancelled anytime; annual plans get 2 months free up front.</p></details>
+      <details><summary>What does it cost to turn on real texting?</summary><p>US carriers require every business texting from a local number to register its own brand and campaign — that's the carriers' rule, not a ManBot fee. About $25 one-time per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name; approval usually takes 3–5 business days, voice works right away, and your registration stays yours even if you cancel ManBot.</p></details>
+      <details><summary>What is the grandfather deal?</summary><p>The first 1,000 ManBot customers who own the Top Tier Bundle or All Access are grandfathered. Once ManBot reaches 100,000 total downloads across all apps, their bundle or All Access price drops by half forever — $99/mo becomes $49.50/mo, $199/mo becomes $99.50/mo — as long as they stay subscribed.</p></details>
+      <details><summary>How do promo codes work?</summary><p>Enter your code in the promo box on the Deals page (swipe or tap Deals at the top). Promo codes apply to the Top Tier Bundle and All Access only — one code per customer, and they can't stack with other offers. The discount covers your first month (or your first year, for the yearly-free code) only; after that, your regular monthly price applies. The Square subscription links are regular price, so if you have a promo code, email aaron@manbotservices.com BEFORE subscribing so your discount is honored manually.</p></details>
+      <details><summary>How do I pay?</summary><p>For the Top Tier Bundle and All Access, subscribe by card through Square's secure checkout — <a href="https://square.link/u/7HVWEwDl" target="_blank" rel="noopener">Top Tier Bundle $99/mo</a> or <a href="https://square.link/u/Lg1PRQHg" target="_blank" rel="noopener">All Access $199/mo</a>. Your plan auto-renews monthly and you can cancel anytime; Apple Pay and Google Pay may be available at Square checkout if your device is eligible. Prefer Cash App? Pay $ManBotservices manually each month: email aaron@manbotservices.com with the app or bundle you want, pay on Cash App with the app name + your email in the payment note, and Aaron confirms and sets up your founding install manually. For any other app, email aaron@manbotservices.com to get started. Have a promo code? The Square links are regular price — email us BEFORE subscribing so your discount is honored manually.</p></details>
+      <details><summary>Can I gift an app?</summary><p>Yes — gift codes exist for individual apps too. Ask us and we'll set one up for the person you're gifting.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Ready to put ManBot to work?</h2>
+    <p>Tell Aaron what your business needs and he'll set it up.</p>
+    <a class="btn" href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a>
+  </div>
+</div>
+
+</div>
+<div class="page" id="page-business" data-page="2" role="tabpanel" aria-label="Business App Store">
+<section id="business">
   <div class="wrap">
     <h2>★ Live demos ★</h2>
     <p class="sub">Try the money apps right in your browser — type in your own business name and watch ManBot work. All sixteen automation apps have live demos.</p>
@@ -317,7 +575,9 @@ section h2{color:#fff}
   </div>
 </section>
 
-<section id="content-creation">
+</div>
+<div class="page" id="page-creator" data-page="3" role="tabpanel" aria-label="Content Creator App Store">
+<section id="creator">
   <div class="wrap">
     <h2>★ Content Creation ★</h2>
     <p class="sub">Creator apps with the Video Creator look — charcoal and neon, built to run locally on your device. Make videos, then post them everywhere.</p>
@@ -356,165 +616,53 @@ section h2{color:#fff}
   </div>
 </section>
 
-<section id="pricing">
-  <div class="wrap">
-    <h2>Automation app pricing</h2>
-    <p class="sub">Most apps are one flat monthly price. Payroll, Low-Stock Alerter, and Weekly Schedule are priced by size — pick the tier that fits your team or your shelves. Bundle the money apps, mix and match with BOGO, or take everything.</p>
-    <div class="cards">
-      <div class="pcard">
-        <h3>Build Your Own</h3>
-        <div class="price">Buy 2, get 1 free</div>
-        <ul>
-          <li>Mix and match any business apps</li>
-          <li>The free app is the lowest-priced of the three</li>
-          <li>Example: Appointment reminders ($29) + Review requester ($25) + Lead-time reports ($25) = pay <b>$54</b> instead of $79</li>
-        </ul>
-        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="mailto:aaron@manbotservices.com?subject=ManBot%20apps%20—%20Build%20Your%20Own">Get started</a>
-      </div>
-      <div class="pcard hot">
-        <div class="badge">MOST POPULAR</div>
-        <h3>Top Tier Bundle</h3>
-        <div class="price" id="bundlePrice">$99<small>/mo</small></div>
-        <p><span class="was">$166/mo</span> &nbsp;<span class="save">Save $67 (40%)</span></p>
-        <ul>
-          <li>Missed-call text-back — $39/mo</li>
-          <li>Response automation (email + calls) — $49/mo</li>
-          <li>Quote &amp; invoice chaser — $39/mo</li>
-          <li>Lead reactivation — $39/mo</li>
-          <li>One price for the apps that find or recover money first</li>
-        </ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Top%20Tier%20Bundle">Get the bundle</a>
-      </div>
-      <div class="pcard">
-        <h3>All Access</h3>
-        <div class="price" id="allAccessPrice">$199<small>/mo</small></div>
-        <p>Every business app in the suite</p>
-        <ul>
-          <li>All 16 automation apps, one price</li>
-          <li>Individual total ~$434/mo at entry tiers</li>
-          <li>Includes the top tier of Payroll, Low-Stock Alerter, and Weekly Schedule</li>
-          <li>New apps included as they launch</li>
-        </ul>
-        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="mailto:aaron@manbotservices.com?subject=ManBot%20All%20Access">Go All Access</a>
-      </div>
-    </div>
-    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
-      <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.6rem">★ Refer a Bundle ★</div>
-      <p style="margin:12px 0 0;font-size:2.1rem;line-height:1.35;color:#f2c14e">Know another business owner? Refer them to the Top Tier Bundle — <b>they get 50% off their first month</b>, and <b>you get a month free</b>. Everybody wins.</p>
-    </div>
-    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
-      <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.6rem">★ Grandfathered for Life ★</div>
-      <p style="margin:12px 0 0;font-size:2.1rem;line-height:1.35;color:#f2c14e">Be one of the first 1,000 ManBot customers on the Top Tier Bundle or All Access — and when ManBot hits 100,000 downloads, your price drops by half, forever.</p>
-      <p style="margin:12px 0 0;font-size:1.5rem;line-height:1.4;color:#e8eefc">Bundle $99/mo → $49.50/mo. All Access $199/mo → $99.50/mo. Locked in for life as long as you stay subscribed. Only bundle and All Access owners among the first 1,000 customers qualify.</p>
-    </div>
-    <ul class="fine">
-      <li>Refer a Bundle: when your referral buys the full Top Tier Bundle, they get 50% off month one and you get one month free. Refer as many as you like — a free month for every bundle you bring in.</li>
-      <li>Bundle and BOGO do not stack — the bundle price is already the discount; BOGO applies to individual apps only.</li>
-      <li>BOGO free app is always the cheapest in the group.</li>
-      <li>Annual billing: pay yearly, get 2 months free on any plan.</li>
-      <li>Launch offer: the first 100 customers lock the Top Tier Bundle at <b>$79/mo for life</b>.</li>
-      <li>Paying today: Cash App to <b>$ManBotservices</b> — manual monthly payment, no automatic recurring billing yet. <a href="#pay" style="color:#9ec2ff">How to pay ↓</a></li>
-    </ul>
-  </div>
-</section>
-
-<section style="background:transparent">
-  <div class="wrap">
-    <h2>Every app, one flat price</h2>
-    <p class="sub">Pick what your business needs. Video Creator is a separate $1.99/mo standalone for creators.</p>
-    <div class="prices">
-      <div><span>Missed-call text-back — <a href="demo.html">▶ live demo</a></span><b>$39/mo</b></div>
-      <div><span>Response automation (email + calls) — <a href="https://manbotservices.github.io/response-automation/">▶ live demo</a></span><b>$49/mo</b></div>
-      <div><span>Quote &amp; invoice chaser — <a href="https://manbotservices.github.io/quote-invoice-chaser/">▶ live demo</a></span><b>$39/mo</b></div>
-      <div><span>Lead reactivation — <a href="https://manbotservices.github.io/lead-reactivation/">▶ live demo</a></span><b>$39/mo</b></div>
-      <div><span>Appointment reminders / no-show reducer — <a href="https://manbotservices.github.io/appointment-reminders/">▶ live demo</a></span><b>$29/mo</b></div>
-      <div><span>Review requester — <a href="https://manbotservices.github.io/review-requester/">▶ live demo</a></span><b>$25/mo</b></div>
-      <div><span>Lead-time reports — <a href="https://manbotservices.github.io/lead-time-reports/">▶ live demo</a></span><b>$25/mo</b></div>
-      <div><span>Social post scheduler — <a href="https://manbotservices.github.io/social-post-scheduler/">▶ live demo</a></span><b>$25/mo</b></div>
-      <div><span>Payroll app — tiers by team size: 1–20 $39, 21–50 $79, 51–150 $99, 151+ $149 — <a href="https://manbotservices.github.io/payroll/">▶ live demo</a></span><b id="payrollListPrice">from $39/mo</b></div>
-      <div><span>Referral engine — <a href="https://manbotservices.github.io/referral-engine/">▶ live demo</a></span><b>$19/mo</b></div>
-      <div><span>Newsletter builder — <a href="https://manbotservices.github.io/newsletter-builder/">▶ live demo</a></span><b>$19/mo</b></div>
-      <div><span>Recurring billing reminder — <a href="https://manbotservices.github.io/billing-reminders/">▶ live demo</a></span><b>$19/mo</b></div>
-      <div><span>FAQ auto-responder — <a href="https://manbotservices.github.io/faq-auto-responder/">▶ live demo</a></span><b>$19/mo</b></div>
-      <div><span>Birthday &amp; anniversary offers — <a href="https://manbotservices.github.io/birthday-offers/">▶ live demo</a></span><b>$15/mo</b></div>
-      <div><span>Low-stock alerter — tiers by items: up to 50 $19, 51–200 $39, 201–500 $79, 501+ $129 — <a href="https://manbotservices.github.io/low-stock-alerter/">▶ live demo</a></span><b>from $19/mo</b></div>
-      <div><span>Weekly Schedule (daily reminders / swaps) — tiers by team size: 1–20 $15, 21–50 $29, 51–150 $49, 151+ $99 — <a href="https://manbotservices.github.io/shift-board/">▶ live demo</a></span><b>from $15/mo</b></div>
-      <div><span>Video Creator (standalone for creators) — <a href="https://manbotservices.github.io/video-creator/">▶ live demo</a></span><b>$1.99/mo</b></div>
-      <div><span>Multi-Poster (one post, every platform) — <a href="https://manbotservices.github.io/multi-poster/">▶ live demo</a></span><b>$29/mo</b></div>
-      <div><span>Comment Auto-Responder (answers your comments everywhere) — <a href="https://manbotservices.github.io/comment-responder/">▶ live demo</a></span><b>$19/mo</b></div>
-      <div><span>GIF &amp; Meme Maker (memes and GIFs on your device) — <a href="https://manbotservices.github.io/meme-maker/">▶ live demo</a></span><b>$4.99/mo</b></div>
-      <div><span>Content Finder (daily hot-button topics to search) — <a href="https://manbotservices.github.io/content-finder/">▶ live demo</a></span><b>$14.99/mo</b></div>
-      <div><span>Music Studio (royalty-free loops + vocals) — <a href="https://manbotservices.github.io/music-studio/">▶ live demo</a></span><b>$9.99/mo</b></div>
-    </div>
-  </div>
-</section>
-
-<section id="pay">
-  <div class="wrap">
-    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
-      <h2 style="color:#f2c14e;margin-bottom:10px">★ Pay with Cash App — $ManBotservices ★</h2>
-      <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Founding installs are set up by hand, and payment is simple:</p>
-      <ol style="color:#e8eefc;font-size:1.15rem;line-height:1.6;margin:14px 0 14px 22px">
-        <li>Email <a href="mailto:aaron@manbotservices.com" style="color:#9ec2ff;font-weight:700">aaron@manbotservices.com</a> with the app or bundle you want — mention any promo code in that email and it will be honored manually.</li>
-        <li>Pay the monthly amount to <b style="color:#f2c14e">$ManBotservices</b> on Cash App, and put the app name + your email in the payment note so Aaron can match your payment to your order.</li>
-        <li>Aaron confirms your payment and sets up your founding install manually.</li>
-      </ol>
-      <p style="margin:16px 0"><a class="btn" href="https://cash.app/$ManBotservices" target="_blank" rel="noopener">Pay $ManBotservices on Cash App</a></p>
-      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: Cash App payments are manual each month — there is no automatic recurring billing yet, so you'll send each month's payment yourself. Card checkout is coming. Until then, this is how founding customers get started.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
-      <h2 style="color:#f2c14e;margin-bottom:10px">Turning on real texting — what it costs</h2>
-      <p style="color:#e8eefc">US carriers require every business texting from a local number to register its own brand and campaign — that's not a ManBot fee, it's the carriers' rule, and it applies no matter who sells you the app. One-time carrier registration is about $25 per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name, with your number and your business name on every text. Carrier approval usually takes 3–5 business days — voice calls work right away, texts start once approved. Your registration stays yours even if you cancel ManBot.</p>
-      <p style="color:#f2c14e;font-weight:700;margin-top:12px">One missed job is worth more than the one-time fee — the app pays for itself the first week it catches a lead you'd have lost.</p>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <p class="sub">Straight answers, no hype.</p>
-    <div class="faq">
-      <details><summary>Is this real AI?</summary><p>No — it's smart automation that runs locally on your device, tuned to feel like a person replied. That's why it's reliable and affordable.</p></details>
-      <details><summary>Can I mix the bundle with BOGO?</summary><p>No — pick the deal that saves you more. The bundle is already discounted.</p></details>
-      <details><summary>How does Refer a Bundle work?</summary><p>Send another business owner our way. When they buy the full Top Tier Bundle, they get 50% off their first month and you get a month free. No limit — every bundle you refer earns you another free month.</p></details>
-      <details><summary>What if I only need one app?</summary><p>Buy it on its own at the individual price, or add two more and get the cheapest free.</p></details>
-      <details><summary>Can I cancel?</summary><p>Monthly plans can be cancelled anytime; annual plans get 2 months free up front.</p></details>
-      <details><summary>What does it cost to turn on real texting?</summary><p>US carriers require every business texting from a local number to register its own brand and campaign — that's the carriers' rule, not a ManBot fee. About $25 one-time per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name; approval usually takes 3–5 business days, voice works right away, and your registration stays yours even if you cancel ManBot.</p></details>
-      <details><summary>What is the grandfather deal?</summary><p>The first 1,000 ManBot customers who own the Top Tier Bundle or All Access are grandfathered. Once ManBot reaches 100,000 total downloads across all apps, their bundle or All Access price drops by half forever — $99/mo becomes $49.50/mo, $199/mo becomes $99.50/mo — as long as they stay subscribed.</p></details>
-      <details><summary>How do promo codes work?</summary><p>Enter your code in the promo box at the top of the page. Promo codes apply to the Top Tier Bundle and All Access only — one code per customer, and they can't stack with other offers. The discount covers your first month (or your first year, for the yearly-free code) only; after that, your regular monthly price applies.</p></details>
-      <details><summary>How do I pay?</summary><p>Right now, by Cash App to $ManBotservices. Email aaron@manbotservices.com with the app or bundle you want (mention any promo code — it's honored manually), pay the monthly amount on Cash App with the app name + your email in the payment note, and Aaron confirms and sets up your founding install manually. Cash App payments are manual each month — no automatic recurring billing yet. Card checkout is coming.</p></details>
-      <details><summary>Can I gift an app?</summary><p>Yes — gift codes exist for individual apps too. Ask us and we'll set one up for the person you're gifting.</p></details>
-    </div>
-  </div>
-</section>
-
-<div class="contact" id="contact">
-  <div class="wrap">
-    <h2>Ready to put ManBot to work?</h2>
-    <p>Tell Aaron what your business needs and he'll set it up.</p>
-    <a class="btn" href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a>
-  </div>
 </div>
-
-<section class="trustbar" aria-label="ManBot values">
-  <div class="tb-title">Built Different</div>
-  <ul>
-    <li>Private &amp; Secure</li>
-    <li>No Data Harvesting</li>
-    <li>No Data-Center Clouds</li>
-    <li>No Electric-Grid Spikes</li>
-  </ul>
-  <p>ManBot runs lean and local-minded: your customer data stays yours, nothing is harvested or sold, and smart automation does the work without giant data centers straining the grid.</p>
+<div class="page" id="page-personal" data-page="4" role="tabpanel" aria-label="Personal Apps">
+<section id="personal">
+  <div class="wrap">
+    <h2>★ Personal Apps ★</h2>
+    <p class="sub">A new ManBot shelf for everyday life — private, local on your device, no data harvesting. These are in the works: tell Aaron which ones you want first and you'll be a founding user when they launch.</p>
+    <div class="personal-grid">
+      <div class="pcat"><div class="ic">🩺</div><span class="soon">COMING SOON</span><h3>Health</h3><ul>
+        <li><b>Medication Reminder</b> — gentle reminders for doses and refills, in your words</li>
+        <li><b>Visit Notes Keeper</b> — appointments, questions, and notes in one private place</li>
+        <li><b>Daily Health Journal</b> — log how you feel, sleep, and energy, day by day</li></ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Health">I want this</a></div>
+      <div class="pcat"><div class="ic">💰</div><span class="soon">COMING SOON</span><h3>Finance</h3><ul>
+        <li><b>Bill Due Reminder</b> — never miss a due date, heads-up before every bill</li>
+        <li><b>Budget Snapshot</b> — a simple private picture of money in and money out</li>
+        <li><b>Receipt &amp; Warranty Keeper</b> — snap it, file it, find it when you need it</li></ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Finance">I want this</a></div>
+      <div class="pcat"><div class="ic">🧘</div><span class="soon">COMING SOON</span><h3>Mental Well-Being</h3><ul>
+        <li><b>Daily Check-In</b> — a one-minute journal for mood, stress, and wins</li>
+        <li><b>Breathing Break</b> — a calm timer that talks you through slow breaths</li>
+        <li><b>Good Things Log</b> — gratitude notes that build up over time</li></ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Mental%20Well-Being">I want this</a></div>
+      <div class="pcat"><div class="ic">🏃</div><span class="soon">COMING SOON</span><h3>Fitness</h3><ul>
+        <li><b>Workout Streak</b> — check off each day, keep the streak alive</li>
+        <li><b>Walk &amp; Water Reminders</b> — friendly nudges to move and hydrate</li>
+        <li><b>Personal Records Log</b> — your best lifts, runs, and milestones, private</li></ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Fitness">I want this</a></div>
+      <div class="pcat"><div class="ic">❤️</div><span class="soon">COMING SOON</span><h3>Friends &amp; Family Upkeep</h3><ul>
+        <li><b>Birthday &amp; Anniversary Keeper</b> — never miss their day, note ideas included</li>
+        <li><b>Stay-in-Touch Reminders</b> — a nudge when it's been a while since you called</li>
+        <li><b>Family Event Planner</b> — get-togethers, who's bringing what, all in one list</li></ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Friends%20and%20Family">I want this</a></div>
+      <div class="pcat"><div class="ic">💡</div><span class="soon">YOUR IDEA</span><h3>Got an idea?</h3><ul>
+        <li>ManBot builds custom apps — if everyday life needs a tool, ask.</li>
+        <li>Private and local on your device, like every ManBot app.</li></ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20App%20Idea">Send your idea</a></div>
+    </div>
+    <p class="sub" style="margin-top:18px">Honest note: personal apps are reminders, trackers, and organizers — not medical, therapy, or financial advice. Your entries stay on your device.</p>
+  </div>
 </section>
+</div>
+</main>
 <footer>
   <div class="wrap">ManBot (Aaron Villa) · manbotservices.com · Custom websites, apps, games, merch stores &amp; digital automation · <a href="privacy.html" style="color:#cfe0ff">Privacy Policy</a> · <a href="terms.html" style="color:#cfe0ff">Terms &amp; Conditions</a></div>
 </footer>
+
+
 <script>
 (function(){
   var CODES = {
@@ -570,6 +718,59 @@ section h2{color:#fff}
   }
   btn.addEventListener('click', applyPromo);
   input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyPromo(); } });
+})();
+</script>
+
+<script>
+(function(){
+  var pager=document.getElementById('pager');
+  var pages=[].slice.call(pager.querySelectorAll('.page'));
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var prev=document.getElementById('prevPage'), next=document.getElementById('nextPage');
+  var current=0, ticking=false;
+  var HASH={'':0,'#home':0,'#services':0,'#deals':1,'#pricing':1,'#pay':1,'#faq':1,'#contact':1,
+            '#business':2,'#demos':2,'#creator':3,'#content-creation':3,'#personal':4};
+  function setActive(i){
+    current=Math.max(0,Math.min(pages.length-1,i));
+    tabs.forEach(function(t,j){t.classList.toggle('active',j===current);t.setAttribute('aria-selected',j===current?'true':'false');});
+    prev.disabled=current===0; next.disabled=current===pages.length-1;
+  }
+  function goTo(i,instant){
+    i=Math.max(0,Math.min(pages.length-1,i));
+    pager.scrollTo({left:i*pager.clientWidth,behavior:instant?'auto':'smooth'});
+    setActive(i);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){goTo(+t.getAttribute('data-goto'));});});
+  prev.addEventListener('click',function(){goTo(current-1);});
+  next.addEventListener('click',function(){goTo(current+1);});
+  pager.addEventListener('scroll',function(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){ticking=false;
+      setActive(Math.round(pager.scrollLeft/pager.clientWidth));});
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName)||'';
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+    if(e.key==='ArrowRight')goTo(current+1);
+    if(e.key==='ArrowLeft')goTo(current-1);
+  });
+  function fromHash(instant){
+    var h=window.location.hash;
+    if(h in HASH){
+      goTo(HASH[h],instant);
+      var el=h&&document.querySelector(h);
+      if(el&&el.closest&&el.closest('.page')){setTimeout(function(){el.scrollIntoView({block:'start'});},instant?0:450);}
+    }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(h in HASH){e.preventDefault();history.replaceState(null,'',h);fromHash(false);}
+    });
+  });
+  window.addEventListener('hashchange',function(){fromHash(false);});
+  window.addEventListener('resize',function(){goTo(current,true);});
+  setActive(0); fromHash(true);
 })();
 </script>
 </body>
