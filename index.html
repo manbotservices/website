@@ -372,6 +372,29 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
 .chat-reply.show{display:block}
 .chat-reply a{display:inline-block;margin-top:9px;background:#0a1f44;color:#fff;border-radius:999px;padding:9px 14px;font-weight:900}
 @media(max-width:620px){.shell-grid{grid-template-columns:1fr}.quick-tiles{grid-template-columns:1fr 1fr}.chat-row{flex-direction:column}.chat-row button{width:100%}.install-btn{width:100%}}
+
+/* Personal live apps + collapsing skeleton 2026-12-15 */
+.live-badge{display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:.7rem;letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.pcat .p-price{color:var(--gold);font-size:1.8rem;font-weight:900;line-height:1.1;margin:4px 0}
+.pcat .p-price span{font-size:.95rem}
+.pcat details{border-top:1px dashed rgba(255,255,255,.3);padding:8px 0}
+.pcat summary{cursor:pointer;color:#fff;font-weight:800;list-style:none}
+.pcat summary::-webkit-details-marker{display:none}
+.pcat summary:after{content:" ▸";color:var(--gold)}
+.pcat details[open] summary:after{content:" ▾"}
+.pcat details p{color:#e8eefc;font-size:.9rem;line-height:1.45;margin:6px 0 2px}
+.pcat .btn{display:block;text-align:center}
+.personal-bundle{margin:22px 0 6px;text-align:left;background:linear-gradient(150deg,#0d2652,#071733 65%);border:3px solid var(--gold);border-radius:18px;padding:24px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.personal-bundle .pb-eyebrow{display:inline-block;background:var(--gold);color:#0a1f44;font-weight:900;font-size:.78rem;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.personal-bundle h3{color:#fff;font-size:1.7rem;margin:12px 0 6px}
+.personal-bundle .pb-price{color:var(--gold);font-size:2.6rem;font-weight:900;line-height:1.1}
+.personal-bundle .pb-price span{font-size:1.1rem}
+.personal-bundle .pb-save{color:#ffe9a8;font-weight:800;font-size:1.08rem;margin:4px 0 12px}
+.personal-bundle p{color:#e8eefc;line-height:1.55}
+.personal-bundle ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:14px 0}
+.personal-bundle li{color:#fff;font-weight:700;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.personal-bundle .btn{margin-top:14px}
+@media(max-width:620px){.personal-bundle{padding:18px}.personal-bundle ul{grid-template-columns:1fr}.personal-bundle .pb-price{font-size:2.2rem}.personal-bundle .btn{display:block;text-align:center}}
 </style>
 </head>
 <body>
@@ -632,6 +655,10 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
       <div><span>Music Studio (royalty-free loops + vocals) — <a href="https://manbotservices.github.io/music-studio/">▶ live demo</a></span><b id="price-music">$4.99/mo</b></div>
       <div><span>Kokoro Narrator (text-to-speech voices) — <a href="https://manbotservices.github.io/kokoro-narrator/">▶ live demo</a></span><b id="price-kokoro">$4.99/mo draft</b></div>
       <div><span><b>★ Content Creator Bundle — all 7 creator apps paired in both workflows</b> ($44.95/mo separately, save $19.96) — <a href="#creator">see the Creator page</a></span><b id="price-creatorbundle-row">$0 first month, then $24.99/mo</b></div>
+      <div><span>Health &amp; Fitness (Nutrition / Medical / Fitness) — <a href="https://manbotservices.github.io/health-fitness/">▶ live app</a></span><b id="price-health-row">$0 first month, then $7.77/mo</b></div>
+      <div><span>Mental Health (check-in, breathing, family &amp; friends, motivation alerts) — <a href="https://manbotservices.github.io/mental-health/">▶ live app</a></span><b id="price-mental-row">$0 first month, then $7.77/mo</b></div>
+      <div><span>Finance (bills, spending &amp; savings, subscriptions) — <a href="https://manbotservices.github.io/personal-finance/">▶ live app</a></span><b id="price-finance-row">$0 first month, then $7.77/mo</b></div>
+      <div><span><b>★ Personal Bundle — all 3 personal apps</b> ($23.31/mo separately, save $8.32) — <a href="#personal">see the Personal page</a></span><b id="price-personalbundle-row">$0 first month, then $14.99/mo</b></div>
     </div>
   </div>
 </section>
@@ -885,37 +912,46 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
 <section id="personal">
   <div class="wrap">
     <h2>★ Personal Apps ★</h2>
-    <p class="sub">A new ManBot shelf for everyday life — private, local on your device, no data harvesting. These are in the works: tell Aaron which ones you want first and you'll be a founding user when they launch.</p>
+    <p class="sub">ManBot for everyday life — private, runs locally on your device, no data harvesting. Three live apps, each $7.77/mo, or all three in the Personal Bundle for $14.99/mo. <b>Beta Month: first month FREE</b> — email Aaron to start, no card and no payment for month one. Tap any section to expand it.</p>
     <div class="personal-grid">
-      <div class="pcat"><div class="ic">🩺</div><span class="soon">COMING SOON</span><h3>Health</h3><ul>
-        <li><b>Medication Reminder</b> — gentle reminders for doses and refills, in your words</li>
-        <li><b>Visit Notes Keeper</b> — appointments, questions, and notes in one private place</li>
-        <li><b>Daily Health Journal</b> — log how you feel, sleep, and energy, day by day</li></ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Health">I want this</a></div>
-      <div class="pcat"><div class="ic">💰</div><span class="soon">COMING SOON</span><h3>Finance</h3><ul>
-        <li><b>Bill Due Reminder</b> — never miss a due date, heads-up before every bill</li>
-        <li><b>Budget Snapshot</b> — a simple private picture of money in and money out</li>
-        <li><b>Receipt &amp; Warranty Keeper</b> — snap it, file it, find it when you need it</li></ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Finance">I want this</a></div>
-      <div class="pcat"><div class="ic">🧘</div><span class="soon">COMING SOON</span><h3>Mental Well-Being</h3><ul>
-        <li><b>Daily Check-In</b> — a one-minute journal for mood, stress, and wins</li>
-        <li><b>Breathing Break</b> — a calm timer that talks you through slow breaths</li>
-        <li><b>Good Things Log</b> — gratitude notes that build up over time</li></ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Mental%20Well-Being">I want this</a></div>
-      <div class="pcat"><div class="ic">🏃</div><span class="soon">COMING SOON</span><h3>Fitness</h3><ul>
-        <li><b>Workout Streak</b> — check off each day, keep the streak alive</li>
-        <li><b>Walk &amp; Water Reminders</b> — friendly nudges to move and hydrate</li>
-        <li><b>Personal Records Log</b> — your best lifts, runs, and milestones, private</li></ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Fitness">I want this</a></div>
-      <div class="pcat"><div class="ic">❤️</div><span class="soon">COMING SOON</span><h3>Friends &amp; Family Upkeep</h3><ul>
-        <li><b>Birthday &amp; Anniversary Keeper</b> — never miss their day, note ideas included</li>
-        <li><b>Stay-in-Touch Reminders</b> — a nudge when it's been a while since you called</li>
-        <li><b>Family Event Planner</b> — get-togethers, who's bringing what, all in one list</li></ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20Apps%20—%20Friends%20and%20Family">I want this</a></div>
-      <div class="pcat"><div class="ic">💡</div><span class="soon">YOUR IDEA</span><h3>Got an idea?</h3><ul>
-        <li>ManBot builds custom apps — if everyday life needs a tool, ask.</li>
-        <li>Private and local on your device, like every ManBot app.</li></ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=ManBot%20Personal%20App%20Idea">Send your idea</a></div>
+      <div class="pcat"><div class="ic">🏃</div><span class="live-badge">★ LIVE ★</span><h3>Health &amp; Fitness</h3>
+        <p class="p-price" id="price-health">$0 first month, then $7.77<span>/mo</span></p>
+        <details open><summary>🥗 Nutrition</summary><p>Sleep, water, meals, and grocery habits in collapsible sections — set your goals and track progress day by day.</p></details>
+        <details><summary>🩺 Medical</summary><p>Medication and appointment tracking, with room to add your doctor's instructions when you need them.</p></details>
+        <details><summary>💪 Fitness</summary><p>Customizable exercises — cardio, stretching, weights, agility, and more — with goals and streaks.</p></details>
+        <a class="btn" href="https://manbotservices.github.io/health-fitness/" target="_blank" rel="noopener">▶ Open Health &amp; Fitness</a>
+        <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Health%20%26%20Fitness&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Health%20%26%20Fitness%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
+      <div class="pcat"><div class="ic">🧘</div><span class="live-badge">★ LIVE ★</span><h3>Mental Health</h3>
+        <p class="p-price" id="price-mental">$0 first month, then $7.77<span>/mo</span></p>
+        <details open><summary>📝 Daily check-in</summary><p>A one-minute check-in for mood, stress, and wins — plus a good-things log that builds over time.</p></details>
+        <details><summary>🌬️ Breathing reset</summary><p>A calm breathing timer that talks you through slow breaths when the day gets loud.</p></details>
+        <details><summary>❤️ Family &amp; friends</summary><p>Birthdays, anniversaries, and stay-in-touch reminders so the people who matter never slip.</p></details>
+        <details><summary>🔔 Motivation alerts</summary><p>Motivational alerts on a schedule you set — your words, your timing.</p></details>
+        <a class="btn" href="https://manbotservices.github.io/mental-health/" target="_blank" rel="noopener">▶ Open Mental Health</a>
+        <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Mental%20Health&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Mental%20Health%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
+      <div class="pcat"><div class="ic">💰</div><span class="live-badge">★ LIVE ★</span><h3>Finance</h3>
+        <p class="p-price" id="price-finance">$0 first month, then $7.77<span>/mo</span></p>
+        <details open><summary>🧾 Bills</summary><p>Bill reminders with a heads-up before every due date — never miss one again.</p></details>
+        <details><summary>📊 Spending &amp; savings</summary><p>A simple private picture of money in and money out, with savings goals you track.</p></details>
+        <details><summary>🔁 Subscriptions</summary><p>A subscription watcher so renewals never surprise you.</p></details>
+        <a class="btn" href="https://manbotservices.github.io/personal-finance/" target="_blank" rel="noopener">▶ Open Finance</a>
+        <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Finance&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Finance%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
+    </div>
+    <div class="personal-bundle">
+      <span class="pb-eyebrow">★ Personal Bundle ★</span>
+      <h3>All 3 Personal Apps</h3>
+      <p class="pb-price" id="personalBundlePrice">$0<small> first month</small>, then $14.99<span>/mo</span></p>
+      <p class="pb-save">Health &amp; Fitness + Mental Health + Finance — $23.31/mo separately, save $8.32/mo.</p>
+      <details><summary style="cursor:pointer;color:#fff;font-weight:800">What's inside — tap to expand</summary>
+      <ul>
+        <li>🏃 Health &amp; Fitness — Nutrition / Medical / Fitness</li>
+        <li>🧘 Mental Health — check-in, breathing, family, motivation alerts</li>
+        <li>💰 Finance — bills, spending &amp; savings, subscriptions</li>
+        <li>🔒 Private &amp; local on your device</li>
+      </ul></details>
+      <p>Beta Month: first month FREE, then $14.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two unless a promo code extends or discounts it. Cancel anytime.</p>
+      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2414.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Personal Bundle ($0 month one, then $14.99/mo)</a>
+      <p style="margin-top:12px"><a class="btn ghost" href="https://square.link/u/nGLVZzZR">Skip free month, subscribe now on Square — Personal Bundle $14.99/mo, tax may apply</a></p>
     </div>
     <p class="sub" style="margin-top:18px">Honest note: personal apps are reminders, trackers, and organizers — not medical, therapy, or financial advice. Your entries stay on your device.</p>
   </div>
@@ -956,7 +992,11 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
     {prefix:'KOKORO',name:'Kokoro Narrator',price:4.99,targets:['price-kokoro']},
     {prefix:'BUNDLE',name:'Top Tier Bundle',price:49.50,targets:['bundlePrice']},
     {prefix:'ALLACCESS',name:'All Access',price:99.50,targets:['allAccessPrice']},
-    {prefix:'CREATOR',name:'Content Creator Bundle',price:24.99,targets:['creatorBundlePrice', 'price-creatorbundle-row']}
+    {prefix:'CREATOR',name:'Content Creator Bundle',price:24.99,targets:['creatorBundlePrice', 'price-creatorbundle-row']},
+    {prefix:'HEALTH',name:'Health & Fitness',price:7.77,targets:['price-health','price-health-row']},
+    {prefix:'MENTAL',name:'Mental Health',price:7.77,targets:['price-mental','price-mental-row']},
+    {prefix:'FINANCE',name:'Finance',price:7.77,targets:['price-finance','price-finance-row']},
+    {prefix:'PERSONAL',name:'Personal Bundle',price:14.99,targets:['personalBundlePrice','price-personalbundle-row']}
   ];
   var DEALS = [
     {suffix:'50', label:'50% off month two', factor:0.5},
@@ -985,7 +1025,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
     var line = priceLine(ent, deal, gift);
     ent.targets.forEach(function(id){
       var el=document.getElementById(id); if(!el) return;
-      if(id==='bundlePrice' || id==='allAccessPrice' || id==='creatorBundlePrice'){
+      if(id==='bundlePrice' || id==='allAccessPrice' || id==='creatorBundlePrice' || id==='personalBundlePrice'){
         el.innerHTML = '$0<small> first month</small> <small style="display:block;font-size:.85rem;color:#ffe9a8">' + line + '</small>';
       } else if(id==='payrollCardPrice'){
         el.innerHTML = '<b>' + line + '</b> (entry tier shown)';
