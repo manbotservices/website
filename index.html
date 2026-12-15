@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ManBot — Online Services by Aaron Villa</title>
 <meta name="description" content="ManBot: custom websites, apps, games, merch stores, and digital automation that feels like a hire, priced like software.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1f4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MANBOT">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <style>
   :root{
     --navy:#0a1f44; --navy2:#122e63; --blue:#1d4ed8; --red:#c8102e;
@@ -336,6 +344,34 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
 .promo-panel .beta-promo-note{color:#e8eefc;line-height:1.5;margin:8px 0 4px}
 .promo-panel .beta-promo-note b{color:var(--gold)}
 @media(max-width:620px){.manbot-beta{grid-template-columns:1fr;text-align:center;padding:18px 14px}.manbot-beta img{margin:0 auto;width:92px;height:92px}.manbot-beta h2{text-align:center}.manbot-beta .beta-actions{display:grid}.manbot-beta .beta-actions .btn{display:block;text-align:center}}
+
+/* PWA + MANBOT app shell 2026-12-14 */
+.install-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.install-btn{background:linear-gradient(180deg,#f2c14e,#d99a16);color:#0a1f44;border:2px solid #fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.install-note{color:#ffe9a8;font-weight:700;font-size:.92rem;line-height:1.4}
+.app-shell{grid-column:1/-1;width:100%;margin-top:6px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:16px;text-align:left}
+.app-shell h3{color:var(--gold,#f2c14e);margin:0 0 10px;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}
+.chain-mini{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0 14px}
+.chain-node{background:linear-gradient(160deg,#1d4ed8,#0a1f44);border:2px solid #fff;border-radius:999px;color:#fff;font-weight:800;padding:7px 11px;font-size:.88rem}
+.chain-node.done{background:linear-gradient(160deg,#16a34a,#14532d)}
+.chain-arrow{color:var(--gold,#f2c14e);font-weight:900}
+.shell-grid{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:stretch}
+.badge-card{background:linear-gradient(160deg,#8a5a2b,#5b3a17);border:3px solid #f2c14e;border-radius:14px;color:#fff;text-align:center;padding:14px 10px}
+.badge-shield{font-size:2.4rem;line-height:1}
+.badge-card b{display:block;color:#ffe9a8;margin-top:6px}
+.badge-card span{font-size:.85rem;color:#fff}
+.quick-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-tile{display:block;background:linear-gradient(160deg,#122e63,#0a1f44);border:2px solid #fff;border-radius:12px;color:#fff!important;font-weight:900;padding:14px;text-align:center}
+.quick-tile small{display:block;color:#ffe9a8;font-weight:700;margin-top:3px}
+.manbot-chat{margin-top:14px}
+.manbot-chat label{color:#fff;font-weight:900;display:block;margin-bottom:8px}
+.chat-row{display:flex;gap:8px}
+.chat-row input{flex:1;min-width:0;border:3px solid var(--gold,#f2c14e);border-radius:999px;padding:12px 16px;font-size:1rem}
+.chat-row button{background:var(--red,#c8102e);color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}
+.chat-reply{display:none;margin-top:12px;background:#fff;color:#14213d;border-radius:12px;padding:13px 15px;line-height:1.45;font-weight:650}
+.chat-reply.show{display:block}
+.chat-reply a{display:inline-block;margin-top:9px;background:#0a1f44;color:#fff;border-radius:999px;padding:9px 14px;font-weight:900}
+@media(max-width:620px){.shell-grid{grid-template-columns:1fr}.quick-tiles{grid-template-columns:1fr 1fr}.chat-row{flex-direction:column}.chat-row button{width:100%}.install-btn{width:100%}}
 </style>
 </head>
 <body>
@@ -384,6 +420,42 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
           <a class="btn ghost" href="#business">💼 Business apps</a>
           <a class="btn ghost" href="#creator">🎬 Creator apps</a>
           <a class="btn ghost" href="#deals">🏷️ Deals</a>
+        </div>
+        <div class="install-row">
+          <button class="install-btn" id="installManbot" type="button">📱 Install MANBOT</button>
+          <span class="install-note" id="installNote">Add MANBOT to your home screen — one icon, full-screen, no browser bars.</span>
+        </div>
+        <div class="app-shell" aria-label="MANBOT app shell">
+          <h3>★ Your MANBOT workflow ★</h3>
+          <div class="chain-mini" aria-label="Workflow chain">
+            <span class="chain-node done">✓ Topic</span><span class="chain-arrow">→</span>
+            <span class="chain-node done">✓ Meme</span><span class="chain-arrow">→</span>
+            <span class="chain-node">Narration</span><span class="chain-arrow">→</span>
+            <span class="chain-node">Music</span><span class="chain-arrow">→</span>
+            <span class="chain-node">Video</span><span class="chain-arrow">→</span>
+            <span class="chain-node">Post</span>
+          </div>
+          <div class="shell-grid">
+            <div class="badge-card" aria-label="Loyalty badge">
+              <div class="badge-shield" aria-hidden="true">🛡️</div>
+              <b>Bronze Recruit</b>
+              <span>Month 1 loyalty shield</span>
+            </div>
+            <nav class="quick-tiles" aria-label="MANBOT quick tiles">
+              <a class="quick-tile" href="#business">💼 Business<small>17 automation apps</small></a>
+              <a class="quick-tile" href="#creator">🎬 Creator<small>7 creator apps</small></a>
+              <a class="quick-tile" href="#deals">🏷️ Deals<small>Beta Month 50% off</small></a>
+              <a class="quick-tile" href="https://manbotservices.github.io/manbot-workflow/" target="_blank" rel="noopener">🤖 Workflow<small>Build my chain</small></a>
+            </nav>
+          </div>
+          <form class="manbot-chat" id="manbotChat">
+            <label for="manbotAsk">Ask MANBOT — what do you need done?</label>
+            <div class="chat-row">
+              <input id="manbotAsk" type="text" autocomplete="off" placeholder="Try: missed call, payroll, video, post, schedule…">
+              <button type="submit">Ask</button>
+            </div>
+            <div class="chat-reply" id="manbotReply" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </div>
@@ -987,6 +1059,66 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
   window.addEventListener('hashchange',function(){fromHash(false);});
   window.addEventListener('resize',function(){goTo(current,true);});
   setActive(0); fromHash(true);
+})();
+</script>
+
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});
+  }
+  var deferred=null, btn=document.getElementById('installManbot'), note=document.getElementById('installNote');
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone&&btn){btn.textContent='✓ MANBOT installed';btn.disabled=true;if(note)note.textContent='You are running MANBOT from your home screen.';}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(note)note.textContent='Tap Install MANBOT to add the icon to your home screen.';});
+  window.addEventListener('appinstalled',function(){deferred=null;if(btn){btn.textContent='✓ MANBOT installed';btn.disabled=true;}if(note)note.textContent='MANBOT is on your home screen. Welcome aboard.';});
+  if(btn)btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(note)note.textContent=c.outcome==='accepted'?'Installing MANBOT…':'No problem — tap Install MANBOT anytime.';deferred=null;});return;}
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(note)note.textContent=ios?'On iPhone/iPad: tap Share, then “Add to Home Screen”, then Add. MANBOT will appear as an app icon.':'In your browser menu, choose “Install app” or “Add to Home screen”. If you do not see it yet, reload once — MANBOT is preparing the install.';
+  });
+
+  var form=document.getElementById('manbotChat'), input=document.getElementById('manbotAsk'), reply=document.getElementById('manbotReply');
+  if(!form)return;
+  var routes=[
+    {keys:['missed call','text back','text-back','missed'],text:'Missed calls are missed money. The Missed-Call Text-Back app replies in seconds and captures the lead.',label:'Open Missed-Call Text-Back',href:'demo.html'},
+    {keys:['payroll','pay stub','wages','payday'],text:'Payroll handles hours, overtime, and pay stubs — and saves a weekly file.',label:'Open Payroll',href:'https://manbotservices.github.io/payroll/'},
+    {keys:['video','commercial','stitch','clip'],text:'Video Creator stitches photos, clips, narration, and music into a finished video.',label:'Open Video Creator',href:'https://manbotservices.github.io/video-creator/'},
+    {keys:['post','posting','social','publish','everywhere'],text:'Multi-Poster composes once and prepares your post for every platform. Beta note: real posting connects once per platform.',label:'Open Multi-Poster',href:'https://manbotservices.github.io/multi-poster/'},
+    {keys:['schedule','shift','crew','roster'],text:'Weekly Schedule sends the full week, tracks confirmations, and handles swaps.',label:'Open Weekly Schedule',href:'https://manbotservices.github.io/shift-board/'},
+    {keys:['quote','invoice','chase','billing'],text:'Quote/Invoice Chaser follows up politely so you do not have to nag.',label:'Open Quote/Invoice Chaser',href:'https://manbotservices.github.io/quote-invoice-chaser/'},
+    {keys:['review','reviews','stars'],text:'Review Requester asks happy customers for reviews and routes unhappy ones to you privately.',label:'Open Review Requester',href:'https://manbotservices.github.io/review-requester/'},
+    {keys:['meme','gif'],text:'GIF & Meme Maker turns a hot topic into a shareable meme or GIF.',label:'Open GIF & Meme Maker',href:'https://manbotservices.github.io/meme-maker/'},
+    {keys:['music','song','beat'],text:'Music Studio makes original royalty-free music for your videos.',label:'Open Music Studio',href:'https://manbotservices.github.io/music-studio/'},
+    {keys:['narrat','voice','voiceover','text to speech'],text:'Kokoro Narrator turns your script into a spoken voiceover.',label:'Open Kokoro Narrator',href:'https://manbotservices.github.io/kokoro-narrator/'},
+    {keys:['event','vendor','wedding','party'],text:'Event Coordinator keeps vendors and client in two chats, with confirmations highlighted.',label:'Open Event Coordinator',href:'https://manbotservices.github.io/event-coordinator/'},
+    {keys:['price','pricing','cost','deal','beta','discount'],text:'Beta Month: 50% off your first month automatically, no code needed.',label:'See Deals',href:'#deals'},
+    {keys:['install','download','home screen','app icon'],text:'Tap Install MANBOT above and I will live on your home screen as one icon.',label:'Back to Install',href:'#home'},
+    {keys:['workflow','chain','automate','automation'],text:'Build a workflow and each completed task feeds the next app.',label:'Build my workflow',href:'https://manbotservices.github.io/manbot-workflow/'}
+  ];
+  function show(text,label,href){
+    reply.textContent=text;reply.classList.add('show');
+    if(label&&href){var a=document.createElement('a');a.textContent=label;a.href=href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}reply.appendChild(document.createElement('br'));reply.appendChild(a);}
+    reply.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=(input.value||'').trim().toLowerCase();
+    if(!q){show('Tell me the job — missed call, payroll, video, post, schedule — and I will point you to the right app.');input.focus();return;}
+    if(/^(hi|hello|hey|howdy)\b/.test(q)){show("Hello! Let's begin — how can I be of service? Try “missed call”, “payroll”, or “video”.");return;}
+    if(/thank/.test(q)){show("You're welcome. That's what I'm here for.");return;}
+    if(/sorry/.test(q)){show('No apology needed. Tell me what you need and we will handle it.');return;}
+    if(/^(bye|goodbye|see you)\b/.test(q)){show('Goodbye for now — I will be right here on your home screen.');return;}
+    if(/^(ok|okay|yes|yeah|yep)\b/.test(q)){show('Perfect. What shall we do first — business apps, creator apps, or build a workflow?','Build my workflow','https://manbotservices.github.io/manbot-workflow/');return;}
+    if(/^(no|nope|not now|maybe later)\b/.test(q)){show('No problem at all. I will be here when you are ready.');return;}
+    if(/please/.test(q)&&q.length<20){show('Of course. Tell me the job and I will route you to the right app.');return;}
+    for(var i=0;i<routes.length;i++){
+      for(var j=0;j<routes[i].keys.length;j++){
+        if(q.indexOf(routes[i].keys[j])!==-1){show(routes[i].text,routes[i].label,routes[i].href);return;}
+      }
+    }
+    show('Got it — I do not want to guess on that one, so I have flagged it for a real person. Email Aaron and he will take care of you.','Email Aaron','mailto:aaron@manbotservices.com?subject='+encodeURIComponent('MANBOT question: '+input.value.trim()));
+  });
 })();
 </script>
 </body>

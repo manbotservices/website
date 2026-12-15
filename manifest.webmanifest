@@ -1,0 +1,30 @@
+{
+  "name": "MANBOT",
+  "short_name": "MANBOT",
+  "description": "MANBOT Beta \u2014 free site navigation and workflow guide for ManBot business and creator apps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0b1f4a",
+  "background_color": "#a6192e",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ]
+}
