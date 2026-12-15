@@ -513,7 +513,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
 <div class="promo-panel"><h2>★ Promo codes + Beta Month ★</h2>
       <p class="beta-promo-note"><b>Promo codes are welcome during Beta Month and stack with Beta.</b> Beta takes 50% off your first month automatically, then your code takes its discount off that beta price — a 50% code means an additional 50% off (75% off total). Month-free and year-free codes work as stated. <b>Gift codes work too</b> — enter one below.</p>
       <div class="promo-box">
-        <label for="promoCode">Have a promo or gift code? Enter it here — it stacks with Beta Month.</label>
+        <label for="promoCode">Have a promo or gift code? Enter one code here — it stacks with Beta Month.</label>
         <div class="promo-row">
           <input id="promoCode" type="text" placeholder="ENTER CODE" autocomplete="off" spellcheck="false">
           <button class="btn" id="promoApply" type="button">Apply code</button>
@@ -986,26 +986,61 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
       }
     });
   }
+  function codeStrength(code){
+    if(code === 'COLBIE' || /YEAR$/.test(code)) return 3;
+    if(/MONTH$/.test(code)) return 2;
+    return 1;
+  }
+  function planHint(token){
+    var ent = ENTITIES.filter(function(e){return e.prefix===token;})[0];
+    if(ent) return token + ' is the ' + ent.name + ' plan, not a code by itself \u2014 try ' + token + '50, ' + token + 'MONTH, or ' + token + 'YEAR (for example, ' + token + 'YEAR for 1 year free)';
+    if(token === 'MANBOT') return 'MANBOT is not a code by itself \u2014 try MANBOT50, MANBOTMONTH, or MANBOTYEAR';
+    return null;
+  }
   function applyPromo(){
-    var code = (input.value || '').trim().toUpperCase();
+    var raw = (input.value || '').trim().toUpperCase();
+    var tokens = raw.split(/[\s+,;]+/).filter(function(x){return x;});
     resetAll();
+    if(!tokens.length){
+      result.textContent = 'Enter a promo or gift code \u2014 one code at a time. Beta Month still gives everyone 50% off their first month automatically.';
+      result.className = 'promo-result err';
+      return;
+    }
+    var valid = tokens.filter(function(code){ return code === 'COLBIE' || CODES[code]; });
+    var others = tokens.filter(function(code){ return valid.indexOf(code) === -1; });
+    if(!valid.length){
+      var hints = others.map(planHint).filter(function(x){return x;});
+      result.textContent = hints.length
+        ? hints.join('. ') + '. Beta Month still gives everyone 50% off their first month automatically, and a valid promo code stacks for an additional discount.'
+        : "That code isn't valid \u2014 check spelling and try again. Enter one code at a time. Beta Month still gives everyone 50% off their first month automatically, and a valid promo code stacks for an additional discount.";
+      result.className = 'promo-result err';
+      return;
+    }
+    // Strongest code wins; ties go to the first one entered.
+    var code = valid.slice().sort(function(a,b){ return codeStrength(b) - codeStrength(a); })[0];
+    var extraValid = valid.filter(function(c){ return c !== code; });
+    var notes = [];
+    if(tokens.length > 1){
+      notes.push('Codes are one at a time, so ' + code + ' applied.');
+      others.forEach(function(token){
+        var hint = planHint(token);
+        notes.push(hint ? hint + '.' : token + ' is not a valid code and was ignored.');
+      });
+      extraValid.forEach(function(c){ notes.push(c + ' was not applied \u2014 enter it on its own to use it instead.'); });
+    }
+    var prefix = notes.length ? notes.join(' ') + ' ' : '';
     if(code === 'COLBIE'){
       var payroll = ENTITIES.filter(function(e){return e.prefix==='PAYROLL';})[0];
       render(payroll, DEALS[2], true);
-      result.textContent = 'Payroll is free for 1 year \u2014 welcome, Colbie!';
+      result.textContent = prefix + 'Payroll is free for 1 year \u2014 welcome, Colbie!';
       result.className = 'promo-result ok';
       return;
     }
     var found = CODES[code];
-    if(!found){
-      result.textContent = "That code isn't valid \u2014 check spelling and try again. Beta Month still gives everyone 50% off their first month automatically, and a valid promo code stacks for an additional discount.";
-      result.className = 'promo-result err';
-      return;
-    }
     found.entities.forEach(function(ent){ render(ent, found.deal); });
     var names = found.entities.map(function(e){return e.name;}).join(' and ');
     var stacked = found.entities.map(function(e){return e.name + ' ' + money(e.price * 0.5 * found.deal.factor) + '/mo';}).join(', ');
-    result.textContent = 'Code applied and stacked with Beta Month: ' + names + ' \u2014 ' + found.deal.label + ' on top of the automatic Beta 50% off. Your stacked price: ' + stacked + ' (' + found.deal.note + '). One code per customer. Email aaron@manbotservices.com before subscribing so your stacked price is honored manually \u2014 Square links show regular price.';
+    result.textContent = prefix + 'Code ' + code + ' applied and stacked with Beta Month: ' + names + ' \u2014 ' + found.deal.label + ' on top of the automatic Beta 50% off. Your stacked price: ' + stacked + ' (' + found.deal.note + '). One code per customer. Email aaron@manbotservices.com before subscribing so your stacked price is honored manually \u2014 Square links show regular price.';
     result.className = 'promo-result ok';
   }
   btn.addEventListener('click', applyPromo);
