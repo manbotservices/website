@@ -343,6 +343,11 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
 .beta-price-note{color:#ffe9a8;font-weight:800;line-height:1.45;margin-top:8px}
 .promo-panel .beta-promo-note{color:#e8eefc;line-height:1.5;margin:8px 0 4px}
 .promo-panel .beta-promo-note b{color:var(--gold)}
+.square-warning{display:block;margin:10px 0 0;padding:12px 14px;background:#fff3cd;color:#7a1f1f;border:3px solid #d32f2f;border-radius:10px;font-weight:800;font-size:1.05rem;line-height:1.45;text-align:left}
+.promo-square-warning{margin:14px 0;padding:16px 18px;background:#fff3cd;color:#7a1f1f;border:4px solid #d32f2f;border-radius:12px;font-weight:800;font-size:1.15rem;line-height:1.5}
+.promo-square-warning b{color:#b71c1c;text-transform:uppercase}
+a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decoration:line-through}
+
 @media(max-width:620px){.manbot-beta{grid-template-columns:1fr;text-align:center;padding:18px 14px}.manbot-beta img{margin:0 auto;width:92px;height:92px}.manbot-beta h2{text-align:center}.manbot-beta .beta-actions{display:grid}.manbot-beta .beta-actions .btn{display:block;text-align:center}}
 
 /* PWA + MANBOT app shell 2026-12-14 */
@@ -534,6 +539,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
   <p>Everyone who joins during Beta Month gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month (see below). Email <a href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a> to start.</p>
 </div>
 <div class="promo-panel"><h2>★ Promo codes + Beta Month ★</h2>
+      <div class="promo-square-warning" role="alert">⚠️ <b>Warning — do not pay on Square if you have a promo or gift code.</b> Square does <b>NOT</b> accept promo/gift codes and will charge <b>full price today</b>. Promo codes, gift codes, and your free Beta month are honored <b>only by email start</b> — email Aaron first. Do not use a Square link if you have a code.</div>
       <p class="beta-promo-note"><b>Promo codes stack with Beta Month — beyond your free first month.</b> Everyone joining during Beta Month gets month one free. Then your code applies: a <b>50% code</b> takes 50% off month two, a <b>month-free code</b> adds another free month, and a <b>year-free code</b> makes your first year free. <b>Gift codes work too</b> — enter one below to see your price, then include the code when you email Aaron to start your free month so it is honored beyond month one.</p>
       <div class="promo-box">
         <label for="promoCode">Have a promo or gift code? Enter one code here — it stacks beyond your free Beta month.</label>
@@ -573,7 +579,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
           <li>One price for the apps that find or recover money first</li>
         </ul>
         <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Top%20Tier%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Top%20Tier%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Top Tier Bundle ($0 month one, then $49.50/mo)</a>
-        <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $49.50/mo, tax may apply</a></p>
+        <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
       </div>
       <div class="pcard">
         <h3>All Access</h3>
@@ -587,7 +593,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
           <li>New apps included as they launch</li>
         </ul>
         <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — All Access ($0 month one, then $99.50/mo)</a>
-        <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $99.50/mo, tax may apply</a></p>
+        <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
       </div>
     </div>
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
@@ -669,7 +675,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
       <h2 style="color:#f2c14e;margin-bottom:10px">★ Start your free Beta month by email ★</h2>
       <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Email Aaron to start your founding free month — no card and no payment for month one. Aaron confirms your plan (and any promo code) and sets up your founding install by hand. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime — cancel during month one and you pay nothing.</p>
       <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Top%20Tier%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Top%20Tier%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Top Tier Bundle</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — All Access</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2424.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Creator Bundle</a></p>
-      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Top Tier $49.50/mo, tax may apply</a><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — All Access $99.50/mo, tax may apply</a><a class="btn ghost" href="https://square.link/u/IB3G3Mtb" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Creator $24.99/mo, tax may apply</a></p>
+      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Top Tier $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — All Access $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><a class="btn ghost" href="https://square.link/u/IB3G3Mtb" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Creator $24.99/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
       <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: Square links subscribe now at the new half prices ($49.50 / $99.50 / $24.99, tax may apply) and do not include the free Beta month. Email Aaron to start your free month and your new price applies from month two. Apple Pay and Google Pay may be available at Square checkout if your device is eligible.</p>
       <h3 style="color:#f2c14e;margin:24px 0 10px">Prefer Cash App? Pay $ManBotservices manually</h3>
       <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Founding installs are set up by hand, and Cash App payment is simple:</p>
@@ -708,8 +714,8 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
       <details><summary>What is the grandfather deal?</summary><p>The first 1,000 ManBot customers who own the Top Tier Bundle or All Access are grandfathered. Once ManBot reaches 100,000 total downloads across all apps, their bundle or All Access price drops by half forever — $49.50/mo becomes $24.75/mo, $99.50/mo becomes $49.75/mo — as long as they stay subscribed.</p></details>
       <details><summary>What is MANBOT Beta?</summary><p>MANBOT Beta is ManBot's free site-navigation and workflow guide. Start on the homepage — “Let's begin, how can I be of service?” — build a workflow, and each completed step feeds the next app. It's beta while real account connections are finished, so some steps open the app for you to complete there.</p></details>
       <details><summary>What is Beta Month?</summary><p>During Beta Month, everyone who joins gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Aaron confirms your plan and sets you up by hand; your subscription/payment begins in month two at the regular price unless a promo code extends or discounts it. Cancel anytime, including during your free month. Promo codes stack beyond the free month.</p></details>
-      <details><summary>How do promo codes work?</summary><p>Promo codes stack with Beta Month, beyond your free first month: a 50% code takes 50% off month two, a month-free code adds another free month (months one and two free), and a year-free code makes your first year free. Gift codes work as stated. One code per customer, one code at a time. Enter your code in the box on the Deals page to see your price, then include the code when you email aaron@manbotservices.com to start your free month so it is honored beyond month one.</p></details>
-      <details><summary>How do I pay?</summary><p>Email aaron@manbotservices.com to start your free Beta month — no card and no payment for month one, and Aaron sets up your founding install manually. Payment begins month two at the regular price unless a promo code extends or discounts it; cancel anytime. From month two you can pay by Square subscription or Cash App: pay $ManBotservices manually each month starting month two, with the app name + your email in the payment note. Prefer to skip the free month? The Square links on the Deals page subscribe now at the new half price, tax may apply; Apple Pay and Google Pay may be available at Square checkout if your device is eligible.</p></details>
+      <details><summary>How do promo codes work?</summary><p>Promo codes stack with Beta Month, beyond your free first month: a 50% code takes 50% off month two, a month-free code adds another free month (months one and two free), and a year-free code makes your first year free. Gift codes work as stated. One code per customer, one code at a time. Enter your code in the box on the Deals page to see your price, then include the code when you email aaron@manbotservices.com to start your free month so it is honored beyond month one. <b>WARNING: Square does NOT accept promo or gift codes and will charge full price today. Promo/gift codes and the free Beta month are honored only by email start — do not use a Square link if you have a code.</b></p></details>
+      <details><summary>How do I pay?</summary><p>Email aaron@manbotservices.com to start your free Beta month — no card and no payment for month one, and Aaron sets up your founding install manually. Payment begins month two at the regular price unless a promo code extends or discounts it; cancel anytime. From month two you can pay by Square subscription or Cash App: pay $ManBotservices manually each month starting month two, with the app name + your email in the payment note. Prefer to skip the free month? The Square links on the Deals page subscribe now at the new half price, tax may apply; Apple Pay and Google Pay may be available at Square checkout if your device is eligible. <b>WARNING: Square does NOT accept promo or gift codes and will charge full price today — it cannot apply your promo code or free Beta month. If you have a code, do not use Square; email Aaron to start instead.</b></p></details>
       <details><summary>Can I gift an app?</summary><p>Yes — gift codes exist for individual apps too. Ask us and we'll set one up for the person you're gifting.</p></details>
     </div>
   </div>
@@ -865,7 +871,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
       </ul>
       <p class="cb-honest">Straight talk: Video Creator, GIF &amp; Meme Maker, Music Studio, and Kokoro Narrator preview on your device today — demo downloads are locked and unlock with the bundle. Multi-Poster, Comment Auto-Responder, and Content Finder are demo / founding access while their real versions are finished — bundle members are first in as they go live.</p>
       <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2424.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Creator Bundle ($0 month one, then $24.99/mo)</a>
-      <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/IB3G3Mtb" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $24.99/mo, tax may apply</a></p>
+      <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/IB3G3Mtb" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $24.99/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
     </div>
     <div class="demos">
       <div class="demo-card">
@@ -951,7 +957,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
       </ul></details>
       <p>Beta Month: first month FREE, then $14.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two unless a promo code extends or discounts it. Cancel anytime.</p>
       <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2414.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Personal Bundle ($0 month one, then $14.99/mo)</a>
-      <p style="margin-top:12px"><a class="btn ghost" href="https://square.link/u/nGLVZzZR">Skip free month, subscribe now on Square — Personal Bundle $14.99/mo, tax may apply</a></p>
+      <p style="margin-top:12px"><a class="btn ghost" href="https://square.link/u/nGLVZzZR">Skip free month, subscribe now on Square — Personal Bundle $14.99/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
     </div>
     <p class="sub" style="margin-top:18px">Honest note: personal apps are reminders, trackers, and organizers — not medical, therapy, or financial advice. Your entries stay on your device.</p>
   </div>
@@ -1045,11 +1051,63 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
     if(token === 'MANBOT') return 'MANBOT is not a code by itself \u2014 try MANBOT50, MANBOTMONTH, or MANBOTYEAR';
     return null;
   }
+
+  var appliedPromoCode = null;
+  var squareLinks = [].slice.call(document.querySelectorAll('a[href*="square.link"]'));
+  var mailtoLinks = [].slice.call(document.querySelectorAll('a[href^="mailto:aaron@manbotservices.com"]'));
+  squareLinks.forEach(function(a){ a.dataset.squareHref = a.getAttribute('href'); a.dataset.squareText = a.textContent; });
+  mailtoLinks.forEach(function(a){ a.dataset.mailtoHref = a.getAttribute('href'); });
+  function disableSquareLinks(code){
+    appliedPromoCode = code;
+    try{ localStorage.setItem('manbot_applied_promo', code); }catch(e){}
+    squareLinks.forEach(function(a){
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled','true');
+      a.classList.add('square-disabled');
+      a.textContent = 'Promo applied \u2014 email to start, do not pay on Square';
+    });
+    mailtoLinks.forEach(function(a){
+      var href = a.dataset.mailtoHref;
+      if(/Promo%20or%20gift%20code/i.test(href)){
+        href = href.replace(/(Promo%20or%20gift%20code%20%28if%20any%29%3A%20)(%0A)/i, '$1' + encodeURIComponent(code) + '$2');
+      } else if(/Start%20my%20free/i.test(href) && href.indexOf('body=') !== -1){
+        href = href.replace(/body=/i, 'body=' + encodeURIComponent('Promo or gift code: ' + code + '\n\n'));
+      }
+      a.setAttribute('href', href);
+    });
+  }
+  function restoreSquareLinks(){
+    appliedPromoCode = null;
+    try{ localStorage.removeItem('manbot_applied_promo'); }catch(e){}
+    squareLinks.forEach(function(a){
+      a.setAttribute('href', a.dataset.squareHref);
+      a.removeAttribute('aria-disabled');
+      a.classList.remove('square-disabled');
+      a.textContent = a.dataset.squareText;
+    });
+    mailtoLinks.forEach(function(a){ a.setAttribute('href', a.dataset.mailtoHref); });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if(!a) return;
+    if(a.classList && a.classList.contains('square-disabled')){
+      e.preventDefault();
+      alert('Promo applied \u2014 email to start, do not pay on Square. Square cannot apply your promo/gift code or free month and would charge full price today.');
+      return;
+    }
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('square.link') !== -1){
+      if(!window.confirm('Square will charge full price today and cannot apply promo/free month. Continue?')){
+        e.preventDefault();
+      }
+    }
+  }, true);
   function applyPromo(){
     var raw = (input.value || '').trim().toUpperCase();
     var tokens = raw.split(/[\s+,;]+/).filter(function(x){return x;});
     resetAll();
     if(!tokens.length){
+      restoreSquareLinks();
       result.textContent = 'Enter a promo or gift code \u2014 one code at a time. Beta Month still gives everyone joining during Beta a free first month \u2014 email Aaron to start it, no card or payment for month one.';
       result.className = 'promo-result err';
       return;
@@ -1057,6 +1115,7 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
     var valid = tokens.filter(function(code){ return code === 'COLBIE' || CODES[code]; });
     var others = tokens.filter(function(code){ return valid.indexOf(code) === -1; });
     if(!valid.length){
+      restoreSquareLinks();
       var hints = others.map(planHint).filter(function(x){return x;});
       result.textContent = hints.length
         ? hints.join('. ') + '. Beta Month still gives everyone joining during Beta a free first month (email Aaron to start \u2014 no card or payment for month one), and a valid promo code stacks beyond it.'
@@ -1080,7 +1139,8 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
     if(code === 'COLBIE'){
       var payroll = ENTITIES.filter(function(e){return e.prefix==='PAYROLL';})[0];
       render(payroll, DEALS[2], true);
-      result.textContent = prefix + 'Payroll is free for 1 year \u2014 welcome, Colbie!';
+      disableSquareLinks(code);
+      result.textContent = prefix + 'Payroll is free for 1 year \u2014 welcome, Colbie! Square links are now disabled: Square cannot apply gift codes and would charge full price today. Email Aaron to start \u2014 your code is filled into the email links.';
       result.className = 'promo-result ok';
       return;
     }
@@ -1088,9 +1148,11 @@ footer{flex:0 0 auto;padding:8px 0;font-size:.8rem}
     found.entities.forEach(function(ent){ render(ent, found.deal); });
     var names = found.entities.map(function(e){return e.name;}).join(' and ');
     var stacked = found.entities.map(function(e){return e.name + ': ' + priceLine(e, found.deal);}).join(' \u00b7 ');
-    result.textContent = prefix + 'Code ' + code + ' applied and stacked with Beta Month: ' + names + ' \u2014 free first month with Beta, plus ' + found.deal.label + ' from your code. ' + stacked + '. One code per customer. Email aaron@manbotservices.com with this code to start your founding free month \u2014 no card and no payment for month one; payment begins month two at the regular price unless this code extends or discounts it. Cancel anytime.';
+    disableSquareLinks(code);
+    result.textContent = prefix + 'Code ' + code + ' applied and stacked with Beta Month: ' + names + ' \u2014 free first month with Beta, plus ' + found.deal.label + ' from your code. ' + stacked + '. One code per customer. Email aaron@manbotservices.com with this code to start your founding free month \u2014 no card and no payment for month one; payment begins month two at the regular price unless this code extends or discounts it. Cancel anytime. WARNING: Square links are now disabled \u2014 Square does NOT accept promo/gift codes and would charge full price today. Email Aaron to start; your code is filled into the email links.';
     result.className = 'promo-result ok';
   }
+  try{ var savedPromo = localStorage.getItem('manbot_applied_promo'); if(savedPromo && (savedPromo==='COLBIE' || CODES[savedPromo])){ input.value = savedPromo; disableSquareLinks(savedPromo); result.textContent = 'Code ' + savedPromo + ' is applied. Square links are disabled \u2014 Square cannot apply promo/gift codes or the free month and would charge full price today. Email Aaron to start; your code is filled into the email links.'; result.className='promo-result ok'; } }catch(e){}
   btn.addEventListener('click', applyPromo);
   input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyPromo(); } });
 })();
