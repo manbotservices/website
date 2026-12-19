@@ -471,6 +471,22 @@ details.skel .sub{color:#ffe3e8;margin-bottom:6px}
 @keyframes mb-swing{0%,100%{transform:rotate(25deg)}50%{transform:rotate(-25deg)}}
 @keyframes mb-swing-rev{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
 @keyframes mb-wave{from{transform:rotate(-104deg)}to{transform:rotate(-128deg)}}
+/* Click dance: bounce, head spin/tilt, both arms up, leg shuffle — pixel steps */
+.manbot-pacer.is-dancing{cursor:wait}
+.manbot-pacer.is-dancing .mb-character{animation:mb-dance-body .42s steps(3,end) infinite alternate;animation-play-state:running!important}
+.manbot-pacer.is-dancing .mb-head{animation:mb-dance-head .84s steps(6,end) infinite;animation-play-state:running!important}
+.manbot-pacer.is-dancing .mb-arm-l{animation:mb-dance-arm-l .42s steps(3,end) infinite alternate;animation-play-state:running!important}
+.manbot-pacer.is-dancing .mb-arm-r{animation:mb-dance-arm-r .42s steps(3,end) infinite alternate-reverse;animation-play-state:running!important}
+.manbot-pacer.is-dancing .mb-leg-l{animation:mb-dance-leg-l .42s steps(2,end) infinite alternate;animation-play-state:running!important}
+.manbot-pacer.is-dancing .mb-leg-r{animation:mb-dance-leg-r .42s steps(2,end) infinite alternate-reverse;animation-play-state:running!important}
+.manbot-pacer.is-dancing .mb-bubble{animation:mb-dance-bubble .42s steps(2,end) infinite alternate;background:#fff7d6}
+@keyframes mb-dance-body{from{transform:translateX(-50%) translateY(0) rotate(-5deg)}to{transform:translateX(-50%) translateY(-11px) rotate(5deg)}}
+@keyframes mb-dance-head{0%{transform:rotate(-15deg) translateY(0)}25%{transform:rotate(0deg) translateY(-3px) scaleX(.72)}50%{transform:rotate(15deg) translateY(0)}75%{transform:rotate(0deg) translateY(-3px) scaleX(.72)}100%{transform:rotate(-15deg) translateY(0)}}
+@keyframes mb-dance-arm-l{from{transform:rotate(96deg)}to{transform:rotate(142deg)}}
+@keyframes mb-dance-arm-r{from{transform:rotate(-142deg)}to{transform:rotate(-96deg)}}
+@keyframes mb-dance-leg-l{from{transform:rotate(-24deg)}to{transform:rotate(30deg)}}
+@keyframes mb-dance-leg-r{from{transform:rotate(30deg)}to{transform:rotate(-24deg)}}
+@keyframes mb-dance-bubble{from{transform:translateX(-50%) translateY(0) rotate(-2deg)}to{transform:translateX(-50%) translateY(-4px) rotate(2deg)}}
 @media(max-width:620px){
   header .nav{padding-left:10px;padding-right:10px}
   .brand-row{gap:4px;min-width:0}
@@ -1574,7 +1590,9 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
   var fab=document.getElementById('manbotFab'), drawer=document.getElementById('manbotDrawer');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
   var pos=0, dir=1, phase='walk', elapsed=0, last=0, raf=0;
-  var visible=true, hover=false, focused=false;
+  var visible=true, hover=false, focused=false, dancing=false, danceTimer=0;
+  var bubble=pacer.querySelector('.mb-bubble');
+  var bubbleHome=bubble?bubble.innerHTML:'';
   function maxPos(){return Math.max(0,track.clientWidth-pacer.offsetWidth);}
   function walkMs(){return Math.min(7500,Math.max(2800,maxPos()/58*1000));}
   function waveMs(){return 2600;}
@@ -1587,7 +1605,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
     pacer.setAttribute('data-state',phase);
   }
   function paused(){
-    return (reduce&&reduce.matches)||!visible||document.hidden||hover||focused||
+    return dancing||(reduce&&reduce.matches)||!visible||document.hidden||hover||focused||
       (drawer&&drawer.classList.contains('open'));
   }
   function frame(now){
@@ -1617,9 +1635,31 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
     if(reduce&&reduce.matches)placeStatic();
     else{pos=0;dir=1;setPhase('walk');render();}
   }
+  /* Click (or Enter/Space on the button): little dance first, then chat opens.
+     Reduced-motion skips the dance. Guard prevents double-click queueing.
+     Pacing stays paused while dancing + while drawer open, then resumes. */
   pacer.addEventListener('click',function(){
-    if(drawer&&drawer.classList.contains('open'))return;
-    if(fab)fab.click();
+    if(dancing||(drawer&&drawer.classList.contains('open')))return;
+    if(reduce&&reduce.matches){if(fab)fab.click();return;}
+    dancing=true;
+    pacer.classList.remove('is-walking','is-waving','face-left');
+    pacer.classList.add('is-dancing');
+    pacer.setAttribute('data-state','dance');
+    pacer.setAttribute('aria-disabled','true');
+    if(bubble)bubble.innerHTML="Let's begin! 🎉<small>opening chat…</small>";
+    danceTimer=setTimeout(function(){
+      dancing=false;danceTimer=0;last=0;
+      pacer.classList.remove('is-dancing');
+      pacer.removeAttribute('aria-disabled');
+      if(bubble)bubble.innerHTML=bubbleHome;
+      /* restore walk/wave classes without resetting elapsed/pos: pacing
+         resumes from the same spot once the drawer closes */
+      pacer.classList.toggle('is-walking',phase==='walk');
+      pacer.classList.toggle('is-waving',phase==='wave');
+      pacer.classList.toggle('face-left',phase==='walk'&&dir<0);
+      pacer.setAttribute('data-state',phase);
+      if(fab)fab.click();
+    },2500);
   });
   pacer.addEventListener('pointerenter',function(){hover=true;});
   pacer.addEventListener('pointerleave',function(){hover=false;last=0;});
