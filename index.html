@@ -438,21 +438,21 @@ details.skel .sub{color:#ffe3e8;margin-bottom:6px}
 
 /* Pacing ManBot header character 2026-12-19 */
 .brand-row{align-items:center}
-.dancer-track{height:136px;overflow:visible;pointer-events:auto;min-width:0}
-.manbot-pacer{position:absolute;left:0;bottom:0;width:176px;height:136px;padding:0;border:0;background:transparent;color:#0a1f44;font-family:inherit;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.dancer-track{height:150px;overflow:visible;pointer-events:auto;min-width:0}
+.manbot-pacer{position:absolute;left:0;bottom:0;width:176px;height:150px;padding:0;border:0;background:transparent;color:#0a1f44;font-family:inherit;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
 .manbot-pacer:focus-visible{outline:3px solid #f2c14e;outline-offset:2px;border-radius:14px}
 .mb-bubble{z-index:2;position:absolute;top:0;left:50%;transform:translateX(-50%);width:168px;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#0a1f44;border:2px solid #f2c14e;border-radius:13px;padding:4px 8px 5px;font-size:.72rem;line-height:1.18;font-weight:900;text-align:center;box-shadow:0 5px 14px rgba(0,0,0,.35);pointer-events:none}
 .mb-bubble small{color:#b22234;font-size:.64rem;font-weight:900;letter-spacing:.02em}
 .mb-bubble:after{content:"";position:absolute;left:50%;bottom:-7px;width:11px;height:11px;background:#fff;border-right:2px solid #f2c14e;border-bottom:2px solid #f2c14e;transform:translateX(-50%) rotate(45deg)}
-.mb-character{position:absolute;left:50%;bottom:0;width:66px;height:86px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
-.mb-character svg{width:100%;height:100%;display:block;overflow:visible}
+.mb-character{position:absolute;left:50%;bottom:0;width:80px;height:107px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.mb-character svg{width:100%;height:100%;display:block;overflow:visible;shape-rendering:crispEdges;image-rendering:pixelated}
 .manbot-pacer.face-left .mb-character svg{transform:scaleX(-1)}
 .mb-head,.mb-arm-l,.mb-arm-r,.mb-leg-l,.mb-leg-r{transform-box:view-box}
-.mb-head{transform-origin:40px 43px}
-.mb-arm-l{transform-origin:25px 51px}
-.mb-arm-r{transform-origin:55px 51px}
-.mb-leg-l{transform-origin:34px 78px}
-.mb-leg-r{transform-origin:46px 78px}
+.mb-head{transform-origin:44px 50px}
+.mb-arm-l{transform-origin:28px 58px}
+.mb-arm-r{transform-origin:60px 58px}
+.mb-leg-l{transform-origin:37px 88px}
+.mb-leg-r{transform-origin:51px 88px}
 .manbot-pacer.is-walking .mb-character{animation:mb-bob .38s ease-in-out infinite alternate}
 .manbot-pacer.is-walking .mb-head{animation:mb-head-bob .76s ease-in-out infinite}
 .manbot-pacer.is-walking .mb-arm-l{animation:mb-swing .76s ease-in-out infinite}
@@ -475,11 +475,11 @@ details.skel .sub{color:#ffe3e8;margin-bottom:6px}
   header .nav{padding-left:10px;padding-right:10px}
   .brand-row{gap:4px;min-width:0}
   header .brand{font-size:1.22rem}
-  .dancer-track{height:126px;min-width:0}
-  .manbot-pacer{width:158px;height:126px}
+  .dancer-track{height:142px;min-width:0}
+  .manbot-pacer{width:158px;height:142px}
   .mb-bubble{width:152px;font-size:.66rem;min-height:36px;padding:3px 6px 4px}
   .mb-bubble small{font-size:.59rem}
-  .mb-character{width:58px;height:76px}
+  .mb-character{width:72px;height:97px}
 }
 @media(prefers-reduced-motion:reduce){
   .manbot-pacer .mb-character,.manbot-pacer .mb-head,.manbot-pacer .mb-arm-l,.manbot-pacer .mb-arm-r,.manbot-pacer .mb-leg-l,.manbot-pacer .mb-leg-r{animation:none!important}
@@ -495,40 +495,54 @@ details.skel .sub{color:#ffe3e8;margin-bottom:6px}
         <button class="manbot-pacer is-walking" id="manbotPacer" type="button" aria-label="I'm ManBot, how may I be of service? Click here to ask MANBOT" aria-controls="manbotDrawer" title="Ask MANBOT">
           <span class="mb-bubble">I'm ManBot, how may I be of service?<small>(click here)</small></span>
           <span class="mb-character" aria-hidden="true">
-            <svg viewBox="0 0 80 110" role="img" aria-hidden="true" focusable="false">
-              <ellipse cx="40" cy="106" rx="21" ry="3.5" fill="rgba(0,0,0,.35)"/>
+            <svg viewBox="0 0 88 118" role="img" aria-hidden="true" focusable="false">
+              <!-- 64-bit pixel businessman: stepped rects/polygons, crisp edges -->
+              <rect x="24" y="114" width="42" height="3" fill="rgba(0,0,0,.4)"/><rect x="30" y="111" width="30" height="3" fill="rgba(0,0,0,.28)"/>
               <g class="mb-leg-l">
-                <rect x="28" y="76" width="11" height="25" rx="5" fill="#122e63"/>
-                <path d="M27 99h15q5 0 5 4v2H26v-3q0-3 1-3z" fill="#111827"/>
+                <path d="M29 84h15v27h-13v-4h-2z" fill="#111722"/><rect x="32" y="87" width="3" height="21" fill="#2b3038"/><rect x="41" y="87" width="2" height="21" fill="#171b22"/>
+                <path d="M27 108h17v3h4v5H25v-5h2z" fill="#050608"/><rect x="29" y="110" width="9" height="2" fill="#596273"/>
               </g>
               <g class="mb-leg-r">
-                <rect x="41" y="76" width="11" height="25" rx="5" fill="#0a1f44"/>
-                <path d="M40 99h15q5 0 5 4v2H39v-3q0-3 1-3z" fill="#111827"/>
+                <path d="M45 84h15l2 27H47v-4h-2z" fill="#161e2b"/><rect x="49" y="87" width="3" height="21" fill="#343b47"/><rect x="57" y="87" width="2" height="21" fill="#1b2029"/>
+                <path d="M44 108h18v3h4v5H42v-5h2z" fill="#050608"/><rect x="47" y="110" width="9" height="2" fill="#687386"/>
               </g>
               <g class="mb-arm-l">
-                <rect x="16" y="49" width="11" height="31" rx="5.5" fill="#122e63" transform="rotate(8 21 51)"/>
-                <circle cx="18" cy="82" r="5.5" fill="#d7e3f5" stroke="#8fa8d8" stroke-width="1.5"/>
+                <path d="M18 55h13l-2 35H17l-2-31z" fill="#111722"/><rect x="20" y="58" width="3" height="27" fill="#2d333e"/>
+                <rect x="17" y="88" width="12" height="4" fill="#f4f1e8"/>
+                <path d="M16 92h13v4h2v8H18v-3h-3v-6h1z" fill="#c9824e"/><rect x="19" y="94" width="3" height="7" fill="#e2a06a"/><rect x="24" y="94" width="2" height="6" fill="#9c5a32"/>
+                <!-- small blue shield, no tiny text -->
+                <path d="M7 69h25l5 7v13l-7 8H15l-8-8V76z" fill="#073b8f" stroke="#39c6ff" stroke-width="3"/>
+                <path d="M12 74h16l4 5v8l-5 5H17l-5-5v-8z" fill="#062a68"/>
+                <path d="M22 78h3v4h4v3h-4v5h-3v-5h-4v-3h4z" fill="#fff"/>
               </g>
-              <path d="M23 47q17-6 34 0l4 35q-21 6-42 0z" fill="#122e63" stroke="#dbe7ff" stroke-width="1.5"/>
-              <path d="M31 45h18l-9 22z" fill="#fff"/>
-              <path d="M37 45h6l-1 7 3 17-5 7-5-7 3-17z" fill="#c8102e"/>
-              <circle cx="40" cy="45" r="3.2" fill="#8f0d24"/>
+              <!-- suit torso -->
+              <path d="M24 52h41l4 38H20z" fill="#121926"/>
+              <rect x="24" y="55" width="4" height="31" fill="#252b35"/><rect x="61" y="55" width="3" height="31" fill="#1a1f28"/>
+              <path d="M34 52h21l-10 24z" fill="#f7f3e8"/>
+              <path d="M34 52l11 24-8-3-7-15zM55 52L45 76l8-3 7-15z" fill="#232c3d"/>
+              <path d="M41 52h7l-1 6 3 19-6 8-6-8 3-19z" fill="#c8102e"/><rect x="43" y="58" width="2" height="18" fill="#ff4055"/>
+              <rect x="40" y="50" width="9" height="6" fill="#a50d26"/>
+              <rect x="22" y="86" width="45" height="5" fill="#050608"/><rect x="41" y="87" width="7" height="3" fill="#8b93a1"/>
               <g class="mb-arm-r">
-                <rect x="53" y="49" width="11" height="31" rx="5.5" fill="#122e63" transform="rotate(-8 59 51)"/>
-                <circle cx="62" cy="82" r="5.5" fill="#d7e3f5" stroke="#8fa8d8" stroke-width="1.5"/>
+                <path d="M57 55h13l3 35H61l-2-31z" fill="#161e2b"/><rect x="65" y="58" width="3" height="27" fill="#343b47"/>
+                <rect x="60" y="88" width="12" height="4" fill="#f4f1e8"/>
+                <path d="M59 92h13v3h3v7h-3v3H60v-9h-1z" fill="#c9824e"/><rect x="62" y="94" width="3" height="7" fill="#e2a06a"/><rect x="67" y="94" width="2" height="6" fill="#9c5a32"/>
               </g>
               <g class="mb-head">
-                <path d="M40 13V5" stroke="#dbe7ff" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="40" cy="4" r="3.5" fill="#f2c14e" stroke="#fff" stroke-width="1.2"/>
-                <rect x="15" y="12" width="50" height="38" rx="9" fill="#e8eefc" stroke="#8fa8d8" stroke-width="2"/>
-                <rect x="20" y="17" width="40" height="28" rx="6" fill="#071a2e"/>
-                <rect x="20" y="17" width="40" height="28" rx="6" fill="url(#mbScreen)" opacity=".55"/>
-                <defs><linearGradient id="mbScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37f2c8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
-                <circle cx="32" cy="29" r="3.4" fill="#7df9e2"/>
-                <circle cx="48" cy="29" r="3.4" fill="#7df9e2"/>
-                <path d="M31 38q9 7 18 0" fill="none" stroke="#7df9e2" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="61" cy="41" r="2.2" fill="#c8102e"/>
-                <rect x="34" y="50" width="12" height="5" rx="2" fill="#8fa8d8"/>
+                <rect x="39" y="47" width="11" height="7" fill="#b87345"/>
+                <!-- beige CRT with stepped right-side depth -->
+                <path d="M13 7h58v5h4v34h-4v5H13v-5H9V12h4z" fill="#d8c9a3"/>
+                <path d="M71 12h7l3 6v27l-6 6h-4z" fill="#b7a67f"/>
+                <rect x="13" y="7" width="58" height="4" fill="#f0e3bd"/><rect x="9" y="12" width="4" height="34" fill="#e9dcb8"/>
+                <rect x="13" y="46" width="58" height="5" fill="#a9946d"/><rect x="71" y="18" width="4" height="24" fill="#8f7d58"/>
+                <path d="M18 13h48v4h3v27h-3v3H18v-3h-3V17h3z" fill="#123f9e"/>
+                <rect x="18" y="13" width="48" height="29" fill="#0750c8"/>
+                <rect x="18" y="13" width="48" height="4" fill="#1470e8"/><rect x="18" y="38" width="48" height="4" fill="#063a91"/>
+                <rect x="20" y="19" width="44" height="2" fill="#0b62d8"/><rect x="20" y="33" width="44" height="2" fill="#0b62d8"/>
+                <text x="42" y="34" text-anchor="middle" font-family="'Courier New',monospace" font-size="14" font-weight="900" letter-spacing="-1" fill="#8ff3ff">ManBot</text>
+                <rect x="24" y="15" width="7" height="3" fill="#7cc7ff"/><rect x="57" y="15" width="4" height="3" fill="#7cc7ff"/>
+                <rect x="50" y="44" width="3" height="3" fill="#6f6046"/><rect x="56" y="44" width="3" height="3" fill="#6f6046"/>
+                <path d="M64 43h5v5h-5z" fill="none" stroke="#6f6046" stroke-width="2"/>
               </g>
             </svg>
           </span>
