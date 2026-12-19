@@ -400,6 +400,41 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
 .personal-bundle li{color:#fff;font-weight:700;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
 .personal-bundle .btn{margin-top:14px}
 @media(max-width:620px){.personal-bundle{padding:18px}.personal-bundle ul{grid-template-columns:1fr}.personal-bundle .pb-price{font-size:2.2rem}.personal-bundle .btn{display:block;text-align:center}}
+
+/* Collapsing skeleton + floating MANBOT chat 2026-12-19 */
+details.skel{margin:14px auto;max-width:900px;background:linear-gradient(160deg,#122e63,#0a1f44);border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:12px 16px;text-align:left}
+details.skel>summary{cursor:pointer;color:#f2c14e;font-weight:900;font-size:1.02rem;list-style:none}
+details.skel>summary::-webkit-details-marker{display:none}
+details.skel>summary:after{content:" ▸ tap to expand";color:#fff;font-size:.85rem}
+details.skel[open]>summary:after{content:" ▾ tap to collapse"}
+details.skel p,details.skel li{color:#e8eefc}
+details.skel .sub{color:#ffe3e8;margin-bottom:6px}
+.beta-banner details.skel{background:rgba(10,31,68,.92)}
+.promo-panel details.skel{margin:10px 0}
+#page-creator details.skel{background:linear-gradient(160deg,#1c1c1f,#0d0d10);border-color:#7c3aed}
+.square-coming{display:block;margin:12px 0 0;padding:12px 14px;background:rgba(255,255,255,.12);border:2px dashed #f2c14e;border-radius:10px;color:#ffe9a8;font-weight:800;line-height:1.45;text-align:left}
+.pro-note{color:#ffe9a8;font-weight:800;line-height:1.45;margin-top:10px}
+.manbot-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:68px;height:68px;border-radius:50%;border:3px solid #fff;outline:3px solid var(--red,#c8102e);background:linear-gradient(160deg,#122e63,#0a1f44);box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;padding:4px}
+.manbot-fab img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+.manbot-fab .fab-label{position:absolute;right:74px;bottom:16px;background:#f2c14e;color:#0a1f44;font-weight:900;font-size:.82rem;padding:6px 10px;border-radius:999px;white-space:nowrap;border:2px solid #fff}
+.manbot-drawer{position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:61;width:min(400px,calc(100vw - 28px));max-height:min(640px,calc(100dvh - 130px));display:none;flex-direction:column;background:linear-gradient(165deg,#122e63,#071733);border:3px solid #f2c14e;border-radius:18px;box-shadow:0 22px 54px rgba(0,0,0,.55);overflow:hidden;color:#fff}
+.manbot-drawer.open{display:flex}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid rgba(255,255,255,.25)}
+.drawer-head img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.1)}
+.drawer-head b{color:#fff;line-height:1.2}
+.drawer-head small{display:block;color:#ffe9a8;font-weight:700}
+.drawer-close{margin-left:auto;background:var(--red,#c8102e);color:#fff;border:2px solid #fff;border-radius:50%;width:38px;height:38px;font-size:1.05rem;font-weight:900;cursor:pointer;flex:0 0 auto}
+.drawer-msgs{overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto;min-height:150px}
+.msg{max-width:92%;padding:10px 12px;border-radius:14px;line-height:1.45;font-weight:600;font-size:.96rem;white-space:pre-wrap}
+.msg.bot{background:#fff;color:#14213d;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:#f2c14e;color:#0a1f44;align-self:flex-end;border-bottom-right-radius:4px}
+.msg a{display:inline-block;margin-top:8px;background:#0a1f44;color:#fff;border-radius:999px;padding:8px 13px;font-weight:900}
+.drawer-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.drawer-chips button{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid #f2c14e;border-radius:999px;padding:6px 11px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit}
+.drawer-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:2px solid rgba(255,255,255,.25)}
+.drawer-form input{flex:1;min-width:0;border:3px solid #f2c14e;border-radius:999px;padding:11px 14px;font-size:1rem}
+.drawer-form button{background:var(--red,#c8102e);color:#fff;border:2px solid #fff;border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer}
+@media(max-width:620px){.manbot-fab{width:60px;height:60px;right:12px}.manbot-fab .fab-label{display:none}.manbot-drawer{right:8px;width:calc(100vw - 16px)}}
 </style>
 </head>
 <body>
@@ -442,7 +477,7 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
       <div>
         <span class="beta-eyebrow">★ MANBOT Beta · Free site navigation ★</span>
         <h2>Let's begin, how can I be of service?</h2>
-        <p>I'm MANBOT, your guide through ManBot. Tell me the job, build a workflow, and each completed step feeds the next app — business, creator, or both.</p>
+        <p>I'm MANBOT, your guide through ManBot — one icon on your phone, every app inside. Tell me the job and I'll teach you step by step. Standard MANBOT teaches by typing; <b>Pro ($19.99/mo add-on)</b> runs it for you and adds voice, everywhere.</p>
         <div class="beta-actions">
           <a class="btn" href="https://manbotservices.github.io/manbot-workflow/" target="_blank" rel="noopener">🤖 Build my workflow</a>
           <a class="btn ghost" href="#business">💼 Business apps</a>
@@ -455,14 +490,14 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
         </div>
         <div class="app-shell" aria-label="MANBOT app shell">
           <h3>★ Your MANBOT workflow ★</h3>
-          <div class="chain-mini" aria-label="Workflow chain">
+          <details class="skel"><summary>Your workflow chain — tap to expand</summary><div class="chain-mini" aria-label="Workflow chain">
             <span class="chain-node done">✓ Topic</span><span class="chain-arrow">→</span>
             <span class="chain-node done">✓ Meme</span><span class="chain-arrow">→</span>
             <span class="chain-node">Narration</span><span class="chain-arrow">→</span>
             <span class="chain-node">Music</span><span class="chain-arrow">→</span>
             <span class="chain-node">Video</span><span class="chain-arrow">→</span>
             <span class="chain-node">Post</span>
-          </div>
+          </div></details>
           <div class="shell-grid">
             <div class="badge-card" aria-label="Loyalty badge">
               <div class="badge-shield" aria-hidden="true">🛡️</div>
@@ -471,8 +506,9 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
             </div>
             <nav class="quick-tiles" aria-label="MANBOT quick tiles">
               <a class="quick-tile" href="#business">💼 Business<small>17 automation apps</small></a>
-              <a class="quick-tile" href="#creator">🎬 Creator<small>7 creator apps</small></a>
-              <a class="quick-tile" href="#deals">🏷️ Deals<small>Beta Month: 1st month FREE</small></a>
+              <a class="quick-tile" href="#creator">🎬 Creator<small>7 creator apps · Bundle $49.99/mo</small></a>
+              <a class="quick-tile" href="#personal">🌱 Personal<small>3 personal apps · Bundle $19.99/mo</small></a>
+              <a class="quick-tile" href="#deals">🏷️ Deals<small>Bundle $49.50 · All 27 apps $99.50 · 1st month FREE</small></a>
               <a class="quick-tile" href="https://manbotservices.github.io/manbot-workflow/" target="_blank" rel="noopener">🤖 Workflow<small>Build my chain</small></a>
             </nav>
           </div>
@@ -488,8 +524,7 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
       </div>
     </div>
     <div class="beta-banner" role="note" aria-label="Beta Month offer">
-      <div class="beta-title">★ Beta Month — your first month is FREE ★</div>
-      <p>Everyone who joins during Beta Month gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month: a 50% code takes 50% off month two, a month-free code adds another free month, and a year-free code makes your first year free.</p>
+      <div class="beta-title">★ Beta Month — your first month is FREE ★</div><details class="skel"><summary>First month FREE — how Beta Month &amp; promo stacking work</summary><p>Everyone who joins during Beta Month gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month: a 50% code takes 50% off month two, a month-free code adds another free month, and a year-free code makes your first year free.</p></details>
     </div>
   </div>
 </div>
@@ -512,13 +547,11 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
 <section style="background:transparent">
   <div class="wrap">
     <h2>How the automation works</h2>
-    <p class="sub">Three steps, then it runs itself.</p>
-    <div class="steps">
+    <p class="sub">Three steps, then it runs itself.</p><details class="skel"><summary>How it works in 3 steps — tap to expand</summary><div class="steps">
       <div class="step"><span class="n">1</span><h3>Pick an app — or a bundle</h3><p>Start with the one that finds money first, or grab the bundle and save.</p></div>
       <div class="step"><span class="n">2</span><h3>Set your rules once</h3><p>Who gets replied to, when, and what it says — in your voice.</p></div>
       <div class="step"><span class="n">3</span><h3>It runs itself</h3><p>Replies, reminders, and reports go out locally on your device while you work.</p></div>
-    </div>
-  </div>
+    </div></details></div>
 </section>
 
 <section class="trustbar" aria-label="ManBot values">
@@ -529,18 +562,17 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
     <li>No Data-Center Clouds</li>
     <li>No Electric-Grid Spikes</li>
   </ul>
-  <p>ManBot runs lean and local-minded: your customer data stays yours, nothing is harvested or sold, and smart automation does the work without giant data centers straining the grid.</p>
+  <details class="skel"><summary>Built Different — what that means</summary><p>ManBot runs lean and local-minded: your customer data stays yours, nothing is harvested or sold, and smart automation does the work without giant data centers straining the grid.</p></details>
 </section>
 </div>
 <div class="page" id="page-deals" data-page="1" role="tabpanel" aria-label="Deals, bundles and promos">
 <section id="deals"><div class="wrap">
 <div class="beta-banner" role="note" aria-label="Beta Month offer">
-  <div class="beta-title">★ Beta Month — your first month is FREE ★</div>
-  <p>Everyone who joins during Beta Month gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month (see below). Email <a href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a> to start.</p>
+  <div class="beta-title">★ Beta Month — your first month is FREE ★</div><details class="skel"><summary>First month FREE — how Beta Month &amp; promo stacking work</summary><p>Everyone who joins during Beta Month gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month (see below). Email <a href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a> to start.</p></details>
 </div>
 <div class="promo-panel"><h2>★ Promo codes + Beta Month ★</h2>
       <div class="promo-square-warning" role="alert">⚠️ <b>Warning — do not pay on Square if you have a promo or gift code.</b> Square does <b>NOT</b> accept promo/gift codes and will charge <b>full price today</b>. Promo codes, gift codes, and your free Beta month are honored <b>only by email start</b> — email Aaron first. Do not use a Square link if you have a code.</div>
-      <p class="beta-promo-note"><b>Promo codes stack with Beta Month — beyond your free first month.</b> Everyone joining during Beta Month gets month one free. Then your code applies: a <b>50% code</b> takes 50% off month two, a <b>month-free code</b> adds another free month, and a <b>year-free code</b> makes your first year free. <b>Gift codes work too</b> — enter one below to see your price, then include the code when you email Aaron to start your free month so it is honored beyond month one.</p>
+      <details class="skel"><summary>How promo codes stack with your free Beta month</summary><p class="beta-promo-note"><b>Promo codes stack with Beta Month — beyond your free first month.</b> Everyone joining during Beta Month gets month one free. Then your code applies: a <b>50% code</b> takes 50% off month two, a <b>month-free code</b> adds another free month, and a <b>year-free code</b> makes your first year free. <b>Gift codes work too</b> — enter one below to see your price, then include the code when you email Aaron to start your free month so it is honored beyond month one.</p></details>
       <div class="promo-box">
         <label for="promoCode">Have a promo or gift code? Enter one code here — it stacks beyond your free Beta month.</label>
         <div class="promo-row">
@@ -553,89 +585,107 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
 <section id="pricing">
   <div class="wrap">
     <h2>Automation app pricing</h2>
-    <p class="sub">Most apps are one flat monthly price. Payroll, Low-Stock Alerter, and Weekly Schedule are priced by size — pick the tier that fits your team or your shelves. Bundle the money apps, mix and match with BOGO, or take everything. <b>Beta Month: your first month is FREE for everyone who joins during Beta</b> — email Aaron to start your founding free month, with no card and no payment for month one. Subscription/payment begins in month two at the regular price unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month.</p>
+    <details class="skel"><summary>How pricing works — Bundle, All Access, BOGO &amp; free Beta month</summary><p class="sub" style="text-align:left">Pick any 4 apps in the <b>Bundle for $49.50/mo</b>, grow by +$7.50/app up to 10 apps ($94.50 at 10), or take <b>All Access — ALL 27 apps (17 business + 7 creator + 3 personal) for $99.50/mo</b>. Creator Bundle $49.99/mo, Personal Bundle $19.99/mo, Video Creator $19.99/mo on its own. Add <b>Pro for $19.99/mo</b> anywhere to have MANBOT run it for you with voice. BOGO: buy 2 individual apps, get the 3rd (lowest-priced) free — BOGO does not stack with a bundle. Payroll, Low-Stock Alerter, and Weekly Schedule are priced by size. <b>Beta Month: your first month is FREE</b> — email Aaron to start, no card and no payment for month one; payment begins month two at the regular price unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month.</p></details>
     <div class="cards">
       <div class="pcard">
         <h3>Build Your Own</h3>
         <div class="price">Buy 2, get 1 free</div>
         <ul>
-          <li>Mix and match any business apps</li>
+          <li>Mix and match any individual apps</li>
           <li>The free app is the lowest-priced of the three</li>
           <li>Example: Appointment reminders ($14.50) + Review requester ($12.50) + Lead-time reports ($12.50) = pay <b>$27</b> instead of $39.50</li>
         </ul>
-        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Build%20Your%20Own%20apps&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Build%20Your%20Own%20apps%20%28%240%20month%20one%2C%20then%20regular%20price/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Build Your Own</a>
+        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Build%20Your%20Own%20apps&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Build%20Your%20Own%20apps%20%28%240%20month%20one%2C%20then%20regular%20price/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — BOGO / Build Your Own</a>
       </div>
       <div class="pcard hot">
         <div class="badge">MOST POPULAR</div>
-        <h3>Top Tier Bundle</h3>
+        <h3>Bundle — pick any 4 apps</h3>
         <div class="price" id="bundlePrice">$0<small> first month</small></div>
         <p class="beta-price-note">Beta Month: first month FREE, then $49.50/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two at $49.50/mo unless a promo code extends or discounts it. Cancel anytime.</p>
-        <p><span class="was">$83/mo</span> &nbsp;<span class="save">Save $33.50 (40%)</span></p>
+        <p><span class="save">Custom bundle — your 4, your way</span></p>
         <ul>
-          <li>Missed-call text-back — $19.50/mo</li>
-          <li>Response automation (email + calls) — $24.50/mo</li>
-          <li>Quote &amp; invoice chaser — $19.50/mo</li>
-          <li>Lead reactivation — $19.50/mo</li>
-          <li>One price for the apps that find or recover money first</li>
+          <li>Pick <b>any 4 apps</b> — business, creator, and personal apps all count</li>
+          <li>Grow anytime: <b>+$7.50 per extra app</b>, up to 10 apps max ($94.50/mo at 10)</li>
+          <li>Want 11 or more? All Access (all 27) at $99.50/mo is the better deal</li>
+          <li>Add Pro run-it-for-me + voice for $19.99/mo</li>
+          <li>Grandfather-eligible: first 1,000 Bundle/All Access customers</li>
         </ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Top%20Tier%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Top%20Tier%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Top Tier Bundle ($0 month one, then $49.50/mo)</a>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Bundle%20%28pick%20any%204%29&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Bundle%20%28pick%20any%204%20apps%29%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Bundle, pick any 4 ($0 month one, then $49.50/mo)</a>
         <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
       </div>
       <div class="pcard">
         <h3>All Access</h3>
         <div class="price" id="allAccessPrice">$0<small> first month</small></div>
         <p class="beta-price-note">Beta Month: first month FREE, then $99.50/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two at $99.50/mo unless a promo code extends or discounts it. Cancel anytime.</p>
-        <p>Every business app in the suite</p>
+        <p><b>ALL 27 apps</b> — every shelf, one price</p>
         <ul>
-          <li>All 17 automation apps, one price — including Event Coordinator</li>
-          <li>Individual total ~$236.50/mo at entry tiers</li>
-          <li>Includes the top tier of Payroll, Low-Stock Alerter, and Weekly Schedule</li>
+          <li>All 17 business apps, including Event Coordinator</li>
+          <li>All 7 creator apps, including Video Creator</li>
+          <li>All 3 personal apps</li>
+          <li>Includes the top tiers of Payroll, Low-Stock Alerter, and Weekly Schedule</li>
           <li>New apps included as they launch</li>
+          <li>Add Pro run-it-for-me + voice for $19.99/mo</li>
         </ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — All Access ($0 month one, then $99.50/mo)</a>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — All Access, all 27 apps ($0 month one, then $99.50/mo)</a>
         <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
+      </div>
+          <div class="pcard">
+        <h3>★ MANBOT Pro add-on ★</h3>
+        <div class="price">$19.99<small>/mo add-on</small></div>
+        <p class="beta-price-note">Standard MANBOT teaches you step by step, by typing. Pro runs it for you — and adds voice.</p>
+        <ul>
+          <li>Run-it-for-me across your apps, not just teaching</li>
+          <li>Voice: talk to MANBOT instead of typing</li>
+          <li>Adds to anything — individual apps, BOGO, Bundle, Creator Bundle, Personal Bundle, and All Access</li>
+          <li>Small shop? Bundle or BOGO + Pro covers you without All Access</li>
+          <li>Beta Month: first month FREE by email start, promo codes stack beyond it</li>
+        </ul>
+        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20MANBOT%20Pro%20add-on&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month%20with%20the%20MANBOT%20Pro%20add-on%20%28run-it-for-me%20%2B%20voice%2C%20%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29.%0AAdd%20Pro%20to%20plan%3A%20%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — add Pro ($0 month one, then $19.99/mo)</a>
+        <span class="square-coming">Square link for Pro coming soon — email Aaron to start Pro with your free Beta month.</span>
       </div>
     </div>
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
       <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.25rem">★ Refer a Bundle ★</div>
-      <p style="margin:12px 0 0;font-size:clamp(1.15rem,3.5vw,1.6rem);line-height:1.35;color:#f2c14e">Know another business owner? Refer them to the Top Tier Bundle — <b>they get their first month free, then 50% off their first paid month</b>, and <b>you get a month free</b>. Everybody wins.</p>
+      <p style="margin:12px 0 0;font-size:clamp(1.15rem,3.5vw,1.6rem);line-height:1.35;color:#f2c14e">Know another business owner? Refer them to the Bundle (pick any 4 apps) — <b>they get their first month free, then 50% off their first paid month</b>, and <b>you get a month free</b>. Everybody wins.</p>
     </div>
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
       <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.25rem">★ Grandfathered for Life ★</div>
-      <p style="margin:12px 0 0;font-size:clamp(1.15rem,3.5vw,1.6rem);line-height:1.35;color:#f2c14e">Be one of the first 1,000 ManBot customers on the Top Tier Bundle or All Access — and when ManBot hits 100,000 downloads, your price drops by half, forever.</p>
-      <p style="margin:12px 0 0;font-size:1.05rem;line-height:1.45;color:#e8eefc">Bundle $49.50/mo → $24.75/mo. All Access $99.50/mo → $49.75/mo. Locked in for life as long as you stay subscribed. Only bundle and All Access owners among the first 1,000 customers qualify.</p>
+      <p style="margin:12px 0 0;font-size:clamp(1.15rem,3.5vw,1.6rem);line-height:1.35;color:#f2c14e">Be one of the first 1,000 ManBot customers on the Bundle or All Access — and when ManBot hits 100,000 downloads, your price drops by half, forever.</p>
+      <p style="margin:12px 0 0;font-size:1.05rem;line-height:1.45;color:#e8eefc">Bundle $49.50/mo → $24.75/mo. All Access $99.50/mo → $49.75/mo. Locked in for life as long as you stay subscribed. Only Bundle and All Access owners among the first 1,000 customers qualify.</p>
     </div>
-    <ul class="fine">
+    <details class="skel"><summary>Deal details — BOGO, annual billing, referrals &amp; how starting works</summary><ul class="fine">
       <li><b>Beta Month:</b> everyone who joins during Beta Month gets their first month free — email Aaron to start your founding free month, no card and no payment for month one. Subscription/payment begins month two at the regular price unless a promo code extends or discounts it. Cancel anytime. Promo codes stack beyond the free month: a 50% code takes 50% off month two, a month-free code adds another free month, a year-free code makes your first year free. Gift codes work too.</li>
-      <li>Refer a Bundle: when your referral starts the full Top Tier Bundle, they get their first month free (email Aaron to start), then 50% off their first paid month, and you get one month free. Refer as many as you like — a free month for every bundle you bring in.</li>
+      <li>Refer a Bundle: when your referral starts the Bundle (pick any 4 apps), they get their first month free (email Aaron to start), then 50% off their first paid month, and you get one month free. Refer as many as you like — a free month for every bundle you bring in.</li>
       <li>Bundle and BOGO do not stack — the bundle price is already the discount; BOGO applies to individual apps only.</li>
       <li>BOGO free app is always the cheapest in the group.</li>
-      <li>Annual billing: pay yearly, get 2 months free on any plan (10× monthly — e.g. Top Tier $495/yr, All Access $995/yr, Creator Bundle $249.90/yr).</li>
-      <li>Launch offer: the first 100 customers lock the Top Tier Bundle at <b>$39.50/mo for life</b>.</li>
-      <li>Starting today: email Aaron to start your free Beta month — no card and no payment for month one, founding setup by hand. Payment begins month two by Square subscription or manual Cash App to <b>$ManBotservices</b>, unless a promo code extends or discounts it. Prefer to skip the free month? Square links subscribe now at the new half price, tax may apply. <a href="#pay" style="color:#9ec2ff">How to pay ↓</a></li>
-    </ul>
+      <li>Annual billing: pay yearly, get 2 months free on any plan (10× monthly — e.g. Bundle $495/yr, All Access $995/yr, Creator Bundle $499.90/yr, Personal Bundle $199.90/yr, Pro add-on $199.90/yr).</li>
+      <li>Starting today: email Aaron to start your free Beta month — no card and no payment for month one, founding setup by hand. Payment begins month two by Square subscription or manual Cash App to <b>$ManBotservices</b>, unless a promo code extends or discounts it. Prefer to skip the free month? Square links for the Bundle and All Access subscribe now, tax may apply — Creator Bundle, Personal Bundle, Video Creator, and Pro are email-start for now, Square links coming. <a href="#pay" style="color:#9ec2ff">How to pay ↓</a></li>
+    </ul></details>
   </div>
 </section>
 
 <section id="loyalty-badges" style="background:transparent">
   <div class="wrap">
     <h2>★ Loyalty badges ★</h2>
-    <p class="sub">Stay with ManBot and your shield levels up every month — bronze to sapphire in your first six months, then a star medal, a crown, and a diamond. Your badge shows on your member profile and in your apps.</p>
+    <p class="sub">Stay with ManBot and your shield levels up every month — bronze to sapphire in your first six months, then a star medal, a crown, and a diamond. Your badge shows on your member profile and in your apps.</p><details class="skel"><summary>Loyalty badges &amp; the Grandfather Wizard — see them all</summary>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px"><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Bronze shield"><defs><linearGradient id="gBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a370"/><stop offset="1" stop-color="#8c5a2b"/></linearGradient></defs><path d="M50 4 L90 16 V52 C90 80 72 96 50 106 C28 96 10 80 10 52 V16 Z" fill="url(#gBronze)" stroke="#fff" stroke-width="3"/><path d="M50 28 l6.2 12.6 13.9 2 -10 9.8 2.4 13.7 L50 59.7 37.5 66.1 39.9 52.4 29.9 42.6l13.9-2Z" fill="#fff" opacity=".92"/></svg><div style="font-weight:800;margin-top:8px">Bronze Recruit</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">Month 1</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Copper shield"><defs><linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a56b"/><stop offset="1" stop-color="#a85b2a"/></linearGradient></defs><path d="M50 4 L90 16 V52 C90 80 72 96 50 106 C28 96 10 80 10 52 V16 Z" fill="url(#gCopper)" stroke="#fff" stroke-width="3"/><path d="M50 28 l6.2 12.6 13.9 2 -10 9.8 2.4 13.7 L50 59.7 37.5 66.1 39.9 52.4 29.9 42.6l13.9-2Z" fill="#fff" opacity=".92"/></svg><div style="font-weight:800;margin-top:8px">Copper Ranger</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">Month 2</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Silver shield"><defs><linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#9aa7b4"/></linearGradient></defs><path d="M50 4 L90 16 V52 C90 80 72 96 50 106 C28 96 10 80 10 52 V16 Z" fill="url(#gSilver)" stroke="#fff" stroke-width="3"/><path d="M50 28 l6.2 12.6 13.9 2 -10 9.8 2.4 13.7 L50 59.7 37.5 66.1 39.9 52.4 29.9 42.6l13.9-2Z" fill="#fff" opacity=".92"/></svg><div style="font-weight:800;margin-top:8px">Silver Sentinel</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">Month 3</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Gold shield"><defs><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c9971c"/></linearGradient></defs><path d="M50 4 L90 16 V52 C90 80 72 96 50 106 C28 96 10 80 10 52 V16 Z" fill="url(#gGold)" stroke="#fff" stroke-width="3"/><path d="M50 28 l6.2 12.6 13.9 2 -10 9.8 2.4 13.7 L50 59.7 37.5 66.1 39.9 52.4 29.9 42.6l13.9-2Z" fill="#fff" opacity=".92"/></svg><div style="font-weight:800;margin-top:8px">Gold Guardian</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">Month 4</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Emerald shield"><defs><linearGradient id="gEmerald" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fe3a5"/><stop offset="1" stop-color="#0b7a4b"/></linearGradient></defs><path d="M50 4 L90 16 V52 C90 80 72 96 50 106 C28 96 10 80 10 52 V16 Z" fill="url(#gEmerald)" stroke="#fff" stroke-width="3"/><path d="M50 28 l6.2 12.6 13.9 2 -10 9.8 2.4 13.7 L50 59.7 37.5 66.1 39.9 52.4 29.9 42.6l13.9-2Z" fill="#fff" opacity=".92"/></svg><div style="font-weight:800;margin-top:8px">Emerald Vanguard</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">Month 5</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Sapphire shield"><defs><linearGradient id="gSapphire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6db9ff"/><stop offset="1" stop-color="#1449a8"/></linearGradient></defs><path d="M50 4 L90 16 V52 C90 80 72 96 50 106 C28 96 10 80 10 52 V16 Z" fill="url(#gSapphire)" stroke="#fff" stroke-width="3"/><path d="M50 28 l6.2 12.6 13.9 2 -10 9.8 2.4 13.7 L50 59.7 37.5 66.1 39.9 52.4 29.9 42.6l13.9-2Z" fill="#fff" opacity=".92"/></svg><div style="font-weight:800;margin-top:8px">Sapphire Champion</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">Month 6</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Star medal"><path d="M35 4 h14 l-6 34 H31Z" fill="#a6192e"/><path d="M51 4 h14 l4 34 H57Z" fill="#122e63"/><circle cx="50" cy="72" r="30" fill="#f2c14e" stroke="#fff" stroke-width="3"/><path d="M50 52 l6 12.2 13.5 2 -9.8 9.5 2.3 13.4 L50 82.8 38 89.1l2.3-13.4-9.8-9.5 13.5-2Z" fill="#122e63"/></svg><div style="font-weight:800;margin-top:8px">Star Medal Veteran</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">9 months</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Crown"><path d="M12 78 L20 34 L40 56 L50 24 L60 56 L80 34 L88 78Z" fill="#f2c14e" stroke="#fff" stroke-width="3"/><rect x="12" y="78" width="76" height="12" rx="4" fill="#c9971c" stroke="#fff" stroke-width="3"/><circle cx="50" cy="62" r="6" fill="#a6192e"/><circle cx="30" cy="68" r="4" fill="#1449a8"/><circle cx="70" cy="68" r="4" fill="#0b7a4b"/></svg><div style="font-weight:800;margin-top:8px">Crown Royal</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">1 year</div></div><div style="background:linear-gradient(160deg,#122e63,#0d2652);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;text-align:center;color:#fff"><svg viewBox="0 0 100 110" width="72" height="79" role="img" aria-label="Diamond"><path d="M28 18 h44 l16 24 L50 96 L12 42Z" fill="#bfe9ff" stroke="#fff" stroke-width="3"/><path d="M12 42 h76 M28 18 l14 24 8-24 8 24 14-24 M42 42 L50 96 L58 42" fill="none" stroke="#5aa7d6" stroke-width="2.5"/></svg><div style="font-weight:800;margin-top:8px">Diamond Legend</div><div style="color:#f2c14e;font-weight:700;font-size:.9rem">2 years</div></div></div>
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:20px 22px;margin:22px 0 6px;text-align:center;color:#fff">
       <svg viewBox="0 0 120 110" width="96" height="88" role="img" aria-label="Grandfather Wizard ManBot badge"><path d="M60 2 L88 52 H32Z" fill="#122e63" stroke="#f2c14e" stroke-width="3"/><path d="M48 26 l2 4 4.4.6-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1L46 30Z M68 14 l1.6 3.2 3.5.5-2.6 2.5.6 3.5-3.1-1.7-3.1 1.7.6-3.5-2.6-2.5 3.5-.5Z" fill="#f2c14e"/><ellipse cx="60" cy="54" rx="42" ry="8" fill="#0d2652" stroke="#f2c14e" stroke-width="3"/><rect x="38" y="58" width="44" height="30" rx="8" fill="#2b2b2e" stroke="#fff" stroke-width="3"/><circle cx="51" cy="72" r="4" fill="#6db9ff"/><circle cx="69" cy="72" r="4" fill="#6db9ff"/><path d="M38 82 C42 104 52 108 60 108 C68 108 78 104 82 82 C74 90 66 88 60 92 C54 88 46 90 38 82Z" fill="#f4f6f8"/></svg>
       <div style="color:#f2c14e;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1.25rem;margin-top:8px">🧙 Grandfather Wizard</div>
-      <p style="margin:12px auto 0;max-width:640px;font-size:1.1rem;line-height:1.45;color:#e8eefc">The first 1,000 Top Tier Bundle and All Access customers wear the wizard hat and beard from day one — and when ManBot hits 100,000 downloads, their price halves forever while subscribed. The wizard badge rides alongside your loyalty shield; it is never sold and never earned by tenure alone.</p>
+      <p style="margin:12px auto 0;max-width:640px;font-size:1.1rem;line-height:1.45;color:#e8eefc">The first 1,000 Bundle and All Access customers wear the wizard hat and beard from day one — and when ManBot hits 100,000 downloads, their price halves forever while subscribed. The wizard badge rides alongside your loyalty shield; it is never sold and never earned by tenure alone.</p>
     </div>
-    <p class="sub" style="margin-top:14px">Badges track continuous paid months on any ManBot subscription and upgrade automatically on each monthly anniversary.</p>
+    <p class="sub" style="margin-top:14px">Badges track continuous paid months on any ManBot subscription and upgrade automatically on each monthly anniversary.</p></details>
   </div>
 </section>
 
 <section style="background:transparent">
   <div class="wrap">
     <h2>Every app, one flat price</h2>
-    <p class="sub">Pick what your business needs. Creators: get all seven creator apps paired up in the Creator Bundle below, or take them one at a time — Video Creator is $0.99/mo on its own. Regular prices are listed; <b>during Beta Month your first month is FREE</b> on every deal and app when you email Aaron to start — no card and no payment for month one. Payment begins month two at the regular price unless a promo code extends or discounts it (50% off month two, another free month, or a free year).</p>
+    <p class="sub">Every app, front and center. <b>Bundle: pick any 4 for $49.50/mo</b> (+$7.50/app to 10 max) · <b>All Access: all 27 for $99.50/mo</b> · <b>Pro add-on $19.99/mo</b> run-it-for-me + voice anywhere. <b>Beta Month first month FREE</b> by email start; promo codes stack beyond it.</p>
     <div class="prices">
+      <div><span><b>★ Bundle — pick any 4 apps</b> (+$7.50 per extra app, 10 max = $94.50/mo) — <a href="#deals">see Deals</a></span><b>$0 first month, then $49.50/mo</b></div>
+      <div><span><b>★ All Access — ALL 27 apps</b> (17 business + 7 creator + 3 personal) — <a href="#deals">see Deals</a></span><b>$0 first month, then $99.50/mo</b></div>
+      <div><span><b>★ MANBOT Pro add-on</b> — run-it-for-me + voice, adds to any plan — <a href="#deals">see Deals</a></span><b>$0 first month, then $19.99/mo</b></div>
       <div><span>Missed-call text-back — <a href="demo.html">▶ live demo</a></span><b id="price-textback">$19.50/mo</b></div>
       <div><span>Response automation (email + calls) — <a href="https://manbotservices.github.io/response-automation/">▶ live demo</a></span><b id="price-response">$24.50/mo</b></div>
       <div><span>Quote &amp; invoice chaser — <a href="https://manbotservices.github.io/quote-invoice-chaser/">▶ live demo</a></span><b id="price-quote">$19.50/mo</b></div>
@@ -653,18 +703,18 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
       <div><span>Low-stock alerter — tiers by items: up to 50 $9.50, 51–200 $19.50, 201–500 $39.50, 501+ $64.50 — <a href="https://manbotservices.github.io/low-stock-alerter/">▶ live demo</a></span><b id="price-lowstock">from $9.50/mo</b></div>
       <div><span>Weekly Schedule (daily reminders / swaps) — tiers by team size: 1–20 $7.50, 21–50 $14.50, 51–150 $24.50, 151+ $49.50 — <a href="https://manbotservices.github.io/shift-board/">▶ live demo</a></span><b id="price-schedule">from $7.50/mo</b></div>
       <div><span>Event Coordinator (two chats — vendors + client, planner in both, swipe updates across, confirmation tiles highlight) — <a href="https://manbotservices.github.io/event-coordinator/">▶ live demo</a></span><b id="price-event">$19.50/mo</b></div>
-      <div><span>Video Creator (standalone for creators) — <a href="https://manbotservices.github.io/video-creator/">▶ live demo</a></span><b id="price-video">$0.99/mo</b></div>
+      <div><span>Video Creator (standalone for creators; email to start, Square link coming) — <a href="https://manbotservices.github.io/video-creator/">▶ live demo</a></span><b id="price-video">$19.99/mo</b></div>
       <div><span>Multi-Poster (one post, every platform) — <a href="https://manbotservices.github.io/multi-poster/">▶ live demo</a></span><b id="price-multipost">$14.50/mo</b></div>
       <div><span>Comment Auto-Responder (answers your comments everywhere) — <a href="https://manbotservices.github.io/comment-responder/">▶ live demo</a></span><b id="price-comments">$9.50/mo</b></div>
       <div><span>GIF &amp; Meme Maker (memes and GIFs on your device) — <a href="https://manbotservices.github.io/meme-maker/">▶ live demo</a></span><b id="price-meme">$2.49/mo</b></div>
       <div><span>Content Finder (daily hot-button topics to search) — <a href="https://manbotservices.github.io/content-finder/">▶ live demo</a></span><b id="price-finder">$7.49/mo</b></div>
       <div><span>Music Studio (royalty-free loops + vocals) — <a href="https://manbotservices.github.io/music-studio/">▶ live demo</a></span><b id="price-music">$4.99/mo</b></div>
       <div><span>Kokoro Narrator (text-to-speech voices) — <a href="https://manbotservices.github.io/kokoro-narrator/">▶ live demo</a></span><b id="price-kokoro">$4.99/mo</b></div>
-      <div><span><b>★ Content Creator Bundle — all 7 creator apps paired in both workflows</b> ($44.95/mo separately, save $19.96) — <a href="#creator">see the Creator page</a></span><b id="price-creatorbundle-row">$0 first month, then $24.99/mo</b></div>
+      <div><span><b>★ Content Creator Bundle — all 7 creator apps paired in both workflows</b> ($63.95/mo separately, save $13.96) — <a href="#creator">see the Creator page</a></span><b id="price-creatorbundle-row">$0 first month, then $49.99/mo</b></div>
       <div><span>Health &amp; Fitness (Nutrition / Medical / Fitness) — <a href="https://manbotservices.github.io/health-fitness/">▶ live app</a></span><b id="price-health-row">$0 first month, then $7.77/mo</b></div>
       <div><span>Mental Health (check-in, breathing, family &amp; friends, motivation alerts) — <a href="https://manbotservices.github.io/mental-health/">▶ live app</a></span><b id="price-mental-row">$0 first month, then $7.77/mo</b></div>
       <div><span>Finance (bills, spending &amp; savings, subscriptions) — <a href="https://manbotservices.github.io/personal-finance/">▶ live app</a></span><b id="price-finance-row">$0 first month, then $7.77/mo</b></div>
-      <div><span><b>★ Personal Bundle — all 3 personal apps</b> ($23.31/mo separately, save $8.32) — <a href="#personal">see the Personal page</a></span><b id="price-personalbundle-row">$0 first month, then $14.99/mo</b></div>
+      <div><span><b>★ Personal Bundle — all 3 personal apps</b> ($23.31/mo separately, save $3.32) — <a href="#personal">see the Personal page</a></span><b id="price-personalbundle-row">$0 first month, then $19.99/mo</b></div>
     </div>
   </div>
 </section>
@@ -674,18 +724,18 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
       <h2 style="color:#f2c14e;margin-bottom:10px">★ Start your free Beta month by email ★</h2>
       <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Email Aaron to start your founding free month — no card and no payment for month one. Aaron confirms your plan (and any promo code) and sets up your founding install by hand. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime — cancel during month one and you pay nothing.</p>
-      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Top%20Tier%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Top%20Tier%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Top Tier Bundle</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — All Access</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2424.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Creator Bundle</a></p>
-      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Top Tier $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — All Access $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><a class="btn ghost" href="https://square.link/u/IB3G3Mtb" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Creator $24.99/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
-      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: Square links subscribe now at the new half prices ($49.50 / $99.50 / $24.99, tax may apply) and do not include the free Beta month. Email Aaron to start your free month and your new price applies from month two. Apple Pay and Google Pay may be available at Square checkout if your device is eligible.</p>
+      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Bundle%20%28pick%20any%204%29&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Bundle%20%28pick%20any%204%20apps%29%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Bundle (pick any 4)</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — All Access (all 27)</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Creator Bundle</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Personal Bundle</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20MANBOT%20Pro%20add-on&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month%20with%20the%20MANBOT%20Pro%20add-on%20%28run-it-for-me%20%2B%20voice%2C%20%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29.%0AAdd%20Pro%20to%20plan%3A%20%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — add Pro</a></p>
+      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Bundle (pick any 4) $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — All Access (all 27) $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><span class="square-coming">Creator Bundle, Personal Bundle, Video Creator &amp; Pro: Square links coming soon — email Aaron to start with your free Beta month.</span></p>
+      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: the Bundle ($49.50/mo) and All Access ($99.50/mo) Square links subscribe now, tax may apply, and do not include the free Beta month. Creator Bundle ($49.99/mo), Personal Bundle ($19.99/mo), Video Creator ($19.99/mo), and Pro ($19.99/mo) are email-start for now — Square links coming. Email Aaron to start your free month and your price applies from month two. Apple Pay and Google Pay may be available at Square checkout if your device is eligible.</p>
       <h3 style="color:#f2c14e;margin:24px 0 10px">Prefer Cash App? Pay $ManBotservices manually</h3>
-      <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Founding installs are set up by hand, and Cash App payment is simple:</p>
+      <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Founding installs are set up by hand, and Cash App payment is simple:</p><details class="skel"><summary>Cash App steps — tap to expand</summary>
       <ol style="color:#e8eefc;font-size:1.15rem;line-height:1.6;margin:14px 0 14px 22px">
         <li>Email <a href="mailto:aaron@manbotservices.com" style="color:#9ec2ff;font-weight:700">aaron@manbotservices.com</a> to start your founding free month with the app or bundle you want, plus any promo or gift code — it stacks beyond the free month and will be honored manually.</li>
         <li>Your first month is free — no Cash App payment for month one. Starting month two (or later, if your code extends the free period or discounts month two), pay the agreed monthly amount to <b style="color:#f2c14e">$ManBotservices</b> on Cash App, and put the app name + your email in the payment note so Aaron can match your payment to your order.</li>
         <li>Aaron confirms your free month and sets up your founding install manually; Cash App payment starts month two unless your code changes that.</li>
-      </ol>
+      </ol></details>
       <p style="margin:16px 0"><a class="btn ghost" href="https://cash.app/$ManBotservices" target="_blank" rel="noopener">Pay $ManBotservices on Cash App</a></p>
-      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: Cash App payments are manual each month — you'll send each month's payment yourself. For automatic monthly billing from month two, Aaron will get you set up on a Square subscription; or use a Skip free month Square link to subscribe now at the new half price, tax may apply.</p>
+      <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: Cash App payments are manual each month — you'll send each month's payment yourself. For automatic monthly billing from month two, Aaron will get you set up on a Square subscription; or use a Bundle / All Access Skip-free-month Square link to subscribe now, tax may apply.</p>
     </div>
   </div>
 </section>
@@ -693,9 +743,9 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
 <section>
   <div class="wrap">
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
-      <h2 style="color:#f2c14e;margin-bottom:10px">Turning on real texting — what it costs</h2>
+      <h2 style="color:#f2c14e;margin-bottom:10px">Turning on real texting — what it costs</h2><details class="skel"><summary>Carrier registration fees — about $25 one-time, then about $0.02/text. Tap for the straight talk</summary>
       <p style="color:#e8eefc">US carriers require every business texting from a local number to register its own brand and campaign — that's not a ManBot fee, it's the carriers' rule, and it applies no matter who sells you the app. One-time carrier registration is about $25 per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name, with your number and your business name on every text. Carrier approval usually takes 3–5 business days — voice calls work right away, texts start once approved. Your registration stays yours even if you cancel ManBot.</p>
-      <p style="color:#f2c14e;font-weight:700;margin-top:12px">One missed job is worth more than the one-time fee — the app pays for itself the first week it catches a lead you'd have lost.</p>
+      <p style="color:#f2c14e;font-weight:700;margin-top:12px">One missed job is worth more than the one-time fee — the app pays for itself the first week it catches a lead you'd have lost.</p></details>
     </div>
   </div>
 </section>
@@ -707,15 +757,18 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
     <div class="faq">
       <details><summary>Is this real AI?</summary><p>No — it's smart automation that runs locally on your device, tuned to feel like a person replied. That's why it's reliable and affordable.</p></details>
       <details><summary>Can I mix the bundle with BOGO?</summary><p>No — pick the deal that saves you more. The bundle is already discounted.</p></details>
-      <details><summary>How does Refer a Bundle work?</summary><p>Send another business owner our way. When they start the full Top Tier Bundle, they get their first month free (email Aaron to start), then 50% off their first paid month, and you get a month free. No limit — every bundle you refer earns you another free month.</p></details>
+      <details><summary>How does Refer a Bundle work?</summary><p>Send another business owner our way. When they start the Bundle (pick any 4 apps), they get their first month free (email Aaron to start), then 50% off their first paid month, and you get a month free. No limit — every bundle you refer earns you another free month.</p></details>
       <details><summary>What if I only need one app?</summary><p>Buy it on its own at the individual price, or add two more and get the cheapest free.</p></details>
       <details><summary>Can I cancel?</summary><p>Monthly plans can be cancelled anytime — including during your free Beta month, before any payment begins in month two. Annual plans get 2 months free up front.</p></details>
       <details><summary>What does it cost to turn on real texting?</summary><p>US carriers require every business texting from a local number to register its own brand and campaign — that's the carriers' rule, not a ManBot fee. About $25 one-time per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business's name; approval usually takes 3–5 business days, voice works right away, and your registration stays yours even if you cancel ManBot.</p></details>
-      <details><summary>What is the grandfather deal?</summary><p>The first 1,000 ManBot customers who own the Top Tier Bundle or All Access are grandfathered. Once ManBot reaches 100,000 total downloads across all apps, their bundle or All Access price drops by half forever — $49.50/mo becomes $24.75/mo, $99.50/mo becomes $49.75/mo — as long as they stay subscribed.</p></details>
+      <details><summary>What is the grandfather deal?</summary><p>The first 1,000 ManBot customers who own the Bundle (pick any 4 apps, grow to 10) or All Access (all 27 apps) are grandfathered. Once ManBot reaches 100,000 total downloads across all apps, their bundle or All Access price drops by half forever — $49.50/mo becomes $24.75/mo, $99.50/mo becomes $49.75/mo — as long as they stay subscribed.</p></details>
       <details><summary>What is MANBOT Beta?</summary><p>MANBOT Beta is ManBot's free site-navigation and workflow guide. Start on the homepage — “Let's begin, how can I be of service?” — build a workflow, and each completed step feeds the next app. It's beta while real account connections are finished, so some steps open the app for you to complete there.</p></details>
       <details><summary>What is Beta Month?</summary><p>During Beta Month, everyone who joins gets their first month free. Email Aaron to start your founding free month — no card and no payment for month one. Aaron confirms your plan and sets you up by hand; your subscription/payment begins in month two at the regular price unless a promo code extends or discounts it. Cancel anytime, including during your free month. Promo codes stack beyond the free month.</p></details>
       <details><summary>How do promo codes work?</summary><p>Promo codes stack with Beta Month, beyond your free first month: a 50% code takes 50% off month two, a month-free code adds another free month (months one and two free), and a year-free code makes your first year free. Gift codes work as stated. One code per customer, one code at a time. Enter your code in the box on the Deals page to see your price, then include the code when you email aaron@manbotservices.com to start your free month so it is honored beyond month one. <b>WARNING: Square does NOT accept promo or gift codes and will charge full price today. Promo/gift codes and the free Beta month are honored only by email start — do not use a Square link if you have a code.</b></p></details>
-      <details><summary>How do I pay?</summary><p>Email aaron@manbotservices.com to start your free Beta month — no card and no payment for month one, and Aaron sets up your founding install manually. Payment begins month two at the regular price unless a promo code extends or discounts it; cancel anytime. From month two you can pay by Square subscription or Cash App: pay $ManBotservices manually each month starting month two, with the app name + your email in the payment note. Prefer to skip the free month? The Square links on the Deals page subscribe now at the new half price, tax may apply; Apple Pay and Google Pay may be available at Square checkout if your device is eligible. <b>WARNING: Square does NOT accept promo or gift codes and will charge full price today — it cannot apply your promo code or free Beta month. If you have a code, do not use Square; email Aaron to start instead.</b></p></details>
+      <details><summary>How do I pay?</summary><p>Email aaron@manbotservices.com to start your free Beta month — no card and no payment for month one, and Aaron sets up your founding install manually. Payment begins month two at the regular price unless a promo code extends or discounts it; cancel anytime. From month two you can pay by Square subscription or Cash App: pay $ManBotservices manually each month starting month two, with the app name + your email in the payment note. Prefer to skip the free month? The Bundle and All Access Square links on the Deals page subscribe now, tax may apply; Creator Bundle, Personal Bundle, Video Creator, and Pro are email-start for now, Square links coming. Apple Pay and Google Pay may be available at Square checkout if your device is eligible. <b>WARNING: Square does NOT accept promo or gift codes and will charge full price today — it cannot apply your promo code or free Beta month. If you have a code, do not use Square; email Aaron to start instead.</b></p></details>
+      <details><summary>How does the Bundle work?</summary><p>Pick any 4 apps — business, creator, and personal all count — for $49.50/mo. Add more for +$7.50 per app, up to 10 apps max ($94.50/mo at 10). Want 11 or more? All Access gives you ALL 27 apps for $99.50/mo. Beta Month first month is free by email start, and promo codes stack beyond it. BOGO does not stack with the Bundle.</p></details>
+      <details><summary>What is MANBOT Pro?</summary><p>Standard MANBOT teaches you step by step, by typing. The Pro add-on is $19.99/mo and adds run-it-for-me plus voice, everywhere — individual apps, BOGO, Bundle, Creator Bundle, Personal Bundle, and All Access. Email Aaron to start Pro with your free Beta month; the Square link for Pro is coming soon.</p></details>
+      <details><summary>What do the Creator and Personal Bundles cost?</summary><p>Creator Bundle (all 7 creator apps) is $49.99/mo and Personal Bundle (all 3 personal apps) is $19.99/mo; Video Creator on its own is $19.99/mo. All three are email-start for now — Square links coming — with the Beta Month first month free and promo codes stacking beyond it.</p></details>
       <details><summary>Can I gift an app?</summary><p>Yes — gift codes exist for individual apps too. Ask us and we'll set one up for the person you're gifting.</p></details>
     </div>
   </div>
@@ -852,14 +905,14 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
         </div>
       </div>
     </div>
-    <p class="wf-honest">How pairing works: captions and topics carry over automatically where supported. Demo previews are free to create and play here — downloads are locked in the demos and unlock with the Creator Bundle. With the bundle, media files (meme, GIF, WAV, narration, video) download to your device, then you load or attach the file in the next app — that is a browser limit, and it keeps your files private and local. Multi-Poster is a demo simulation: nothing actually posts yet. After posting, Comment Auto-Responder pairs up to answer the comments.</p>
+    <details class="skel"><summary>How pairing works &amp; demo honesty — tap to expand</summary><p class="wf-honest">How pairing works: captions and topics carry over automatically where supported. Demo previews are free to create and play here — downloads are locked in the demos and unlock with the Creator Bundle. With the bundle, media files (meme, GIF, WAV, narration, video) download to your device, then you load or attach the file in the next app — that is a browser limit, and it keeps your files private and local. Multi-Poster is a demo simulation: nothing actually posts yet. After posting, Comment Auto-Responder pairs up to answer the comments.</p></details>
     <div class="creator-bundle" id="creator-bundle">
       <span class="cb-eyebrow">★ Paired Creator Bundle ★</span>
       <h3>Content Creator Bundle — all 7 creator apps</h3>
       <div class="cb-price" id="creatorBundlePrice">$0<span> first month</span></div>
-      <p class="cb-save">Beta Month: first month FREE, then $24.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two at $24.99/mo unless a promo code extends or discounts it. Cancel anytime.</p>
-      <p class="cb-save">$44.95/mo bought separately — save $19.96/mo. Annual billing: $249.90/yr (2 months free).</p>
-      <p>Every creator app, paired up in both workflows: the <b>quick flow</b> (Content Finder → GIF &amp; Meme Maker → Multi-Poster) and the <b>serious creator flow</b> (Kokoro Narrator → Music Studio → Video Creator → Multi-Poster), plus Comment Auto-Responder to answer the comments after you post.</p>
+      <p class="cb-save">Beta Month: first month FREE, then $49.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two at $49.99/mo unless a promo code extends or discounts it. Cancel anytime.</p>
+      <p class="cb-save">$63.95/mo bought separately — save $13.96/mo. Annual billing: $499.90/yr (2 months free). Add Pro for $19.99/mo.</p>
+      <details class="skel"><summary>What\'s inside — both workflows &amp; straight talk</summary><p>Every creator app, paired up in both workflows: the <b>quick flow</b> (Content Finder → GIF &amp; Meme Maker → Multi-Poster) and the <b>serious creator flow</b> (Kokoro Narrator → Music Studio → Video Creator → Multi-Poster), plus Comment Auto-Responder to answer the comments after you post.</p>
       <ul>
         <li>🎬 Video Creator</li>
         <li>📣 Multi-Poster</li>
@@ -869,14 +922,14 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
         <li>🎵 Music Studio</li>
         <li>🎙️ Kokoro Narrator</li>
       </ul>
-      <p class="cb-honest">Straight talk: Video Creator, GIF &amp; Meme Maker, Music Studio, and Kokoro Narrator preview on your device today — demo downloads are locked and unlock with the bundle. Multi-Poster, Comment Auto-Responder, and Content Finder are demo / founding access while their real versions are finished — bundle members are first in as they go live.</p>
-      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2424.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Creator Bundle ($0 month one, then $24.99/mo)</a>
-      <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/IB3G3Mtb" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $24.99/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
+      <p class="cb-honest">Straight talk: Video Creator, GIF &amp; Meme Maker, Music Studio, and Kokoro Narrator preview on your device today — demo downloads are locked and unlock with the bundle. Multi-Poster, Comment Auto-Responder, and Content Finder are demo / founding access while their real versions are finished — bundle members are first in as they go live.</p></details>
+      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Creator Bundle ($0 month one, then $49.99/mo)</a>
+      <span class="square-coming">Square link for the Creator Bundle coming soon — email Aaron to start with your free Beta month. Add Pro run-it-for-me + voice for $19.99/mo.</span>
     </div>
     <div class="demos">
       <div class="demo-card">
         <h3>🎬 Video Creator</h3>
-        <p>Turn photos and clips into a finished video with a soundtrack and 11 transitions — preview it, then export. $0.99/mo.</p>
+        <p>Turn photos and clips into a finished video with a soundtrack and 11 transitions — preview it, then export. $19.99/mo.</p>
         <a class="btn" href="https://manbotservices.github.io/video-creator/" target="_blank" rel="noopener">▶ Try the demo</a>
       </div>
       <div class="demo-card">
@@ -918,18 +971,18 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
 <section id="personal">
   <div class="wrap">
     <h2>★ Personal Apps ★</h2>
-    <p class="sub">ManBot for everyday life — private, runs locally on your device, no data harvesting. Three live apps, each $7.77/mo, or all three in the Personal Bundle for $14.99/mo. <b>Beta Month: first month FREE</b> — email Aaron to start, no card and no payment for month one. Tap any section to expand it.</p>
+    <p class="sub">ManBot for everyday life — private, runs locally on your device, no data harvesting. Three live apps, each $7.77/mo, or all three in the Personal Bundle for $19.99/mo. Add Pro run-it-for-me + voice for $19.99/mo. <b>Beta Month: first month FREE</b> — email Aaron to start, no card and no payment for month one. Tap any section to expand it.</p>
     <div class="personal-grid">
       <div class="pcat"><div class="ic">🏃</div><span class="live-badge">★ LIVE ★</span><h3>Health &amp; Fitness</h3>
         <p class="p-price" id="price-health">$0 first month, then $7.77<span>/mo</span></p>
-        <details open><summary>🥗 Nutrition</summary><p>Sleep, water, meals, and grocery habits in collapsible sections — set your goals and track progress day by day.</p></details>
+        <details><summary>🥗 Nutrition</summary><p>Sleep, water, meals, and grocery habits in collapsible sections — set your goals and track progress day by day.</p></details>
         <details><summary>🩺 Medical</summary><p>Medication and appointment tracking, with room to add your doctor's instructions when you need them.</p></details>
         <details><summary>💪 Fitness</summary><p>Customizable exercises — cardio, stretching, weights, agility, and more — with goals and streaks.</p></details>
         <a class="btn" href="https://manbotservices.github.io/health-fitness/" target="_blank" rel="noopener">▶ Open Health &amp; Fitness</a>
         <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Health%20%26%20Fitness&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Health%20%26%20Fitness%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
       <div class="pcat"><div class="ic">🧘</div><span class="live-badge">★ LIVE ★</span><h3>Mental Health</h3>
         <p class="p-price" id="price-mental">$0 first month, then $7.77<span>/mo</span></p>
-        <details open><summary>📝 Daily check-in</summary><p>A one-minute check-in for mood, stress, and wins — plus a good-things log that builds over time.</p></details>
+        <details><summary>📝 Daily check-in</summary><p>A one-minute check-in for mood, stress, and wins — plus a good-things log that builds over time.</p></details>
         <details><summary>🌬️ Breathing reset</summary><p>A calm breathing timer that talks you through slow breaths when the day gets loud.</p></details>
         <details><summary>❤️ Family &amp; friends</summary><p>Birthdays, anniversaries, and stay-in-touch reminders so the people who matter never slip.</p></details>
         <details><summary>🔔 Motivation alerts</summary><p>Motivational alerts on a schedule you set — your words, your timing.</p></details>
@@ -937,7 +990,7 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
         <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Mental%20Health&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Mental%20Health%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
       <div class="pcat"><div class="ic">💰</div><span class="live-badge">★ LIVE ★</span><h3>Finance</h3>
         <p class="p-price" id="price-finance">$0 first month, then $7.77<span>/mo</span></p>
-        <details open><summary>🧾 Bills</summary><p>Bill reminders with a heads-up before every due date — never miss one again.</p></details>
+        <details><summary>🧾 Bills</summary><p>Bill reminders with a heads-up before every due date — never miss one again.</p></details>
         <details><summary>📊 Spending &amp; savings</summary><p>A simple private picture of money in and money out, with savings goals you track.</p></details>
         <details><summary>🔁 Subscriptions</summary><p>A subscription watcher so renewals never surprise you.</p></details>
         <a class="btn" href="https://manbotservices.github.io/personal-finance/" target="_blank" rel="noopener">▶ Open Finance</a>
@@ -946,8 +999,8 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
     <div class="personal-bundle">
       <span class="pb-eyebrow">★ Personal Bundle ★</span>
       <h3>All 3 Personal Apps</h3>
-      <p class="pb-price" id="personalBundlePrice">$0<small> first month</small>, then $14.99<span>/mo</span></p>
-      <p class="pb-save">Health &amp; Fitness + Mental Health + Finance — $23.31/mo separately, save $8.32/mo.</p>
+      <p class="pb-price" id="personalBundlePrice">$0<small> first month</small>, then $19.99<span>/mo</span></p>
+      <p class="pb-save">Health &amp; Fitness + Mental Health + Finance — $23.31/mo separately, save $3.32/mo. Annual billing: $199.90/yr (2 months free).</p>
       <details><summary style="cursor:pointer;color:#fff;font-weight:800">What's inside — tap to expand</summary>
       <ul>
         <li>🏃 Health &amp; Fitness — Nutrition / Medical / Fitness</li>
@@ -955,15 +1008,38 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
         <li>💰 Finance — bills, spending &amp; savings, subscriptions</li>
         <li>🔒 Private &amp; local on your device</li>
       </ul></details>
-      <p>Beta Month: first month FREE, then $14.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two unless a promo code extends or discounts it. Cancel anytime.</p>
-      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2414.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Personal Bundle ($0 month one, then $14.99/mo)</a>
-      <p style="margin-top:12px"><a class="btn ghost" href="https://square.link/u/nGLVZzZR">Skip free month, subscribe now on Square — Personal Bundle $14.99/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
+      <p>Beta Month: first month FREE, then $19.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two unless a promo code extends or discounts it. Cancel anytime.</p>
+      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Personal Bundle ($0 month one, then $19.99/mo)</a>
+      <span class="square-coming">Square link for the Personal Bundle coming soon — email Aaron to start with your free Beta month. Add Pro run-it-for-me + voice for $19.99/mo.</span>
     </div>
     <p class="sub" style="margin-top:18px">Honest note: personal apps are reminders, trackers, and organizers — not medical, therapy, or financial advice. Your entries stay on your device.</p>
   </div>
 </section>
 </div>
 </main>
+
+<button class="manbot-fab" id="manbotFab" type="button" aria-label="Ask MANBOT" aria-expanded="false" aria-controls="manbotDrawer"><img src="manbot-avatar.webp" alt=""><span class="fab-label">Ask MANBOT</span></button>
+<div class="manbot-drawer" id="manbotDrawer" role="dialog" aria-label="Ask MANBOT chat" aria-hidden="true">
+  <div class="drawer-head">
+    <img src="manbot-avatar.webp" alt="">
+    <b>MANBOT<small>Let's begin, how can I be of service? Type here — voice + run-it-for-me is Pro, $19.99/mo.</small></b>
+    <button class="drawer-close" id="manbotDrawerClose" type="button" aria-label="Close chat">✕</button>
+  </div>
+  <div class="drawer-msgs" id="manbotDrawerMsgs" aria-live="polite"></div>
+  <div class="drawer-chips" aria-label="Quick questions">
+    <button type="button" data-ask="Bundle pricing">Bundle $49.50</button>
+    <button type="button" data-ask="All Access">All 27 apps</button>
+    <button type="button" data-ask="Pro add-on">Pro $19.99</button>
+    <button type="button" data-ask="free Beta month and promo codes">Free month + promos</button>
+    <button type="button" data-ask="carrier texting fees">Texting fees</button>
+    <button type="button" data-ask="missed call text back">Missed calls</button>
+    <button type="button" data-ask="video creator">Video Creator</button>
+  </div>
+  <form class="drawer-form" id="manbotDrawerForm">
+    <input id="manbotDrawerAsk" type="text" autocomplete="off" placeholder="Ask about any app, price, or deal…" aria-label="Ask MANBOT a question">
+    <button type="submit">Ask</button>
+  </form>
+</div>
 <footer>
   <div class="wrap">ManBot (Aaron Villa) · manbotservices.com · Custom websites, apps, games, merch stores &amp; digital automation · <a href="privacy.html" style="color:#cfe0ff">Privacy Policy</a> · <a href="terms.html" style="color:#cfe0ff">Terms &amp; Conditions</a></div>
 </footer>
@@ -989,20 +1065,20 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
     {prefix:'LOWSTOCK',name:'Low-Stock Alerter',price:9.50,targets:['price-lowstock']},
     {prefix:'SCHEDULE',name:'Weekly Schedule',price:7.50,targets:['price-schedule']},
     {prefix:'EVENT',name:'Event Coordinator',price:19.50,targets:['price-event']},
-    {prefix:'VIDEO',name:'Video Creator',price:0.99,targets:['price-video']},
+    {prefix:'VIDEO',name:'Video Creator',price:19.99,targets:['price-video']},
     {prefix:'MULTIPOST',name:'Multi-Poster',price:14.50,targets:['price-multipost']},
     {prefix:'COMMENTS',name:'Comment Auto-Responder',price:9.50,targets:['price-comments']},
     {prefix:'MEME',name:'GIF & Meme Maker',price:2.49,targets:['price-meme']},
     {prefix:'FINDER',name:'Content Finder',price:7.49,targets:['price-finder']},
     {prefix:'MUSIC',name:'Music Studio',price:4.99,targets:['price-music']},
     {prefix:'KOKORO',name:'Kokoro Narrator',price:4.99,targets:['price-kokoro']},
-    {prefix:'BUNDLE',name:'Top Tier Bundle',price:49.50,targets:['bundlePrice']},
-    {prefix:'ALLACCESS',name:'All Access',price:99.50,targets:['allAccessPrice']},
-    {prefix:'CREATOR',name:'Content Creator Bundle',price:24.99,targets:['creatorBundlePrice', 'price-creatorbundle-row']},
+    {prefix:'BUNDLE',name:'Bundle (pick any 4 apps)',price:49.50,targets:['bundlePrice']},
+    {prefix:'ALLACCESS',name:'All Access (all 27 apps)',price:99.50,targets:['allAccessPrice']},
+    {prefix:'CREATOR',name:'Content Creator Bundle',price:49.99,targets:['creatorBundlePrice', 'price-creatorbundle-row']},
     {prefix:'HEALTH',name:'Health & Fitness',price:7.77,targets:['price-health','price-health-row']},
     {prefix:'MENTAL',name:'Mental Health',price:7.77,targets:['price-mental','price-mental-row']},
     {prefix:'FINANCE',name:'Finance',price:7.77,targets:['price-finance','price-finance-row']},
-    {prefix:'PERSONAL',name:'Personal Bundle',price:14.99,targets:['personalBundlePrice','price-personalbundle-row']}
+    {prefix:'PERSONAL',name:'Personal Bundle',price:19.99,targets:['personalBundlePrice','price-personalbundle-row']}
   ];
   var DEALS = [
     {suffix:'50', label:'50% off month two', factor:0.5},
@@ -1227,47 +1303,163 @@ a.square-disabled{opacity:.55;pointer-events:auto;cursor:not-allowed;text-decora
     if(note)note.textContent=ios?'On iPhone/iPad: tap Share, then “Add to Home Screen”, then Add. MANBOT will appear as an app icon.':'In your browser menu, choose “Install app” or “Add to Home screen”. If you do not see it yet, reload once — MANBOT is preparing the install.';
   });
 
-  var form=document.getElementById('manbotChat'), input=document.getElementById('manbotAsk'), reply=document.getElementById('manbotReply');
-  if(!form)return;
+  /* MANBOT keyword Q&A — home form + floating drawer share one brain.
+     Teach-only standard; run-it-for-me + voice = Pro. Unknown = flagged to email, never guessed. */
+  var B='https://manbotservices.github.io/';
   var routes=[
-    {keys:['missed call','text back','text-back','missed'],text:'Missed calls are missed money. The Missed-Call Text-Back app replies in seconds and captures the lead.',label:'Open Missed-Call Text-Back',href:'demo.html'},
-    {keys:['payroll','pay stub','wages','payday'],text:'Payroll handles hours, overtime, and pay stubs — and saves a weekly file.',label:'Open Payroll',href:'https://manbotservices.github.io/payroll/'},
-    {keys:['video','commercial','stitch','clip'],text:'Video Creator stitches photos, clips, narration, and music into a finished video.',label:'Open Video Creator',href:'https://manbotservices.github.io/video-creator/'},
-    {keys:['post','posting','social','publish','everywhere'],text:'Multi-Poster composes once and prepares your post for every platform. Beta note: real posting connects once per platform.',label:'Open Multi-Poster',href:'https://manbotservices.github.io/multi-poster/'},
-    {keys:['schedule','shift','crew','roster'],text:'Weekly Schedule sends the full week, tracks confirmations, and handles swaps.',label:'Open Weekly Schedule',href:'https://manbotservices.github.io/shift-board/'},
-    {keys:['quote','invoice','chase','billing'],text:'Quote/Invoice Chaser follows up politely so you do not have to nag.',label:'Open Quote/Invoice Chaser',href:'https://manbotservices.github.io/quote-invoice-chaser/'},
-    {keys:['review','reviews','stars'],text:'Review Requester asks happy customers for reviews and routes unhappy ones to you privately.',label:'Open Review Requester',href:'https://manbotservices.github.io/review-requester/'},
-    {keys:['meme','gif'],text:'GIF & Meme Maker turns a hot topic into a shareable meme or GIF.',label:'Open GIF & Meme Maker',href:'https://manbotservices.github.io/meme-maker/'},
-    {keys:['music','song','beat'],text:'Music Studio makes original royalty-free music for your videos.',label:'Open Music Studio',href:'https://manbotservices.github.io/music-studio/'},
-    {keys:['narrat','voice','voiceover','text to speech'],text:'Kokoro Narrator turns your script into a spoken voiceover.',label:'Open Kokoro Narrator',href:'https://manbotservices.github.io/kokoro-narrator/'},
-    {keys:['event','vendor','wedding','party'],text:'Event Coordinator keeps vendors and client in two chats, with confirmations highlighted.',label:'Open Event Coordinator',href:'https://manbotservices.github.io/event-coordinator/'},
-    {keys:['price','pricing','cost','deal','beta','discount'],text:'Beta Month: your first month is FREE when you join during Beta — email Aaron to start, no card or payment for month one, regular price from month two unless a promo code changes it, cancel anytime. Promo codes stack beyond the free month.',label:'See Deals',href:'#deals'},
-    {keys:['install','download','home screen','app icon'],text:'Tap Install MANBOT above and I will live on your home screen as one icon.',label:'Back to Install',href:'#home'},
-    {keys:['workflow','chain','automate','automation'],text:'Build a workflow and each completed task feeds the next app.',label:'Build my workflow',href:'https://manbotservices.github.io/manbot-workflow/'}
+    /* ---- Business apps (17) ---- */
+    {keys:['missed call','text back','text-back','missed-call'],text:'Missed-Call Text-Back — $19.50/mo. A missed call becomes a text conversation and a captured lead in about a minute. To use it: 1) Open the demo and add your business name. 2) Set the reply in your voice. 3) Missed callers get texted back and the lead lands with you. Straight talk: real texting turns on after carrier registration is approved — ask me about carrier fees. Runs locally on your device.',label:'Open Missed-Call Text-Back demo',href:'demo.html'},
+    {keys:['comment responder','comment auto','answer comments','comments everywhere','comments','comment'],text:'Comment Auto-Responder — $9.50/mo. Answers comments on Facebook, Instagram, Threads, TikTok and X — courtesy replies handled, tough ones flagged for you, never guessed. To use it: 1) Connect each platform once. 2) Approve your reply style. 3) Review anything flagged. Straight talk: this is a demo simulation while platform approvals finish — nothing posts for real yet.',label:'Open Comment Auto-Responder demo',href:B+'comment-responder/'},
+    {keys:['faq auto','faq responder','frequently asked','faq'],text:'FAQ Auto-Responder — $9.50/mo. Load up to 12 questions with your own answers — replied to instantly, day and night, locally on your device. Anything it does not know is flagged straight to you. To use it: 1) Type your top questions. 2) Write answers in your voice. 3) Turn it on and check flagged questions.',label:'Open FAQ Auto-Responder demo',href:B+'faq-auto-responder/'},
+    {keys:['response automation','auto reply','auto-reply','inquiries','inquiry','reply fast','respond to leads'],text:'Response Automation — $24.50/mo. Every web, email, and text inquiry gets a smart reply in under a minute, 24/7, in your voice. To use it: 1) Add your business details and reply style. 2) Choose which inquiries it answers. 3) Anything unusual is flagged for you. Straight talk: real texting needs carrier registration approval first — ask me about carrier fees.',label:'Open Response Automation demo',href:B+'response-automation/'},
+    {keys:['recurring billing','billing reminders','billing reminder','renewal reminder','failed card'],text:'Recurring Billing Reminders — $9.50/mo. Heads-ups before every renewal, failed cards rescued kindly, cancellations get a save offer. To use it: 1) Add your subscribers and renewal dates. 2) Set your reminder wording. 3) It reminds locally on your device while you work.',label:'Open Billing Reminders demo',href:B+'billing-reminders/'},
+    {keys:['quote chaser','invoice chaser','unpaid invoice','unpaid quote','chase payment','quotes','invoices','quote','invoice'],text:'Quote/Invoice Chaser — $19.50/mo. Polite automatic follow-ups on unpaid quotes and invoices until they pay. To use it: 1) Add the quote or invoice. 2) Pick how often to follow up. 3) It nudges kindly in your voice and stops when paid.',label:'Open Quote/Invoice Chaser demo',href:B+'quote-invoice-chaser/'},
+    {keys:['lead reactivation','reactivate','old leads','wake up leads'],text:'Lead Reactivation — $19.50/mo. Your old leads are money in a drawer — a friendly check-in wakes them up and hands you the raised hands. To use it: 1) Load your old leads. 2) Approve the check-in message. 3) Work the replies that come back.',label:'Open Lead Reactivation demo',href:B+'lead-reactivation/'},
+    {keys:['lead-time','lead time','progress update','morning report','job status'],text:'Lead-Time Reports — $12.50/mo. Automatic progress updates keep customers calm, and a morning report shows what is due, late, or waiting on parts. To use it: 1) Add your jobs and dates. 2) Customers get updates as things move. 3) Check your morning report.',label:'Open Lead-Time Reports demo',href:B+'lead-time-reports/'},
+    {keys:['appointment reminders','appointment reminder','appointments','no-show','no show','waitlist','appointment','remind customers'],text:'Appointment Reminders — $14.50/mo. Reminders get confirms and reschedules, and cancelled slots get filled from your waitlist. To use it: 1) Add appointments. 2) Set when reminders go out. 3) Confirms and reschedules come back to you.',label:'Open Appointment Reminders demo',href:B+'appointment-reminders/'},
+    {keys:['review requester','more reviews','reviews','google reviews','5-star','five star','review'],text:'Review Requester — $12.50/mo. Happy customers go straight to Google for a 5-star review; unhappy ones come to you privately first. To use it: 1) Add your review link. 2) Send the ask after each job. 3) Watch reviews land.',label:'Open Review Requester demo',href:B+'review-requester/'},
+    {keys:['social post scheduler','post scheduler','schedule posts','social scheduler','plan posts'],text:'Social Post Scheduler — $12.50/mo. Write a week of posts in one sitting — they go out on Facebook, Instagram, and Google while you work. To use it: 1) Write your posts. 2) Pick days and times. 3) Review the week at a glance.',label:'Open Social Post Scheduler demo',href:B+'social-post-scheduler/'},
+    {keys:['payroll','pay stub','paystub','wages','payday','pay employees'],text:'Payroll — from $19.50/mo, priced by team size (1–20 $19.50, 21–50 $39.50, 51–150 $49.50, 151+ $74.50). Hours in, paychecks out — overtime, taxes, and deductions crunched, stubs sent, payday never missed. To use it: 1) Add your team and pay rates. 2) Enter hours. 3) Review and send stubs. Runs locally on your device.',label:'Open Payroll demo',href:B+'payroll/'},
+    {keys:['referral engine','referral program','referrals tracked'],text:'Referral Engine — $9.50/mo. Happy customers send their friends — both sides get a reward, and every referral is tracked so nobody gets forgotten. To use it: 1) Set your reward. 2) Share your referral ask. 3) Track who sent whom.',label:'Open Referral Engine demo',href:B+'referral-engine/'},
+    {keys:['newsletter','email list','monthly email'],text:'Newsletter Builder — $9.50/mo. Stay in front of every past customer with a monthly newsletter built from your templates, tips and specials included. To use it: 1) Pick a template. 2) Add your tip and special. 3) Send to your list.',label:'Open Newsletter Builder demo',href:B+'newsletter-builder/'},
+    {keys:['birthday','anniversary offer','customer anniversary'],text:'Birthday & Anniversary Offers — $7.50/mo. A personal note and a treat on their day — birthdays, anniversaries, even the day they became your customer, remembered every year. To use it: 1) Add customer dates. 2) Set your offer. 3) Notes go out on the day.',label:'Open Birthday Offers demo',href:B+'birthday-offers/'},
+    {keys:['low-stock','low stock','inventory','out of stock','reorder','shelf'],text:'Low-Stock Alerter — from $9.50/mo, priced by items stocked (up to 50 $9.50, 51–200 $19.50, 201–500 $39.50, 501+ $64.50). Warned before the shelf hits empty, reorder ready to send. To use it: 1) List your items and par counts. 2) Update counts as you use stock. 3) Get warned before you run out.',label:'Open Low-Stock Alerter demo',href:B+'low-stock-alerter/'},
+    {keys:['weekly schedule','shifts','shift','roster','crew schedule','work schedule','schedule'],text:'Weekly Schedule — from $7.50/mo, priced by team size (1–20 $7.50, 21–50 $14.50, 51–150 $24.50, 151+ $49.50). Send the full weekly schedule in one tap — daily reminders, confirmations, and swaps covered without group-text chaos. To use it: 1) Build the week. 2) Send it to the crew. 3) Confirmations and swaps come back to you.',label:'Open Weekly Schedule demo',href:B+'shift-board/'},
+    {keys:['event coordinator','events','event','vendor','wedding','party planner'],text:'Event Coordinator — $19.50/mo, included in All Access. Two chats side by side — one for all your vendors, one for your client, and you the planner live in both. Swipe a vendor update across to the client chat; confirmation tiles light up as people confirm. To use it: 1) Add vendors and client. 2) Keep both chats moving. 3) Watch confirmations highlight.',label:'Open Event Coordinator demo',href:B+'event-coordinator/'},
+    /* ---- Creator apps (7) ---- */
+    {keys:['multi-poster','multi poster','post everywhere','every platform','post to facebook','publish everywhere','posting'],text:'Multi-Poster — $14.50/mo, included in the Creator Bundle ($49.99/mo). Write one post, attach one photo or video, and prepare it for Facebook, Instagram, Threads, TikTok and X. To use it: 1) Write once. 2) Pick platforms. 3) Send. Straight talk: this is a demo simulation while platform approvals finish — nothing actually posts yet. Demo downloads are locked and unlock with the bundle.',label:'Open Multi-Poster demo',href:B+'multi-poster/'},
+    {keys:['content finder','hot topic','trending topic','find topics','what to post about'],text:'Content Finder — $7.49/mo, included in the Creator Bundle ($49.99/mo). A daily library of hot-button topics to search — find the topic, make it yours. To use it: 1) Browse today\'s Top 10s by category. 2) Pick a topic. 3) Carry it into GIF & Meme Maker or your next app.',label:'Open Content Finder',href:B+'content-finder/'},
+    {keys:['meme','gif'],text:'GIF & Meme Maker — $2.49/mo, included in the Creator Bundle ($49.99/mo). Make memes and animated GIFs from photos and clips, right on your device. To use it: 1) Pick a photo or clip. 2) Add your caption. 3) Preview — downloads unlock with the Creator Bundle.',label:'Open GIF & Meme Maker demo',href:B+'meme-maker/'},
+    {keys:['music studio','make music','soundtrack','royalty-free music','song','beat'],text:'Music Studio — $4.99/mo, included in the Creator Bundle ($49.99/mo). Royalty-free loops, sampler pads and your vocals — make a soundtrack for your videos, safe to post anywhere. To use it: 1) Pick loops and pads. 2) Layer your track. 3) Feed it into Video Creator. Demo downloads are locked and unlock with the bundle.',label:'Open Music Studio demo',href:B+'music-studio/'},
+    {keys:['kokoro','narrator','narration','voiceover','text to speech','text-to-speech'],text:'Kokoro Narrator — $4.99/mo, included in the Creator Bundle ($49.99/mo). Text-to-speech narration voices for commercials and videos. To use it: 1) Write your script. 2) Preview the voice. 3) Feed it into Music Studio and Video Creator. Demo downloads are locked and unlock with the bundle.',label:'Open Kokoro Narrator demo',href:B+'kokoro-narrator/'},
+    {keys:['video creator','make a video','commercial video','stitch','edit video','video'],text:'Video Creator — $19.99/mo on its own, included in the Creator Bundle ($49.99/mo) and All Access. Turn photos and clips into a finished video with a soundtrack and 11 transitions. To use it: 1) Add photos and clips. 2) Add narration and music. 3) Preview, then export. Demo downloads are locked and unlock with the bundle. Email Aaron to start — Square link coming.',label:'Open Video Creator demo',href:B+'video-creator/'},
+    /* ---- Personal apps (3) ---- */
+    {keys:['mental health','mood','breathing','daily check-in','motivation alerts'],text:'Mental Health — $7.77/mo, or all 3 personal apps in the Personal Bundle for $19.99/mo. One-minute daily check-in, breathing reset, family & friends reminders, and motivation alerts on your schedule. To use it: tap a section to expand it and start with today\'s check-in. Private and local on your device. Honest note: a tracker and organizer, not therapy.',label:'Open Mental Health',href:B+'mental-health/'},
+    {keys:['health','fitness','nutrition','workout','medical tracker','exercise'],text:'Health & Fitness — $7.77/mo, or all 3 personal apps in the Personal Bundle for $19.99/mo. Nutrition, Medical, and Fitness sections — sleep, water, meals, medication and appointment tracking, customizable exercises with goals and streaks. To use it: tap a section to expand it and set your first goal. Private and local on your device. Honest note: a tracker, not medical advice.',label:'Open Health & Fitness',href:B+'health-fitness/'},
+    {keys:['personal finance','my bills','spending','savings goal','my subscriptions','budget','finance'],text:'Finance — $7.77/mo, or all 3 personal apps in the Personal Bundle for $19.99/mo. Bill reminders before every due date, a private picture of money in and out, savings goals, and a subscription watcher. To use it: tap Bills to expand it and add your first due date. Private and local on your device. Honest note: an organizer, not financial advice.',label:'Open Finance',href:B+'personal-finance/'},
+    /* ---- Deals & topics ---- */
+    {keys:['creator bundle','creator apps price','content creator bundle'],text:'Creator Bundle — $49.99/mo for all 7 creator apps, paired in the quick flow (Content Finder → GIF & Meme Maker → Multi-Poster) and the serious flow (Kokoro Narrator → Music Studio → Video Creator → Multi-Poster), plus Comment Auto-Responder. Bought separately they are $63.95/mo. Beta Month first month FREE by email start; promo codes stack beyond it. Square link coming — email Aaron to start. Add Pro run-it-for-me + voice for $19.99/mo.',label:'See Creator Bundle',href:'#creator'},
+    {keys:['personal bundle','personal apps price'],text:'Personal Bundle — $19.99/mo for all 3 personal apps (Health & Fitness, Mental Health, Finance; $23.31/mo separately). Beta Month first month FREE by email start; promo codes stack beyond it. Square link coming — email Aaron to start. Add Pro run-it-for-me + voice for $19.99/mo.',label:'See Personal Bundle',href:'#personal'},
+    {keys:['all access','all 27','everything','every app'],text:'All Access — $99.50/mo for ALL 27 apps: 17 business + 7 creator + 3 personal, including Event Coordinator and Video Creator, top tiers of Payroll, Low-Stock, and Weekly Schedule included, new apps included as they launch. Beta Month first month FREE by email start; promo codes stack beyond it. Add Pro run-it-for-me + voice for $19.99/mo. First 1,000 All Access/Bundle customers are grandfathered — price halves forever at 100,000 downloads.',label:'See All Access on Deals',href:'#deals'},
+    {keys:['refer a bundle','refer a friend','referral deal','refer someone'],text:'Refer a Bundle: when your referral starts the Bundle (pick any 4 apps), they get their first month free, then 50% off their first paid month — and you get a month free. No limit: every bundle you bring in earns another free month.',label:'See Refer a Bundle',href:'#deals'},
+    {keys:['bundle','pick any 4','pick 4','custom bundle','grow my bundle','add apps','10 apps'],text:'Bundle — $49.50/mo, pick ANY 4 apps. Business, creator, and personal apps all count. Grow by +$7.50 per extra app, up to 10 apps max ($94.50/mo at 10); want 11 or more, All Access (all 27) at $99.50/mo is the better deal. Beta Month first month FREE by email start; promo codes stack beyond it. BOGO does not stack with the Bundle. Add Pro for $19.99/mo. First 1,000 Bundle/All Access customers are grandfathered — price halves forever at 100,000 downloads.',label:'See the Bundle on Deals',href:'#deals'},
+    {keys:['pro add-on','pro addon','manbot pro','run it for me','run-it','voice mode','talk to manbot','voice'],text:'MANBOT Pro add-on — $19.99/mo, everywhere. Standard MANBOT teaches you step by step, by typing. Pro runs it for you and adds voice, so you can talk instead of type. It adds to individual apps, BOGO, the Bundle, Creator Bundle, Personal Bundle, and All Access — small shops are covered without All Access. Beta Month first month FREE by email start; promo codes stack beyond it. Square link for Pro coming — email Aaron to start.',label:'See Pro on Deals',href:'#deals'},
+    {keys:['bogo','buy 2','buy two','build your own','free app'],text:'BOGO — buy 2 individual apps, get the 3rd free. The free app is always the lowest-priced of the three, and BOGO does not stack with a bundle (the bundle price is already the discount). Beta Month first month FREE by email start; promo codes stack beyond it. Add Pro run-it-for-me + voice for $19.99/mo and a small shop is covered without All Access.',label:'See BOGO on Deals',href:'#deals'},
+    {keys:['grandfather','wizard','100,000','100000','first 1000','first 1,000','loyalty badge','badge'],text:'Grandfathered for Life: the first 1,000 Bundle and All Access customers wear the Grandfather Wizard badge from day one — and when ManBot hits 100,000 downloads, their price drops by half forever while subscribed (Bundle $49.50 → $24.75/mo, All Access $99.50 → $49.75/mo). Loyalty shields also level up monthly from Bronze Recruit to Diamond Legend.',label:'See Grandfather deal',href:'#deals'},
+    {keys:['promo','gift code','discount code','coupon','code'],text:'Promo codes stack with Beta Month, beyond your free first month: a 50% code takes 50% off month two, a month-free code adds another free month, and a year-free code makes your first year free. One code per customer. Enter your code in the promo box on the Deals page to see your price, then include it when you email Aaron to start. WARNING: Square does NOT accept promo or gift codes and will charge full price today — promo/gift codes and the free month are honored only by email start. Do not use a Square link if you have a code.',label:'Enter a promo code',href:'#deals'},
+    {keys:['beta month','free month','free trial','beta','first month free'],text:'Beta Month — your first month is FREE. Email Aaron to start your founding free month: no card and no payment for month one, setup by hand, payment begins month two at the regular price unless a promo code extends or discounts it. Cancel anytime, including during month one. Promo codes stack beyond the free month. That covers the Bundle ($49.50), All Access all 27 ($99.50), Creator Bundle ($49.99), Personal Bundle ($19.99), Pro ($19.99), BOGO, and individual apps.',label:'See Deals & Beta Month',href:'#deals'},
+    {keys:['carrier','texting fee','texting cost','real texting','sms cost','registration fee','per text'],text:'Turning on real texting: US carriers require every business texting from a local number to register its own brand and campaign — that is the carriers\' rule, not a ManBot fee. About $25 one-time per number, then about $0.02 per text and about $1–3/month for the number. We file it for you in your business\'s name; approval usually takes 3–5 business days, voice works right away, texts start once approved, and your registration stays yours even if you cancel ManBot.',label:'See texting costs',href:'#deals'},
+    {keys:['how do i pay','pay with','square','cash app','payment','checkout'],text:'How to pay: email Aaron to start your free Beta month — no card, no payment month one. From month two, pay by Square subscription or Cash App ($ManBotservices, manual each month, app name + your email in the note). Prefer to skip the free month? Bundle and All Access Square links subscribe now, tax may apply. Creator Bundle, Personal Bundle, Video Creator, and Pro are email-start for now, Square links coming. WARNING: Square does NOT accept promo/gift codes and charges full price today — if you have a code, email to start instead.',label:'See how to pay',href:'#pay'},
+    {keys:['annual','yearly','pay yearly'],text:'Annual billing: pay yearly, get 2 months free on any plan (10× monthly) — Bundle $495/yr, All Access $995/yr, Creator Bundle $499.90/yr, Personal Bundle $199.90/yr, Pro add-on $199.90/yr. Beta Month first month is still free by email start.',label:'See Deals',href:'#deals'},
+    {keys:['cancel','cancellation','contract'],text:'Cancel anytime — including during your free Beta month, before any payment begins in month two. Monthly plans have no lock-in; annual plans get 2 months free up front.',label:'See Deals',href:'#deals'},
+    {keys:['install','download manbot','home screen','app icon','one icon'],text:'One ManBot icon on your phone, every app inside — no screen clutter. Tap Install MANBOT on the home page to add the icon to your home screen, full-screen with no browser bars.',label:'Go to Install',href:'#home'},
+    {keys:['workflow','build my chain','chain of apps'],text:'Build a workflow and each completed step feeds the next app — business, creator, or both. Standard MANBOT teaches each step; Pro ($19.99/mo) runs it for you with voice.',label:'Build my workflow',href:B+'manbot-workflow/'},
+    {keys:['privacy','private','data harvesting','my data','secure','local'],text:'Built Different: ManBot runs locally on your device — private and secure, no data harvesting, no data-center clouds, no electric-grid spikes. Your customer data stays yours, nothing is harvested or sold.',label:'See Built Different',href:'#home'},
+    {keys:['custom website','custom app','custom game','merch store','hire aaron','build me'],text:'ManBot also builds custom websites, apps, games, merch stores, and digital automation for your business. Tell Aaron what you need and he will set it up.',label:'Email Aaron',href:'mailto:aaron@manbotservices.com'},
+    {keys:['business apps','creator apps','personal apps','what apps','list of apps','all apps list'],text:'27 apps in all: 17 business (text-back, response automation, quote chaser, lead reactivation, appointments, reviews, lead-time, social scheduler, payroll, referral, newsletter, billing, FAQ, birthday, low-stock, weekly schedule, event coordinator), 7 creator (video, multi-poster, comments, meme/GIF, content finder, music, Kokoro narrator), and 3 personal (health, mental health, finance). Ask me about any one by name. Bundle: pick any 4 for $49.50/mo. All Access: all 27 for $99.50/mo.',label:'See Deals',href:'#deals'},
+    {keys:['price','pricing','cost','deal','deals','how much'],text:'Pricing, front and center: Bundle pick any 4 apps $49.50/mo (+$7.50/app to 10 max, $94.50 at 10) · All Access ALL 27 apps $99.50/mo · Creator Bundle $49.99/mo · Personal Bundle $19.99/mo · Video Creator $19.99/mo · Pro add-on run-it-for-me + voice $19.99/mo anywhere · BOGO buy 2 get the 3rd (lowest-priced) free. Beta Month first month FREE by email start, promo codes stack beyond it. Grandfather: first 1,000 Bundle/All Access customers, price halves forever at 100,000 downloads.',label:'See Deals & pricing',href:'#deals'}
   ];
-  function show(text,label,href){
-    reply.textContent=text;reply.classList.add('show');
-    if(label&&href){var a=document.createElement('a');a.textContent=label;a.href=href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}reply.appendChild(document.createElement('br'));reply.appendChild(a);}
-    reply.scrollIntoView({block:'nearest',behavior:'smooth'});
+  function keyMatch(q,key){
+    var i=q.indexOf(key);
+    while(i!==-1){
+      var before=i===0?' ':q.charAt(i-1), after=i+key.length>=q.length?' ':q.charAt(i+key.length);
+      if(!/[a-z0-9]/.test(before)&&!/[a-z0-9]/.test(after))return true;
+      i=q.indexOf(key,i+1);
+    }
+    return false;
   }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var q=(input.value||'').trim().toLowerCase();
-    if(!q){show('Tell me the job — missed call, payroll, video, post, schedule — and I will point you to the right app.');input.focus();return;}
-    if(/^(hi|hello|hey|howdy)\b/.test(q)){show("Hello! Let's begin — how can I be of service? Try “missed call”, “payroll”, or “video”.");return;}
-    if(/thank/.test(q)){show("You're welcome. That's what I'm here for.");return;}
-    if(/sorry/.test(q)){show('No apology needed. Tell me what you need and we will handle it.');return;}
-    if(/^(bye|goodbye|see you)\b/.test(q)){show('Goodbye for now — I will be right here on your home screen.');return;}
-    if(/^(ok|okay|yes|yeah|yep)\b/.test(q)){show('Perfect. What shall we do first — business apps, creator apps, or build a workflow?','Build my workflow','https://manbotservices.github.io/manbot-workflow/');return;}
-    if(/^(no|nope|not now|maybe later)\b/.test(q)){show('No problem at all. I will be here when you are ready.');return;}
-    if(/please/.test(q)&&q.length<20){show('Of course. Tell me the job and I will route you to the right app.');return;}
+  function answer(raw){
+    var q=(raw||'').trim().toLowerCase();
+    if(!q)return{text:'Tell me the job — missed call, payroll, video, bundle pricing, Pro — and I will teach you the right app.'};
+    if(/^(hi|hello|hey|howdy|good morning|good afternoon|good evening)\b/.test(q))return{text:"Hello! Let's begin — how can I be of service? Ask me about any of the 27 apps, the Bundle, All Access, Pro, or your free Beta month."};
+    if(/thank/.test(q))return{text:"You're welcome. That's what I'm here for."};
+    if(/sorry/.test(q))return{text:'No apology needed. Tell me what you need and we will handle it.'};
+    if(/^(bye|goodbye|see you)\b/.test(q))return{text:'Goodbye for now — I will be right here, one tap away in the corner.'};
+    if(/^(ok|okay|yes|yeah|yep|sure)\b/.test(q))return{text:'Perfect. What shall we do first — business apps, creator apps, personal apps, or deals?',label:'See Deals',href:'#deals'};
+    if(/^(no|nope|not now|maybe later)\b/.test(q))return{text:'No problem at all. I will be here when you are ready.'};
+    if(/please/.test(q)&&q.length<20)return{text:'Of course. Tell me the job and I will teach you the right app, step by step.'};
     for(var i=0;i<routes.length;i++){
       for(var j=0;j<routes[i].keys.length;j++){
-        if(q.indexOf(routes[i].keys[j])!==-1){show(routes[i].text,routes[i].label,routes[i].href);return;}
+        if(keyMatch(q,routes[i].keys[j]))return routes[i];
       }
     }
-    show('Got it — I do not want to guess on that one, so I have flagged it for a real person. Email Aaron and he will take care of you.','Email Aaron','mailto:aaron@manbotservices.com?subject='+encodeURIComponent('MANBOT question: '+input.value.trim()));
-  });
+    return{text:'Got it — I do not want to guess on that one, so I have flagged it for a real person. Email Aaron and he will take care of you.',label:'Email Aaron',href:'mailto:aaron@manbotservices.com?subject='+encodeURIComponent('MANBOT question: '+(raw||'').trim())};
+  }
+  var HASH_TAB={'#home':0,'#services':0,'#deals':1,'#pricing':1,'#pay':1,'#faq':1,'#contact':1,'#business':2,'#creator':3,'#personal':4};
+  function wireLink(a,onNavigate){
+    var href=a.getAttribute('href')||'';
+    if(href.charAt(0)==='#'&&href in HASH_TAB){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        if(onNavigate)onNavigate();
+        var tab=document.querySelector('.tab[data-goto="'+HASH_TAB[href]+'"]');
+        if(tab)tab.click();
+        try{history.replaceState(null,'',href);}catch(err){}
+        var el=document.querySelector(href);
+        if(el&&el.closest&&el.closest('.page'))setTimeout(function(){el.scrollIntoView({block:'start'});},450);
+      });
+    }else if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}
+  }
+  function addLink(parent,res,onNavigate){
+    if(res.label&&res.href){
+      var a=document.createElement('a');a.textContent=res.label;a.href=res.href;
+      wireLink(a,onNavigate);
+      parent.appendChild(document.createElement('br'));parent.appendChild(a);
+    }
+  }
+  /* Home form */
+  var form=document.getElementById('manbotChat'), input=document.getElementById('manbotAsk'), reply=document.getElementById('manbotReply');
+  if(form&&input&&reply){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var res=answer(input.value);
+      reply.textContent=res.text;reply.classList.add('show');
+      addLink(reply,res,null);
+      reply.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  }
+  /* Floating drawer — fixed, follows every tab/screen */
+  var fab=document.getElementById('manbotFab'), drawer=document.getElementById('manbotDrawer'),
+      closeBtn=document.getElementById('manbotDrawerClose'), msgs=document.getElementById('manbotDrawerMsgs'),
+      dForm=document.getElementById('manbotDrawerForm'), dInput=document.getElementById('manbotDrawerAsk'),
+      greeted=false;
+  function botSay(res){
+    var d=document.createElement('div');d.className='msg bot';d.textContent=res.text;
+    addLink(d,res,closeDrawer);
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  }
+  function userSay(text){
+    var d=document.createElement('div');d.className='msg user';d.textContent=text;
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  }
+  function ask(text){
+    if(!text||!text.trim())return;
+    userSay(text.trim());
+    botSay(answer(text));
+  }
+  function openDrawer(){
+    drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');
+    fab.setAttribute('aria-expanded','true');
+    if(!greeted){greeted=true;botSay({text:"Let's begin, how can I be of service? Ask me about any of the 27 apps, Bundle or All Access pricing, Pro, your free Beta month, promo codes, or carrier texting fees. I teach step by step — Pro runs it for you with voice.",label:'See Deals',href:'#deals'});}
+    setTimeout(function(){dInput.focus();},60);
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');
+    fab.setAttribute('aria-expanded','false');
+  }
+  if(fab&&drawer){
+    fab.addEventListener('click',function(){drawer.classList.contains('open')?closeDrawer():openDrawer();});
+    closeBtn.addEventListener('click',function(){closeDrawer();fab.focus();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&drawer.classList.contains('open')){closeDrawer();fab.focus();}
+    });
+    dForm.addEventListener('submit',function(e){
+      e.preventDefault();ask(dInput.value);dInput.value='';dInput.focus();
+    });
+    drawer.querySelectorAll('[data-ask]').forEach(function(chip){
+      chip.addEventListener('click',function(){ask(chip.getAttribute('data-ask'));});
+    });
+  }
 })();
 </script>
 </body>
