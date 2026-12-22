@@ -150,7 +150,7 @@ header .nav nav{display:flex;align-items:center}
     <p>Every missed call is a lost customer. This app texts them back in about a minute and drops their reply in your lead inbox — automatically, in your voice.</p>
     <span class="price-tag">$19.50/mo · or pick it in the $49.50 Bundle (any 4 apps)</span>
     </div>
-    <img class="banner-avatar" src="manbot-avatar.webp" alt="ManBot avatar">
+    
   </div>
 </div>
 
@@ -245,8 +245,41 @@ header .nav nav{display:flex;align-items:center}
   </ul>
   <p>ManBot runs lean and local-minded: your customer data stays yours, nothing is harvested or sold, and smart automation does the work without giant data centers straining the grid.</p>
 </section>
+
+<style id="mb1Style">
+.mb1-wrap{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;gap:6px;max-width:min(320px,calc(100vw - 24px));font-family:inherit}
+.mb1-pill{display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#122e63,#0a1f44);color:#fff!important;text-decoration:none;border:2px solid #fff;outline:2px solid #c8102e;border-radius:999px;padding:8px 16px 8px 8px;box-shadow:0 10px 26px rgba(0,0,0,.4);font-weight:800}
+.mb1-pill .mb1-dot{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#c8102e;color:#fff;font-weight:900;font-size:.85rem;border:2px solid #fff}
+.mb1-pill .mb1-txt{line-height:1.15;text-align:left}
+.mb1-pill .mb1-txt b{font-size:1rem;letter-spacing:.02em}
+.mb1-pill .mb1-txt small{display:block;font-weight:600;font-size:.72rem;color:#dbe6ff}
+.mb1-contact{background:rgba(8,20,43,.92);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:6px 12px;font-size:.85rem;font-weight:700;line-height:1.35}
+.mb1-contact a{color:#fff!important;text-decoration:none}
+.mb1-contact a[href^="tel"]{color:#ffe9a8!important}
+body{padding-bottom:118px}
+@media(max-width:480px){.mb1-pill .mb1-txt small{display:none}.mb1-contact{font-size:.8rem}}
+</style>
+<div class="mb1-wrap" id="mb1Wrap">
+  <a class="mb1-pill" id="mb1Pill" href="https://manbotservices.github.io/manbot-orchestrator/" aria-label="ManBot1, your ManBot guide. Tap for help.">
+    <span class="mb1-dot" aria-hidden="true">M1</span>
+    <span class="mb1-txt"><b>ManBot1</b><small>Tap for help &mdash; I follow you through every app</small></span>
+  </a>
+  <div class="mb1-contact"><a href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a><br><a href="tel:+14322878344">+1 432-287-8344</a></div>
+</div>
+<script id="mb1Script">
+(function(){
+  var pill=document.getElementById('mb1Pill'); if(!pill) return;
+  if(document.getElementById('manbotDrawer')) return; /* this page's own Ask MANBOT script wires the pill to its chat drawer */
+  if(/manbot-orchestrator/.test(location.pathname)){
+    pill.addEventListener('click',function(e){
+      var c=document.querySelector('.chatcard');
+      if(c){ e.preventDefault(); c.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  }
+})();
+</script>
 <footer>
-  <div class="wrap">ManBot (Aaron Villa) · <a href="index.html" style="color:#cfe0ff">manbotservices.com</a> · aaron@manbotservices.com</div>
+  <div class="wrap">ManBot (Aaron Villa) · <a href="index.html" style="color:#cfe0ff">manbotservices.com</a> · aaron@manbotservices.com<br>+1 432-287-8344</div>
 </footer>
 
 <div class="toast" id="toast"></div>
