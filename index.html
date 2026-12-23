@@ -711,6 +711,47 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
         <div class="promo-result" id="promoResult" aria-live="polite"></div>
       </div>
 </div></div></section>
+
+<style id="bsuStyle">
+  .bsu-card{background:var(--card);border:2px solid var(--navy);border-top:8px solid var(--red);border-radius:16px;padding:30px 26px;max-width:720px;margin:0 auto;box-shadow:0 14px 34px rgba(10,31,68,.14)}
+  .bsu-sub{text-align:center;color:var(--muted);font-size:1.05rem;max-width:560px;margin:0 auto 22px}
+  .bsu-form{display:grid;gap:16px}
+  .bsu-field{display:grid;gap:6px;font-weight:700;color:var(--navy);font-size:1rem;text-align:left}
+  .bsu-field input,.bsu-field select,.bsu-field textarea{font:inherit;font-weight:400;color:var(--ink);padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  .bsu-field input:focus,.bsu-field select:focus,.bsu-field textarea:focus{outline:3px solid rgba(29,78,216,.35);border-color:var(--blue)}
+  .bsu-btn{font-size:1.1rem;padding:15px 26px;border:0;cursor:pointer;width:100%;margin-right:0}
+  .bsu-btn[disabled]{opacity:.6;cursor:wait}
+  .bsu-panel{border-radius:10px;padding:14px 16px;font-size:1.02rem;font-weight:600}
+  .bsu-ok{background:#e5f6ec;border:2px solid #147a3d;color:#0d5429}
+  .bsu-err{background:#fde8ea;border:2px solid var(--red);color:#7a0f1e}
+</style>
+<section id="betaSignup" aria-label="Start your free Beta month">
+  <div class="wrap">
+    <div class="bsu-card">
+      <h2>Start your FREE Beta month</h2>
+      <p class="bsu-sub">No card this month. Fill this out and ManBot gets you set up — watch your inbox for your welcome email.</p>
+      <form id="betaSignupForm" class="bsu-form">
+        <label class="bsu-field"><span>Full name</span><input id="bsuName" name="name" type="text" autocomplete="name" required></label>
+        <label class="bsu-field"><span>Email</span><input id="bsuEmail" name="email" type="email" autocomplete="email" required></label>
+        <label class="bsu-field"><span>Plan</span><select id="bsuPlan" name="plan">
+          <option>Custom Bundle — any 4 apps $49.50/mo</option>
+          <option>All Access — all 27 apps $99.50/mo</option>
+          <option>Creator Bundle $49.99/mo</option>
+          <option>Personal Bundle $19.99/mo</option>
+          <option>Video Creator $19.99/mo</option>
+          <option>One individual app — I'll name it in Notes</option>
+          <option>Not sure yet — help me pick</option>
+        </select></label>
+        <label class="bsu-field"><span>Promo code (optional)</span><input id="bsuPromo" name="promo_code" type="text" autocomplete="off" spellcheck="false"></label>
+        <label class="bsu-field"><span>Referral code (if a ManBot customer sent you)</span><input id="bsuReferral" name="referral_code" type="text" autocomplete="off" spellcheck="false"></label>
+        <label class="bsu-field"><span>Notes (optional)</span><textarea id="bsuNotes" name="notes" rows="3" placeholder="Which app(s) or anything else?"></textarea></label>
+        <button class="btn bsu-btn" id="bsuSubmit" type="submit">Start my FREE Beta month</button>
+        <div class="bsu-panel bsu-ok" id="bsuSuccess" role="status" hidden></div>
+        <div class="bsu-panel bsu-err" id="bsuError" role="alert" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
 <section id="pricing">
   <div class="wrap">
     <h2>Automation app pricing</h2>
@@ -724,7 +765,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
           <li>The free app is the lowest-priced of the three</li>
           <li>Example: Appointment reminders ($14.50) + Review requester ($12.50) + Lead-time reports ($12.50) = pay <b>$27</b> instead of $39.50</li>
         </ul>
-        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Build%20Your%20Own%20apps&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Build%20Your%20Own%20apps%20%28%240%20month%20one%2C%20then%20regular%20price/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — BOGO / Build Your Own</a>
+        <a class="btn ghost" style="color:var(--blue);border-color:var(--blue)" href="#betaSignup" data-plan="Custom Bundle — any 4 apps $49.50/mo">✉️ Start my free month — BOGO / Build Your Own</a>
       </div>
       <div class="pcard hot">
         <div class="badge">MOST POPULAR</div>
@@ -739,7 +780,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
           <li>Add Pro run-it-for-me + voice for $19.99/mo</li>
           <li>Grandfather-eligible: first 1,000 Bundle/All Access customers</li>
         </ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Bundle%20%28pick%20any%204%29&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Bundle%20%28pick%20any%204%20apps%29%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Bundle, pick any 4 ($0 month one, then $49.50/mo)</a>
+        <a class="btn" href="#betaSignup" data-plan="Custom Bundle — any 4 apps $49.50/mo">✉️ Start my free month — Bundle, pick any 4 ($0 month one, then $49.50/mo)</a>
         <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
       </div>
       <div class="pcard">
@@ -755,7 +796,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
           <li>New apps included as they launch</li>
           <li>Add Pro run-it-for-me + voice for $19.99/mo</li>
         </ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — All Access, all 27 apps ($0 month one, then $99.50/mo)</a>
+        <a class="btn" href="#betaSignup" data-plan="All Access — all 27 apps $99.50/mo">✉️ Start my free month — All Access, all 27 apps ($0 month one, then $99.50/mo)</a>
         <p style="margin:10px 0 0"><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span></p>
       </div>
           <div class="pcard">
@@ -769,7 +810,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
           <li>Small shop? Bundle or BOGO + Pro covers you without All Access</li>
           <li>Beta Month: first month FREE by email start, promo codes stack beyond it</li>
         </ul>
-        <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20MANBOT%20Pro%20add-on&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month%20with%20the%20MANBOT%20Pro%20add-on%20%28run-it-for-me%20%2B%20voice%2C%20%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29.%0AAdd%20Pro%20to%20plan%3A%20%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — add Pro ($0 month one, then $19.99/mo)</a>
+        <a class="btn" href="#betaSignup" data-notes="Add the ManBot Pro add-on ($19.99/mo) to my plan.">✉️ Start my free month — add Pro ($0 month one, then $19.99/mo)</a>
         <span class="square-coming">Square link for Pro coming soon — email Aaron to start Pro with your free Beta month.</span>
       </div>
     </div>
@@ -853,7 +894,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
     <div style="background:linear-gradient(135deg,#0d2652,#122e63);border:2px solid var(--gold,#f2c14e);border-radius:14px;padding:24px 26px;margin:6px 0;color:#fff">
       <h2 style="color:#f2c14e;margin-bottom:10px">★ Start your free Beta month by email ★</h2>
       <p style="color:#e8eefc;font-size:1.15rem;line-height:1.5">Email Aaron to start your founding free month — no card and no payment for month one. Aaron confirms your plan (and any promo code) and sets up your founding install by hand. Your subscription/payment begins in month two at the regular price, unless a promo code extends or discounts it. Cancel anytime — cancel during month one and you pay nothing.</p>
-      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Bundle%20%28pick%20any%204%29&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Bundle%20%28pick%20any%204%20apps%29%20%28%240%20month%20one%2C%20then%20%2449.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Bundle (pick any 4)</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20All%20Access&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20All%20Access%20%28%240%20month%20one%2C%20then%20%2499.50/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — All Access (all 27)</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Creator Bundle</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — Personal Bundle</a><a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20MANBOT%20Pro%20add-on&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month%20with%20the%20MANBOT%20Pro%20add-on%20%28run-it-for-me%20%2B%20voice%2C%20%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29.%0AAdd%20Pro%20to%20plan%3A%20%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start free month — add Pro</a></p>
+      <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#betaSignup" data-plan="Custom Bundle — any 4 apps $49.50/mo">✉️ Start free month — Bundle (pick any 4)</a><a class="btn" href="#betaSignup" data-plan="All Access — all 27 apps $99.50/mo">✉️ Start free month — All Access (all 27)</a><a class="btn" href="#betaSignup" data-plan="Creator Bundle $49.99/mo">✉️ Start free month — Creator Bundle</a><a class="btn" href="#betaSignup" data-plan="Personal Bundle $19.99/mo">✉️ Start free month — Personal Bundle</a><a class="btn" href="#betaSignup" data-notes="Add the ManBot Pro add-on ($19.99/mo) to my plan.">✉️ Start free month — add Pro</a></p>
       <p style="margin:16px 0;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://square.link/u/sMFvdrtz" target="_blank" rel="noopener">Skip free month, subscribe now on Square — Bundle (pick any 4) $49.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><a class="btn ghost" href="https://square.link/u/7657A6pi" target="_blank" rel="noopener">Skip free month, subscribe now on Square — All Access (all 27) $99.50/mo, tax may apply</a><span class="square-warning" role="alert">⚠️ Square does NOT accept promo/gift codes and will charge full price today. Promo/gift/free month only by email start — do not use this Square link if you have a code.</span><span class="square-coming">Creator Bundle, Personal Bundle, Video Creator &amp; Pro: Square links coming soon — email Aaron to start with your free Beta month.</span></p>
       <p style="color:#f2c14e;font-weight:700;line-height:1.5">Straight talk: the Bundle ($49.50/mo) and All Access ($99.50/mo) Square links subscribe now, tax may apply, and do not include the free Beta month. Creator Bundle ($49.99/mo), Personal Bundle ($19.99/mo), Video Creator ($19.99/mo), and Pro ($19.99/mo) are email-start for now — Square links coming. Email Aaron to start your free month and your price applies from month two. Apple Pay and Google Pay may be available at Square checkout if your device is eligible.</p>
       <h3 style="color:#f2c14e;margin:24px 0 10px">Prefer Cash App? Pay $ManBotservices manually</h3>
@@ -1052,7 +1093,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
         <li>🎙️ Kokoro Narrator</li>
       </ul>
       <p class="cb-honest">Straight talk: Video Creator, GIF &amp; Meme Maker, Music Studio, and Kokoro Narrator preview on your device today — demo downloads are locked and unlock with the bundle. Multi-Poster, Comment Auto-Responder, and Content Finder are demo / founding access while their real versions are finished — bundle members are first in as they go live.</p></details>
-      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Content%20Creator%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Content%20Creator%20Bundle%20%28%240%20month%20one%2C%20then%20%2449.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%20/%20business%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Creator Bundle ($0 month one, then $49.99/mo)</a>
+      <a class="btn" href="#betaSignup" data-plan="Creator Bundle $49.99/mo">✉️ Start my free month — Creator Bundle ($0 month one, then $49.99/mo)</a>
       <span class="square-coming">Square link for the Creator Bundle coming soon — email Aaron to start with your free Beta month. Add Pro run-it-for-me + voice for $19.99/mo.</span>
     </div>
     <div class="demos">
@@ -1105,15 +1146,15 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
       <div class="pcat"><div class="ic">🏃</div><span class="live-badge">★ LIVE ★</span><h3>Health &amp; Fitness</h3>
         <p class="p-price" id="price-health">$0 first month, then $7.77<span>/mo</span></p>
         <a class="btn" href="https://manbotservices.github.io/health-fitness/" target="_blank" rel="noopener">▶ Open Health &amp; Fitness</a>
-        <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Health%20%26%20Fitness&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Health%20%26%20Fitness%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
+        <a class="btn ghost" href="#betaSignup" data-plan="One individual app — I'll name it in Notes" data-notes="App: Health & Fitness">✉️ Start my free month</a></div>
       <div class="pcat"><div class="ic">🧘</div><span class="live-badge">★ LIVE ★</span><h3>Mental Health</h3>
         <p class="p-price" id="price-mental">$0 first month, then $7.77<span>/mo</span></p>
         <a class="btn" href="https://manbotservices.github.io/mental-health/" target="_blank" rel="noopener">▶ Open Mental Health</a>
-        <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Mental%20Health&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Mental%20Health%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
+        <a class="btn ghost" href="#betaSignup" data-plan="One individual app — I'll name it in Notes" data-notes="App: Mental Health">✉️ Start my free month</a></div>
       <div class="pcat"><div class="ic">💰</div><span class="live-badge">★ LIVE ★</span><h3>Finance</h3>
         <p class="p-price" id="price-finance">$0 first month, then $7.77<span>/mo</span></p>
         <a class="btn" href="https://manbotservices.github.io/personal-finance/" target="_blank" rel="noopener">▶ Open Finance</a>
-        <a class="btn ghost" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Finance&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Finance%20%28%240%20month%20one%2C%20then%20%247.77/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month</a></div>
+        <a class="btn ghost" href="#betaSignup" data-plan="One individual app — I'll name it in Notes" data-notes="App: Personal Finance">✉️ Start my free month</a></div>
     </div>
     <div class="personal-bundle">
       <span class="pb-eyebrow">★ Personal Bundle ★</span>
@@ -1128,7 +1169,7 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
         <li>🔒 Private &amp; local on your device</li>
       </ul></details>
       <p>Beta Month: first month FREE, then $19.99/mo. Email Aaron to start your founding free month — no card and no payment for month one. Subscription/payment begins month two unless a promo code extends or discounts it. Cancel anytime.</p>
-      <a class="btn" href="mailto:aaron@manbotservices.com?subject=Start%20my%20free%20Beta%20month%20%E2%80%94%20Personal%20Bundle&body=Hi%20Aaron%2C%0A%0AI%20want%20to%20start%20my%20free%20Beta%20month.%0A%0APlan%3A%20Personal%20Bundle%20%28%240%20month%20one%2C%20then%20%2419.99/mo%20starting%20month%20two%20unless%20a%20promo%20code%20changes%20it%29%0APromo%20or%20gift%20code%20%28if%20any%29%3A%20%0AName%3A%20%0APhone%3A%20%0A%0APlease%20confirm%20my%20founding%20free%20month%20and%20setup.">✉️ Start my free month — Personal Bundle ($0 month one, then $19.99/mo)</a>
+      <a class="btn" href="#betaSignup" data-plan="Personal Bundle $19.99/mo">✉️ Start my free month — Personal Bundle ($0 month one, then $19.99/mo)</a>
       <span class="square-coming">Square link for the Personal Bundle coming soon — email Aaron to start with your free Beta month. Add Pro run-it-for-me + voice for $19.99/mo.</span>
     </div>
     <p class="sub" style="margin-top:18px">Honest note: personal apps are reminders, trackers, and organizers — not medical, therapy, or financial advice. Your entries stay on your device.</p>
@@ -1676,6 +1717,72 @@ header .brand.pixel-brand{display:block;flex:0 1 auto;min-width:0;width:clamp(15
   if(reduce&&reduce.addEventListener)reduce.addEventListener('change',onMotionChange);
   if(reduce&&reduce.matches)placeStatic();else{setPhase('walk');render();}
   raf=requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* ===== Beta signup form — submits to ManBot signup processing ===== */
+(function(){
+  var form = document.getElementById('betaSignupForm');
+  if(!form) return;
+  var nameEl = document.getElementById('bsuName');
+  var emailEl = document.getElementById('bsuEmail');
+  var planEl = document.getElementById('bsuPlan');
+  var promoEl = document.getElementById('bsuPromo');
+  var refEl = document.getElementById('bsuReferral');
+  var notesEl = document.getElementById('bsuNotes');
+  var btn = document.getElementById('bsuSubmit');
+  var okPanel = document.getElementById('bsuSuccess');
+  var errPanel = document.getElementById('bsuError');
+  var BTN_TEXT = 'Start my FREE Beta month';
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var payload = {
+      name: nameEl.value.trim(),
+      email: emailEl.value.trim(),
+      plan: planEl.value,
+      promo_code: promoEl.value.trim(),
+      referral_code: refEl.value.trim(),
+      notes: notesEl.value.trim(),
+      _subject: 'New ManBot Beta signup',
+      _template: 'table'
+    };
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    okPanel.hidden = true;
+    errPanel.hidden = true;
+    fetch('https://formsubmit.co/ajax/manbot-signups@muse.ai', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error('Signup send failed');
+      return r.json().catch(function(){ return {}; });
+    }).then(function(){
+      okPanel.textContent = "\u2705 You're in, " + payload.name + "! Your free Beta month starts today \u2014 your welcome email is on its way to " + payload.email + ". Questions? Text ManBot at +1 432-287-8344.";
+      okPanel.hidden = false;
+      btn.disabled = false;
+      btn.textContent = BTN_TEXT;
+    }).catch(function(){
+      errPanel.textContent = "Hmm, that didn't send \u2014 email aaron@manbotservices.com and we'll start you by hand.";
+      errPanel.hidden = false;
+      btn.disabled = false;
+      btn.textContent = BTN_TEXT;
+    });
+  });
+
+  /* Plan CTAs prefill the form (plan, notes, and any promo code typed above) */
+  var ctas = [].slice.call(document.querySelectorAll('a[href="#betaSignup"]'));
+  ctas.forEach(function(a){
+    a.addEventListener('click', function(){
+      var p = a.getAttribute('data-plan');
+      if(p) planEl.value = p;
+      var n = a.getAttribute('data-notes');
+      if(n && !notesEl.value) notesEl.value = n;
+      var pc = document.getElementById('promoCode');
+      if(pc && pc.value && pc.value.trim() && !promoEl.value) promoEl.value = pc.value.trim();
+    });
+  });
 })();
 </script>
 </body>
